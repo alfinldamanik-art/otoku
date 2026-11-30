@@ -5188,7 +5188,7 @@ function mulaiMicKm(){
   document.getElementById('micBodyKm').setAttribute('fill','#e11d2e');
   document.getElementById('micArcKm').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineKm').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan  KM nya';
+  s.textContent='Silahkan ucapkan angka kilometer';
   micKmRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     let a=parseAngkaKm(txt);
@@ -5476,7 +5476,7 @@ function mulaiMicSpHarga(){
   document.getElementById('micBodySpHarga').setAttribute('fill','#e11d2e');
   document.getElementById('micArcSpHarga').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineSpHarga').setAttribute('stroke','#e11d2e');
-  s.textContent='Silakan ucapkan angka kilometer';
+  s.textContent='Silakan ucapkan harga belinya';
   micSpHargaRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     let a=parseAngkaKm(txt);
@@ -5556,7 +5556,7 @@ function mulaiMicCostHarga(){
   document.getElementById('micBodyCostHarga').setAttribute('fill','#e11d2e');
   document.getElementById('micArcCostHarga').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineCostHarga').setAttribute('stroke','#e11d2e');
-  s.textContent='Silakan ucapkan angka kilometer';
+  s.textContent='Silakan ucapkan harganya';
   micCostHargaRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     let a=parseAngkaKm(txt);
@@ -5596,7 +5596,7 @@ function mulaiMicBbmHargaLiter(){
   document.getElementById('micBodyBbmHargaLiter').setAttribute('fill','#e11d2e');
   document.getElementById('micArcBbmHargaLiter').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineBbmHargaLiter').setAttribute('stroke','#e11d2e');
-  s.textContent='Silakan ucapkan angka kilometer';
+  s.textContent='Silakan ucapkan harga per liternya';
   micBbmHargaLiterRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     let a=parseAngkaKm(txt);
@@ -5665,7 +5665,7 @@ function mulaiMicBbmLiter(){
   document.getElementById('micBodyBbmLiter').setAttribute('fill','#e11d2e');
   document.getElementById('micArcBbmLiter').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineBbmLiter').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan angka liter nya';
+  s.textContent='Silahkan ucapkan angka liter nya';
   micBbmLiterRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     let a=parseAngkaLiter(txt);
