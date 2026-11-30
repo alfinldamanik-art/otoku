@@ -884,7 +884,7 @@ document.addEventListener('change', function(e){
     <div class="laci-melayang-item" onclick="pilihKm('TERDAFTAR',this)">TERDAFTAR</div>
   </div>
 </div>
-<div><label>Type Kendaraan</label><input id="km_type" placeholder="Avanza G / Vario 150" oninput="cekKm()"></div>
+<div><label>Type Kendaraan</label><input id="km_type" placeholder="Vario 150" oninput="cekKm()"></div>
 </div>
 <div class="row2">
   <div>
@@ -897,9 +897,9 @@ document.addEventListener('change', function(e){
   <div>
     <label>KM Terbaru</label>
 <div style="position:relative">
-  <input id="km_baru" type="number" inputmode="numeric" placeholder="Cth: 50500" oninput="cekKm()" style="width:100%;box-sizing:border-box;padding-right:52px">
-  <button type="button" id="btnMicKm" onclick="mulaiMicKm()" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:none;background:#e11d2e;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35);padding:0">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="9" y="2" width="6" height="12" rx="3" fill="#fff"/><path d="M5 10a7 7 0 0 0 14 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="19" x2="12" y2="22" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+  <input id="km_baru" type="number" inputmode="numeric" placeholder="Cth: 50500" oninput="cekKm()" style="width:100%;box-sizing:border-box;padding-right:40px">
+  <button type="button" id="btnMicKm" onclick="mulaiMicKm()" style="position:absolute;right:4px;top:45%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyKm" x="9" y="2" width="6" height="12" rx="3" fill="#ffffff" fill-opacity="0.2"/><path id="micArcKm" d="M5 10a7 7 0 0 0 14 0" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/><line id="micLineKm" x1="12" y1="19" x2="12" y2="22" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/></svg>
   </button>
 </div>
 <div id="micKmStatus" style="font-size:12px;font-weight:800;color:#e11d2e;text-align:center;min-height:14px;margin-top:4px"></div>
@@ -920,10 +920,20 @@ document.addEventListener('change', function(e){
 <h3 class="chrome-silver" style="font-size:19px">CATAT GANTI SPAREPART</h3>
 <div class="row2">
 <div style="position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;"><label>Nama Kendaraan</label><button class="btn-laci" id="sp_kendaraan_btn" onclick="toggleLaciSp(event)"><span id="sp_kendaraan_txt">Pilih</span><span>&#9662;</span></button><input type="hidden" id="sp_kendaraan" value=""><div id="laciSp" class="laci-melayang" style="display:none;position:absolute;top:calc(100% + 4px);left:0;width:100%;z-index:9999;box-sizing:border-box;"><div class="laci-melayang-item" onclick="pilihSp('MOBIL',this)">MOBIL</div><div class="laci-melayang-item" onclick="pilihSp('MOTOR',this)">MOTOR</div><div class="laci-melayang-item" onclick="pilihSp('TERDAFTAR',this)">TERDAFTAR</div></div></div>
-<div><label>Type Kendaraan</label><input id="sp_type" placeholder="Avanza G / Vario 150" oninput="cekSp()"></div>
+<div><label>Type Kendaraan</label><input id="sp_type" placeholder="Avanza G" oninput="cekSp()"></div>
 </div>
 <div class="row2">
-<div><label>Rata2 KM/Bulan</label><div class="small">Estimasi pemakaian</div><input id="sp_rata" type="number" placeholder="750" oninput="cekSp()"></div>
+<div>
+  <label>Rata2 KM/Bulan</label>
+  <div class="small">Estimasi pemakaian</div>
+  <div style="position:relative">
+    <input id="sp_rata" type="number" inputmode="numeric" placeholder="750" oninput="cekSp()" style="width:100%;box-sizing:border-box;padding-right:40px">
+    <button type="button" id="btnMicSpRata" onclick="mulaiMicSpRata()" style="position:absolute;right:4px;top:40%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodySpRata" x="9" y="2" width="6" height="12" rx="3" fill="#ffffff" fill-opacity="0.2"/><path id="micArcSpRata" d="M5 10a7 7 0 0 0 14 0" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/><line id="micLineSpRata" x1="12" y1="19" x2="12" y2="22" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div id="micSpRataStatus" style="font-size:12px;font-weight:800;color:#e11d2e;text-align:center;min-height:14px;margin-top:4px"></div>
+</div>
 <div><label>Nama Sparepart</label><input id="sp_nama" placeholder="Busi / Oli" oninput="cekSp()"></div>
 </div>
 <div class="row2">
@@ -931,10 +941,38 @@ document.addEventListener('change', function(e){
 <div style="position:relative;"><label>Kualitas Sparepart</label><button class="btn-laci" id="sp_kualitas_btn" onclick="toggleLaciKualitas(event)"><span id="sp_kualitas_txt">Pilih</span><span>&#9662;</span></button><input type="hidden" id="sp_kualitas" value=""><div id="laciKualitas" class="laci-melayang" style="display:none;position:absolute;top:calc(100% + 4px);left:0;width:100%;z-index:9999;box-sizing:border-box;"><div class="laci-melayang-item" onclick="pilihKualitas('ORI',this)">ORI</div><div class="laci-melayang-item" onclick="pilihKualitas('KW',this)">KW</div><div class="laci-melayang-item" onclick="pilihKualitas('RACING',this)">RACING</div><div class="laci-melayang-item" onclick="pilihKualitas('OEM',this)">OEM</div></div></div>
 </div>
 <div class="row2">
-<div><label>Harga Beli</label><input id="sp_harga" type="number" placeholder="65000" oninput="cekSp()"></div>
-<div><label>KM Saat Pasang</label><input id="sp_km" type="number" placeholder="50000" oninput="cekSp()"></div>
+<div>
+  <label>Harga Beli</label>
+  <div style="position:relative">
+    <input id="sp_harga" type="number" inputmode="numeric" placeholder="65000" oninput="cekSp()" style="width:100%;box-sizing:border-box;padding-right:40px">
+    <button type="button" id="btnMicSpHarga" onclick="mulaiMicSpHarga()" style="position:absolute;right:4px;top:45%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodySpHarga" x="9" y="2" width="6" height="12" rx="3" fill="#ffffff" fill-opacity="0.2"/><path id="micArcSpHarga" d="M5 10a7 7 0 0 0 14 0" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/><line id="micLineSpHarga" x1="12" y1="19" x2="12" y2="22" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div id="micSpHargaStatus" style="font-size:12px;font-weight:800;color:#e11d2e;text-align:center;min-height:14px;margin-top:4px"></div>
+</div>
+<div>
+  <label>KM Saat Pasang</label>
+  <div style="position:relative">
+    <input id="sp_km" type="number" inputmode="numeric" placeholder="50000" oninput="cekSp()" style="width:100%;box-sizing:border-box;padding-right:40px">
+    <button type="button" id="btnMicSpKm" onclick="mulaiMicSpKm()" style="position:absolute;right:4px;top:45%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodySpKm" x="9" y="2" width="6" height="12" rx="3" fill="#ffffff" fill-opacity="0.2"/><path id="micArcSpKm" d="M5 10a7 7 0 0 0 14 0" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/><line id="micLineSpKm" x1="12" y1="19" x2="12" y2="22" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div id="micSpKmStatus" style="font-size:12px;font-weight:800;color:#e11d2e;text-align:center;min-height:14px;margin-top:4px"></div>
+</div>
 </div><div class="row2">
-<div><label>Jarak KM Pabrik</label><div class="small">Spek Ori/Kw Cek Google</div><input id="sp_interval" type="number" placeholder="20000" oninput="cekSp()"></div>
+<div>
+  <label>Jarak KM Pabrik</label>
+  <div class="small">Spek Ori/Kw Cek Google</div>
+  <div style="position:relative">
+    <input id="sp_interval" type="number" inputmode="numeric" placeholder="20000" oninput="cekSp()" style="width:100%;box-sizing:border-box;padding-right:40px">
+    <button type="button" id="btnMicSpInterval" onclick="mulaiMicSpInterval()" style="position:absolute;right:4px;top:40%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodySpInterval" x="9" y="2" width="6" height="12" rx="3" fill="#ffffff" fill-opacity="0.2"/><path id="micArcSpInterval" d="M5 10a7 7 0 0 0 14 0" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/><line id="micLineSpInterval" x1="12" y1="19" x2="12" y2="22" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div id="micSpIntervalStatus" style="font-size:12px;font-weight:800;color:#e11d2e;text-align:center;min-height:14px;margin-top:4px"></div>
+</div>
 <div style="position:relative;"><label>Tgl Pasang</label><button class="btn-laci" id="sp_tgl_pasang_btn" onclick="toggleLaciTgl(event)"><span id="sp_tgl_pasang_txt">Pilih</span><span>&#9662;</span></button><input type="hidden" id="sp_tgl_pasang" value="">
 <div id="laciTgl" class="laci-melayang" style="display:none;position:absolute;bottom:calc(100% + -30px);top:auto;right:4px;left:auto;width:280px;max-width:86vw;z-index:9999;box-sizing:border-box;padding:12px;">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><button type="button" onclick="pindahBulan(-1)" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;width:32px;height:32px;border-radius:8px;font-size:16px;">&lt;</button><div id="laciTgl_judul" style="font-weight:700;font-size:14px;color:#fff;">November 2026</div><button type="button" onclick="pindahBulan(1)" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;width:32px;height:32px;border-radius:8px;font-size:16px;">&gt;</button></div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:11px;color:#fff;font-weight:600;margin-bottom:6px;"><span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span></div><div id="laciTgl_grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;"></div><div style="display:flex;gap:8px;margin-top:12px;"><button type="button" onclick="setHariIniTgl()" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-weight:700;font-size:12px;">HARI INI</button><button type="button" onclick="okTgl()" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-weight:700;font-size:12px;">OK</button></div></div></div>
@@ -956,8 +994,10 @@ document.addEventListener('change', function(e){
 <div style="position:relative;"><label>Jenis Biaya</label>
 <button type="button" id="btnCostJenis" class="btn-laci" onclick="toggleLaciJenis(event)"><span id="txtCostJenis">Pilih</span><span class="panah"></span>
 </button><select id="cost_jenis" onchange="cekCost();toggleEV()" style="display:none;"><option value="">Pilih</option><option value="Sparepart">Sparepart</option><option value="Jasa Bengkel">Jasa Bengkel</option><option value="Pajak Tahunan">Pajak Tahunan</option><option value="Pajak 5 Tahunan">Pajak 5 Tahunan</option><option value="SIM">SIM</option><option value="Sewa Baterai">Sewa Baterai (EV)</option><option value="Beli Baterai Putus">Beli Baterai Putus (EV)</option><option value="Asuransi">Asuransi</option><option value="Lainnya">Lainnya</option></select><div id="laciCostJenis" class="laci-melayang" style="display:none;">
+<button type="button" onclick="pilihCostJenis('Sparepart')">BBM</button>
 <button type="button" onclick="pilihCostJenis('Sparepart')">Sparepart</button>
-<button type="button" onclick="pilihCostJenis('Jasa Bengkel')">Jasa Bengkel</button><button type="button" onclick="pilihCostJenis('Pajak Tahunan')">Pajak Tahunan</button>
+<button type="button" onclick="pilihCostJenis('Jasa Bengkel')">Jasa Bengkel</button>
+<button type="button" onclick="pilihCostJenis('Pajak Tahunan')">Pajak Tahunan</button>
 <button type="button" onclick="pilihCostJenis('Pajak 5 Tahunan')">Pajak 5 Tahunan</button>
 <button type="button" onclick="pilihCostJenis('SIM')">SIM</button>
 <button type="button" onclick="pilihCostJenis('Sewa Baterai')">Sewa Baterai (EV)</button>
@@ -975,8 +1015,26 @@ document.addEventListener('change', function(e){
 </div>
 </div>
 <div class="row2">
-<div><label>Harga/Biaya</label><input id="cost_harga" type="number" placeholder="60000" oninput="cekCost()"></div>
-<div><label>KM Saat Bayar</label><input id="cost_km" type="number" placeholder="50000" oninput="cekCost()"></div>
+<div>
+  <label>Harga/Biaya</label>
+  <div style="position:relative">
+    <input id="cost_harga" type="number" inputmode="numeric" placeholder="60000" oninput="cekCost()" style="width:100%;box-sizing:border-box;padding-right:40px">
+    <button type="button" id="btnMicCostHarga" onclick="mulaiMicCostHarga()" style="position:absolute;right:4px;top:45%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyCostHarga" x="9" y="2" width="6" height="12" rx="3" fill="#ffffff" fill-opacity="0.2"/><path id="micArcCostHarga" d="M5 10a7 7 0 0 0 14 0" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/><line id="micLineCostHarga" x1="12" y1="19" x2="12" y2="22" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div id="micCostHargaStatus" style="font-size:12px;font-weight:800;color:#e11d2e;text-align:center;min-height:14px;margin-top:4px"></div>
+</div>
+<div>
+  <label>KM Saat Bayar</label>
+  <div style="position:relative">
+    <input id="cost_km" type="number" inputmode="numeric" placeholder="50000" oninput="cekCost()" style="width:100%;box-sizing:border-box;padding-right:40px">
+    <button type="button" id="btnMicCostKm" onclick="mulaiMicCostKm()" style="position:absolute;right:4px;top:45%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyCostKm" x="9" y="2" width="6" height="12" rx="3" fill="#ffffff" fill-opacity="0.2"/><path id="micArcCostKm" d="M5 10a7 7 0 0 0 14 0" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/><line id="micLineCostKm" x1="12" y1="19" x2="12" y2="22" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div id="micCostKmStatus" style="font-size:12px;font-weight:800;color:#e11d2e;text-align:center;min-height:14px;margin-top:4px"></div>
+</div>
 </div>
 <div style="position:relative;"><label>Tgl Bayar/Beli</label>
 <button type="button" class="btn-laci" id="cost_tgl_btn" onclick="toggleLaciCostTgl(event)"><span id="cost_tgl_txt">Pilih</span><span class="panah"></span>
@@ -1000,7 +1058,11 @@ document.addEventListener('change', function(e){
 <button type="button" class="btn-laci" id="jt_jenis_btn" onclick="toggleLaciJtJenis(event)"><span id="jt_jenis_txt">Pilih</span>
 <span class="panah"></span></button><input type="hidden" id="jt_jenis" value="">
 <div id="laciJtJenis" class="laci-melayang" style="display:none;position:absolute;top:calc(100% + -11px);bottom:auto;left:0px;right:auto;width:140px;max-width:86vw;z-index:9999;box-sizing:border-box;padding:5px;margin-top:0;flex-direction:column;gap:6px;">
-<button type="button" onclick="pilihJtJenis('Pajak Tahunan')" style="padding:12px;border:none;border-radius:0;background:transparent;color:#fff;font-weight:600;text-align:left;">Pajak Tahunan</button><button type="button" onclick="pilihJtJenis('Pajak 5 Tahunan')" style="padding:12px;border:none;border-radius:0;background:transparent;color:#fff;font-weight:600;text-align:left;">Pajak 5 Tahunan</button><button type="button" onclick="pilihJtJenis('SIM')" style="padding:12px;border:none;border-radius:0;background:transparent;color:#fff;font-weight:600;text-align:left;">SIM</button></div></div>
+<button type="button" onclick="pilihJtJenis('Pajak Tahunan')" style="padding:12px;border:none;border-radius:0;background:transparent;color:#fff;font-weight:600;text-align:left;">Pajak Tahunan</button>
+<button type="button" onclick="pilihJtJenis('Pajak 5 Tahunan')" style="padding:12px;border:none;border-radius:0;background:transparent;color:#fff;font-weight:600;text-align:left;">Pajak 5 Tahunan</button>
+<button type="button" onclick="pilihJtJenis('SIM')" style="padding:12px;border:none;border-radius:0;background:transparent;color:#fff;font-weight:600;text-align:left;">SIM</button>
+<button type="button" onclick="pilihJtJenis('SIM')" style="padding:12px;border:none;border-radius:0;background:transparent;color:#fff;font-weight:600;text-align:left;">KIR</button>
+<button type="button" onclick="pilihJtJenis('SIM')" style="padding:12px;border:none;border-radius:0;background:transparent;color:#fff;font-weight:600;text-align:left;">Asuransi</button></div></div>
     </div>
     <div style="flex:1;">
       <label>Keterangan</label>
@@ -1040,8 +1102,12 @@ document.addEventListener('change', function(e){
 <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#666;margin-top:10px;margin-bottom:14px;">
   <span id="jamTes"></span>
 </div>
-<button class="btn btn-kunci-chrome" id="btnTesUtama" onclick="aksiTesUtama()" style="margin-top:0;"><span id="teksBtnTes">FOTO BARCODE</span></button>
-<input type="file" id="inputFotoTes" accept="image/*" capture="environment" style="display:none;" onchange="scanDariFoto(this)">
+<button class="btn btn-kunci-chrome" id="btnTesUtama" onclick="aksiTesUtama()" style="margin-top:0;"><span id="teksBtnTes">SCAN BARCODE</span></button>
+<div id="scannerTesOverlay" style="position:fixed;inset:0;background:#000;z-index:999998;display:none;flex-direction:column;">
+<div style="padding:14px;color:#fff;font-weight:800;font-size:16px;display:flex;justify-content:space-between;align-items:center;"><span>SCAN BARCODE</span><span onclick="tutupScannerTes()" style="cursor:pointer;font-size:22px;">X</span></div>
+<div id="readerTes" style="flex:1;width:100%;"></div>
+<div style="padding:12px;color:#fff;text-align:center;font-size:13px;">Dekatkan barcode, scanner yang baca sendiri</div>
+</div>
 <div id="statusTes" style="font-size:12px;text-align:center;margin-top:6px;color:#333"></div>
 </div>
 <div class="card" id="cardBbm" style="display:none;">
@@ -1076,12 +1142,48 @@ document.addEventListener('change', function(e){
 <button type="button" onclick="okTglBbm()" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-weight:700;font-size:12px;">OK</button></div></div></div>
 </div>
 <div class="row2">
-<div><label>KM Awal</label><input id="bbm_kmAwal" type="number" placeholder="12045" oninput="cekBbm()"></div>
-<div><label>KM Akhir</label><input id="bbm_kmAkhir" type="number" placeholder="12170" oninput="cekBbm()"></div>
+<div>
+  <label>KM Awal</label>
+  <div style="position:relative">
+    <input id="bbm_kmAwal" type="number" inputmode="numeric" placeholder="12045" oninput="cekBbm()" style="width:100%;box-sizing:border-box;padding-right:40px">
+    <button type="button" id="btnMicBbmAwal" onclick="mulaiMicBbmAwal()" style="position:absolute;right:4px;top:45%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyBbmAwal" x="9" y="2" width="6" height="12" rx="3" fill="#ffffff" fill-opacity="0.2"/><path id="micArcBbmAwal" d="M5 10a7 7 0 0 0 14 0" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/><line id="micLineBbmAwal" x1="12" y1="19" x2="12" y2="22" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div id="micBbmAwalStatus" style="font-size:12px;font-weight:800;color:#e11d2e;text-align:center;min-height:14px;margin-top:4px"></div>
+</div>
+<div>
+  <label>KM Akhir</label>
+  <div style="position:relative">
+    <input id="bbm_kmAkhir" type="number" inputmode="numeric" placeholder="12170" oninput="cekBbm()" style="width:100%;box-sizing:border-box;padding-right:40px">
+    <button type="button" id="btnMicBbmAkhir" onclick="mulaiMicBbmAkhir()" style="position:absolute;right:4px;top:45%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyBbmAkhir" x="9" y="2" width="6" height="12" rx="3" fill="#ffffff" fill-opacity="0.2"/><path id="micArcBbmAkhir" d="M5 10a7 7 0 0 0 14 0" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/><line id="micLineBbmAkhir" x1="12" y1="19" x2="12" y2="22" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div id="micBbmAkhirStatus" style="font-size:12px;font-weight:800;color:#e11d2e;text-align:center;min-height:14px;margin-top:4px"></div>
+</div>
 </div>
 <div class="row2">
-<div><label>Jumlah Liter</label><input id="bbm_liter" type="number" step="0.01" placeholder="3.5" oninput="cekBbm()"></div>
-<div><label>Harga per Liter</label><input id="bbm_hargaLiter" type="number" placeholder="12500" oninput="cekBbm()"></div>
+<div>
+  <label>Jumlah Liter</label>
+  <div style="position:relative">
+    <input id="bbm_liter" type="number" inputmode="decimal" placeholder="3.5" oninput="cekBbm()" style="width:100%;box-sizing:border-box;padding-right:40px">
+    <button type="button" id="btnMicBbmLiter" onclick="mulaiMicBbmLiter()" style="position:absolute;right:4px;top:45%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyBbmLiter" x="9" y="2" width="6" height="12" rx="3" fill="#ffffff" fill-opacity="0.2"/><path id="micArcBbmLiter" d="M5 10a7 7 0 0 0 14 0" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/><line id="micLineBbmLiter" x1="12" y1="19" x2="12" y2="22" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div id="micBbmLiterStatus" style="font-size:12px;font-weight:800;color:#e11d2e;text-align:center;min-height:14px;margin-top:4px"></div>
+</div>
+<div>
+  <label>Harga per Liter</label>
+  <div style="position:relative">
+    <input id="bbm_hargaLiter" type="number" inputmode="numeric" placeholder="12500" oninput="cekBbm()" style="width:100%;box-sizing:border-box;padding-right:40px">
+    <button type="button" id="btnMicBbmHargaLiter" onclick="mulaiMicBbmHargaLiter()" style="position:absolute;right:4px;top:45%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyBbmHargaLiter" x="9" y="2" width="6" height="12" rx="3" fill="#ffffff" fill-opacity="0.2"/><path id="micArcBbmHargaLiter" d="M5 10a7 7 0 0 0 14 0" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/><line id="micLineBbmHargaLiter" x1="12" y1="19" x2="12" y2="22" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div id="micBbmHargaLiterStatus" style="font-size:12px;font-weight:800;color:#e11d2e;text-align:center;min-height:14px;margin-top:4px"></div>
+</div>
 </div>
 <div class="row2">
 <div><label>Total Harga</label><input id="bbm_total" type="text" value="Otomatis" readonly style="text-align:center!important"></div>
@@ -3898,14 +4000,14 @@ function updateTes(){
   } else {
     hasilEl.innerHTML = 'Belum di-scan...';
     if(jamEl) jamEl.textContent = '';
-    teksBtn.textContent = 'FOTO BARCODE';
+    teksBtn.textContent = 'SCAN BARCODE';
     if(st) st.textContent = '';
   }
 }
 
 function aksiTesUtama(){
   if(!tesHasil){
-    document.getElementById('inputFotoTes').click();
+    bukaScannerTes();
   } else {
     window.location.href = 'https://www.google.com/search?q=' + encodeURIComponent(tesHasil);
   }
@@ -3913,7 +4015,7 @@ function aksiTesUtama(){
 
 function hapusHasilTes(){
   if(!tesHasil) return;
-  tampilPopupKonfirmasiBSC('Hapus ' + tesHasil + ' ? Tombol bakal balik jadi FOTO BARCODE.', 'HAPUS HASIL TES', ()=>{
+  tampilPopupKonfirmasiBSC('Hapus ' + tesHasil + ' ? Tombol bakal balik jadi SCAN BARCODE.', 'HAPUS HASIL TES', ()=>{
     tesHasil = ''; jamTes = '';
     localStorage.removeItem('hasilScanTerakhir');
     localStorage.removeItem('jamScanTerakhir');
@@ -3921,32 +4023,37 @@ function hapusHasilTes(){
   });
 }
 
-// === CARA SATU-SATUNYA - FOTO BARCODE ===
-function scanDariFoto(input){
-  if(!input.files || !input.files[0]) return;
-  var file = input.files[0];
-  document.getElementById('hasilTes').innerHTML = 'Lagi baca foto...';
-  function bacaFoto(){
-    var hq = new Html5Qrcode('hasilTes');
-    hq.scanFile(file, true).then(function(decodedText){
+// === SCANNER LIVE - GANTI FOTO ===
+var scannerTesAktif = null;
+function bukaScannerTes(){
+  var ov = document.getElementById('scannerTesOverlay');
+  ov.style.display = 'flex';
+  function mulai(){
+    try{ if(scannerTesAktif){ scannerTesAktif.stop().catch(function(){}); } }catch(e){}
+    var hq = new Html5Qrcode('readerTes');
+    scannerTesAktif = hq;
+    hq.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 280, height: 160 } }, function(decodedText){
       tesHasil = decodedText;
       jamTes = new Date().toLocaleString('id-ID');
       localStorage.setItem('hasilScanTerakhir', tesHasil);
       localStorage.setItem('jamScanTerakhir', jamTes);
+      tutupScannerTes();
       updateTes();
-      try{ hq.clear(); }catch(e){}
-    }).catch(function(){
-      document.getElementById('hasilTes').innerHTML = 'Foto kurang jelas / barcode ga kebaca. Coba foto lebih dekat & terang.';
-      if(tesHasil) updateTes();
+    }, function(){ }).catch(function(err){
+      document.getElementById('readerTes').innerHTML = '<div style="color:#fff;padding:20px;text-align:center;">Kamera gagal dibuka. Pastikan di github Pages (HTTPS) & izin kamera aktif.</div>';
     });
   }
-  if(window.Html5Qrcode){ bacaFoto(); return; }
+  if(window.Html5Qrcode){ mulai(); return; }
   var s = document.createElement('script');
   s.src = 'https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';
-  s.onload = function(){ bacaFoto(); };
-  s.onerror = function(){ document.getElementById('hasilTes').innerHTML = 'Gagal load. Cek internet & coba lagi.'; };
+  s.onload = mulai;
+  s.onerror = function(){ document.getElementById('readerTes').innerHTML = '<div style="color:#fff;padding:20px;text-align:center;">Gagal load scanner. Cek internet.</div>'; };
   document.head.appendChild(s);
-  input.value = '';
+}
+function tutupScannerTes(){
+  var ov = document.getElementById('scannerTesOverlay');
+  if(ov) ov.style.display = 'none';
+  try{ if(scannerTesAktif){ scannerTesAktif.stop().then(function(){ scannerTesAktif.clear(); }).catch(function(){}); scannerTesAktif = null; } }catch(e){}
 }
 updateTes();
 </script>
@@ -4228,21 +4335,6 @@ function bscTutupSafety(){
   bscSet('bsc_safety_last', bscHariIni()); // kunci 1x sehari, mau klik tombol mana pun
 }
 
-// Notifikasi jam 06.00 - jalan saat aplikasi dibuka / di background browser
-function bscJadwalNotifPagi(){
-  if(bscGet('bsc_notif_pagi')!=='1') return;
-  if(!('Notification' in window)) return;
-  var now=new Date(); var target=new Date(); target.setHours(6,0,0,0);
-  if(target<=now) target.setDate(target.getDate()+1);
-  var jeda=target-now;
-  setTimeout(function(){
-    if(bscGet('bsc_notif_pagi')==='1' && Notification.permission==='granted'){
-      try{ new Notification('OtoKu',{body:'Sudah periksa kendaraan hari ini? Cek ban, rem, oli sebelum jalan.'}); }catch(e){}
-    }
-    bscJadwalNotifPagi();
-  }, jeda);
-}
-
 // Hook: setelah Tentang ditutup -> cek safety (hari ke-2 dst)
 var _bscTutupAsli = window.tutupTentangLanjutDashboard;
 window.tutupTentangLanjutDashboard = function(){
@@ -4386,7 +4478,7 @@ function bscUpdateStatusSparepart(){
   else { el.textContent = 'AMAN'; el.style.color = '#00ff66'; }
     // === KABEL NOTIF HP PLAY STORE - WASPADA / BAHAYA ===
   var statusAkhir = adaBahaya ? 'BAHAYA' : adaWaspada ? 'WASPADA' : 'AMAN';
-  var detailNotif = statusAkhir === 'BAHAYA' ? 'Ada sparepart yang harus GANTI 1 MINGGU LAGI / sisa KM tinggal dikit.' : statusAkhir === 'WASPADA' ? 'Ada sparepart yang mulai menipis, cek Status Sparepart.' : 'Semua sparepart masih aman.';
+  var detailNotif = statusAkhir === 'BAHAYA' ? 'Sparepart telah mencapai batas aman. Risiko mogok meningkat. Lakukan penggantian sekarang.' : statusAkhir === 'WASPADA' ? 'Masa pakai sparepart hampir habis. Segera periksa dan perbarui KM kendaraan Anda.' : 'Semua sparepart dalam kondisi aman.';
   try{ if(typeof bscKirimNotifikasiPWA === 'function') bscKirimNotifikasiPWA(statusAkhir, detailNotif); }catch(e){}
 
   el.style.fontSize = '14px'; el.style.fontWeight = '900'; el.style.textTransform = 'uppercase'; el.style.textShadow = '1px 1px 0 #000';
@@ -4431,10 +4523,10 @@ async function bscKirimNotifikasiPWA(status, detail){
   localStorage.setItem('bsc_pwa_status_terakhir', JSON.stringify({status: status, detail: detail, tgl: hariIni}));
   try{
     const reg = bscSWReg || await navigator.serviceWorker.ready;
-    await reg.showNotification(
-      status === 'BAHAYA' ? 'BAHAYA - Sparepart Mau Habis!' : status === 'WASPADA' ? 'WASPADA - Sparepart Mau Habis' : 'BSC - Status Sparepart',
+        await reg.showNotification(
+      status === 'BAHAYA' ? 'OtoKu - Mendesak' : status === 'WASPADA' ? 'OtoKu - Perhatian' : 'OtoKu',
       {
-        body: detail + '\nBuka aplikasi, PERBARUI KM biar akurat.',
+        body: detail,
         icon: 'icon-192.png',
         badge: 'icon-192.png',
         tag: 'bsc-sparepart-' + status,
@@ -4462,17 +4554,12 @@ function bscCekPagiKeselamatan(){
   var terakhir='';
   try{ terakhir=localStorage.getItem('bsc_last_notif_pagi')||''; }catch(e){}
   if(terakhir===hariIni) return;
-  var pesanPagi='Selamat pagi! Sebelum panasin mesin, cek rem, ban, lampu, oli dulu ya.';
-  if('Notification' in window && Notification.permission==='granted'){
-    new Notification('BSC - Cek Kendaraan Pagi',{body:pesanPagi,icon:'icon-192.png',tag:'bsc-pagi-keselamatan'});
-  }
   try{ localStorage.setItem('bsc_last_notif_pagi',hariIni); }catch(e){}
   if(navigator.serviceWorker && navigator.serviceWorker.controller){
-    navigator.serviceWorker.controller.postMessage({type:'BSC_SETTING',notifKeselamatan:pil,lastNotifPagi:hariIni});
+    navigator.serviceWorker.controller.postMessage({type:'BSC_NOTIF_PAGI', judul:'OtoKu - Pemeriksaan Pagi', isi:'Selamat pagi. Sebelum berkendara, periksa rem, ban, lampu, dan oli kendaraan Anda.', notifKeselamatan:pil, lastNotifPagi:hariIni, tgl:hariIni});
   }
 }
 bscCekPagiKeselamatan();
-setInterval(bscCekPagiKeselamatan,10*60*1000);
 </script>
 <!-- SELESAI - NOTIF PAGI KESELAMATAN -->
 <!-- BSC SW + PERIODIC SYNC - SUNTIK DISINI -->
@@ -4512,7 +4599,29 @@ navigator.serviceWorker.register('sw.js').then(function(reg){
   }
 }).catch(function(e){});
 if('Notification' in window && Notification.permission==='default'){
-  document.addEventListener('click',function(){ Notification.requestPermission(); },{once:true});
+  document.addEventListener('click',function(){ Notification.requestPermission().then(function(p){ if(p==='granted') bscSubscribePush(); }); },{once:true});
+}
+if('Notification' in window && Notification.permission==='granted'){
+  bscSubscribePush();
+}
+function bscSubscribePush(){
+  if(!('serviceWorker' in navigator) || !('PushManager' in window)) return;
+  navigator.serviceWorker.ready.then(function(reg){
+    reg.pushManager.getSubscription().then(function(sub){
+      if(sub) { bscKirimSubKeSupabase(sub); return; }
+      var key = 'BSC_VAPID_PUBLIC_KEY_GANTI_DISINI';
+      if(key.indexOf('GANTI')>-1) return;
+      reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:key}).then(function(sub2){
+        bscKirimSubKeSupabase(sub2);
+      }).catch(function(e){});
+    });
+  }).catch(function(e){});
+}
+function bscKirimSubKeSupabase(sub){
+  try{ localStorage.setItem('bsc_push_sub', JSON.stringify(sub)); }catch(e){}
+  if(window.supabaseClient){
+    window.supabaseClient.from('push_subscriptions').upsert({endpoint:sub.endpoint, sub:sub, email:localStorage.getItem('emailPengguna')||''},{onConflict:'endpoint'}).then(function(){});
+  }
 }
 })();
 </script>
@@ -4941,16 +5050,18 @@ function bscCekJtPagi(){
       var jt=new Date(x.jtTgl+'T00:00:00'); jt.setHours(0,0,0,0);
       var n=new Date(); n.setHours(0,0,0,0);
       var sisa=Math.ceil((jt-n)/86400000);
-      if(sisa<=60) list.push((x.jtJenis||x.jenis||'JT')+' '+(x.jtKet||'')+' sisa '+sisa+' hari');
+      if(sisa<=60) list.push((x.jtJenis||x.jenis||'Dokumen')+' '+(x.jtKet||'')+' jatuh tempo dalam '+sisa+' hari');
     });
     if(!list.length) return;
     localStorage.setItem('bsc_jt_tgl',hariIni);
-    if('Notification' in window && Notification.permission==='granted'){
-      new Notification('BSC - JATUH TEMPO DEKAT', {body:list.join('\n')+'\nSiapin cuan dari sekarang.', icon:'icon-192.png', tag:'bsc-jt'});
+        if(navigator.serviceWorker && navigator.serviceWorker.controller){
+      navigator.serviceWorker.controller.postMessage({type:'BSC_NOTIF_JT', judul:'OtoKu - Jatuh Tempo', isi:list.join('
+')+'
+Segera lakukan perpanjangan untuk menghindari denda.', list:list, tgl:hariIni});
     }
   }catch(e){}
 }
-setInterval(bscCekJtPagi,60000); bscCekJtPagi();
+bscCekJtPagi();
 </script>
 <script>
 let dataKirim = null;
@@ -5056,11 +5167,13 @@ let micKmRec=null,micKmJalan=false;
 function mulaiMicKm(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const s=document.getElementById('micKmStatus');
-  const b=document.getElementById('btnMicKm');
-  if(!SR){s.textContent='HP ini belum support mic, ketik manual aja';return;}
+  if(!SR){s.textContent='HP ini belum support mic, ketik manual';return;}
   if(micKmJalan){try{micKmRec.stop()}catch(e){}return;}
   micKmRec=new SR();micKmRec.lang='id-ID';micKmRec.interimResults=false;
-  micKmJalan=true;b.style.background='#111';
+  micKmJalan=true;
+  document.getElementById('micBodyKm').setAttribute('fill','#e11d2e');
+  document.getElementById('micArcKm').setAttribute('stroke','#e11d2e');
+  document.getElementById('micLineKm').setAttribute('stroke','#e11d2e');
   s.textContent='Mendengarkan... ngomong angka KM nya';
   micKmRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
@@ -5068,14 +5181,36 @@ function mulaiMicKm(){
     if(a>0){document.getElementById('km_baru').value=a;cekKm();s.textContent='Kedengeran: '+txt+' -> '+a;}
     else{s.textContent='Ga kedengeran angkanya: '+txt;}
   };
-  micKmRec.onerror=function(){s.textContent='Mic gagal, ketik manual aja';};
-  micKmRec.onend=function(){micKmJalan=false;b.style.background='#e11d2e';if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';};
-  try{micKmRec.start()}catch(e){micKmJalan=false;b.style.background='#e11d2e';}
+  micKmRec.onerror=function(){
+    s.textContent='Mic gagal, ketik manual';
+    document.getElementById('micBodyKm').setAttribute('fill','#8a9bb5');
+    document.getElementById('micArcKm').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micLineKm').setAttribute('stroke','#8a9bb5');
+  };
+  micKmRec.onend=function(){
+    micKmJalan=false;
+    document.getElementById('micBodyKm').setAttribute('fill','#8a9bb5');
+    document.getElementById('micArcKm').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micLineKm').setAttribute('stroke','#8a9bb5');
+    if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';
+  };
+  try{micKmRec.start()}catch(e){
+    micKmJalan=false;
+    document.getElementById('micBodyKm').setAttribute('fill','#9fb0c3');
+document.getElementById('micArcKm').setAttribute('stroke','#9fb0c3');
+document.getElementById('micLineKm').setAttribute('stroke','#9fb0c3');
+  }
 }
 function parseAngkaKm(txt){
   let d=txt.replace(/[^0-9]/g,'');
   if(d && txt.search(/[0-9]/)>-1) return parseInt(d);
-  const u={nol:0,satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9};
+  const u={nol:0,kosong:0,satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9};
+  let kata=txt.split(' ').filter(function(x){return x;});
+  // MODE 1: NGOMONG SATU-SATU, cth: lima kosong kosong kosong
+  let semuaDigit = kata.length>1 && kata.every(function(k){ return k in u; });
+  if(semuaDigit){
+    return parseInt(kata.map(function(k){return u[k];}).join(''));
+  }
   function bw(n){
     if(!n.length)return 0;
     if(n.length===1 && n[0] in u)return u[n[0]];
@@ -5088,8 +5223,435 @@ function parseAngkaKm(txt){
     if(n[0]==='seribu')return 1000;
     return 0;
   }
-  let h=bw(txt.split(' '));
+  let h=bw(kata);
   return h>0?h:(d?parseInt(d):0);
+}
+</script>
+<script>
+let micSpKmRec=null,micSpKmJalan=false;
+function mulaiMicSpKm(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const s=document.getElementById('micSpKmStatus');
+  if(!SR){s.textContent='HP ini belum support mic, ketik manual';return;}
+  if(micSpKmJalan){try{micSpKmRec.stop()}catch(e){}return;}
+  micSpKmRec=new SR();micSpKmRec.lang='id-ID';micSpKmRec.interimResults=false;
+  micSpKmJalan=true;
+  document.getElementById('micBodySpKm').setAttribute('fill','#e11d2e');
+  document.getElementById('micArcSpKm').setAttribute('stroke','#e11d2e');
+  document.getElementById('micLineSpKm').setAttribute('stroke','#e11d2e');
+  s.textContent='Mendengarkan... ngomong angka KM nya';
+  micSpKmRec.onresult=function(e){
+    let txt=e.results[0][0].transcript.toLowerCase().trim();
+    let a=parseAngkaKm(txt);
+    if(a>0){document.getElementById('sp_km').value=a;cekSp();s.textContent='Kedengeran: '+txt+' -> '+a;}
+    else{s.textContent='Ga kedengeran angkanya: '+txt;}
+  };
+  micSpKmRec.onerror=function(){
+    s.textContent='Mic gagal, ketik manual';
+    document.getElementById('micBodySpKm').setAttribute('fill','#8a9bb5');
+    document.getElementById('micArcSpKm').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micLineSpKm').setAttribute('stroke','#8a9bb5');
+  };
+  micSpKmRec.onend=function(){
+    micSpKmJalan=false;
+    document.getElementById('micBodySpKm').setAttribute('fill','#8a9bb5');
+    document.getElementById('micArcSpKm').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micLineSpKm').setAttribute('stroke','#8a9bb5');
+    if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';
+  };
+  try{micSpKmRec.start()}catch(e){
+    micSpKmJalan=false;
+    document.getElementById('micBodySpKm').setAttribute('fill','#9fb0c3');
+    document.getElementById('micArcSpKm').setAttribute('stroke','#9fb0c3');
+    document.getElementById('micLineSpKm').setAttribute('stroke','#9fb0c3');
+  }
+}
+</script>
+<script>
+let micCostKmRec=null,micCostKmJalan=false;
+function mulaiMicCostKm(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const s=document.getElementById('micCostKmStatus');
+  if(!SR){s.textContent='HP ini belum support mic, ketik manual';return;}
+  if(micCostKmJalan){try{micCostKmRec.stop()}catch(e){}return;}
+  micCostKmRec=new SR();micCostKmRec.lang='id-ID';micCostKmRec.interimResults=false;
+  micCostKmJalan=true;
+  document.getElementById('micBodyCostKm').setAttribute('fill','#e11d2e');
+  document.getElementById('micArcCostKm').setAttribute('stroke','#e11d2e');
+  document.getElementById('micLineCostKm').setAttribute('stroke','#e11d2e');
+  s.textContent='Mendengarkan... ngomong angka KM nya';
+  micCostKmRec.onresult=function(e){
+    let txt=e.results[0][0].transcript.toLowerCase().trim();
+    let a=parseAngkaKm(txt);
+    if(a>0){document.getElementById('cost_km').value=a;cekCost();s.textContent='Kedengeran: '+txt+' -> '+a;}
+    else{s.textContent='Ga kedengeran angkanya: '+txt;}
+  };
+  micCostKmRec.onerror=function(){
+    s.textContent='Mic gagal, ketik manual';
+    document.getElementById('micBodyCostKm').setAttribute('fill','#8a9bb5');
+    document.getElementById('micArcCostKm').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micLineCostKm').setAttribute('stroke','#8a9bb5');
+  };
+  micCostKmRec.onend=function(){
+    micCostKmJalan=false;
+    document.getElementById('micBodyCostKm').setAttribute('fill','#8a9bb5');
+    document.getElementById('micArcCostKm').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micLineCostKm').setAttribute('stroke','#8a9bb5');
+    if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';
+  };
+  try{micCostKmRec.start()}catch(e){
+    micCostKmJalan=false;
+    document.getElementById('micBodyCostKm').setAttribute('fill','#9fb0c3');
+    document.getElementById('micArcCostKm').setAttribute('stroke','#9fb0c3');
+    document.getElementById('micLineCostKm').setAttribute('stroke','#9fb0c3');
+  }
+}
+</script>
+<script>
+let micBbmAwalRec=null,micBbmAwalJalan=false;
+function mulaiMicBbmAwal(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const s=document.getElementById('micBbmAwalStatus');
+  if(!SR){s.textContent='HP ini belum support mic, ketik manual';return;}
+  if(micBbmAwalJalan){try{micBbmAwalRec.stop()}catch(e){}return;}
+  micBbmAwalRec=new SR();micBbmAwalRec.lang='id-ID';micBbmAwalRec.interimResults=false;
+  micBbmAwalJalan=true;
+  document.getElementById('micBodyBbmAwal').setAttribute('fill','#e11d2e');
+  document.getElementById('micArcBbmAwal').setAttribute('stroke','#e11d2e');
+  document.getElementById('micLineBbmAwal').setAttribute('stroke','#e11d2e');
+  s.textContent='Mendengarkan... ngomong angka KM nya';
+  micBbmAwalRec.onresult=function(e){
+    let txt=e.results[0][0].transcript.toLowerCase().trim();
+    let a=parseAngkaKm(txt);
+    if(a>0){document.getElementById('bbm_kmAwal').value=a;cekBbm();s.textContent='Kedengeran: '+txt+' -> '+a;}
+    else{s.textContent='Ga kedengeran angkanya: '+txt;}
+  };
+  micBbmAwalRec.onerror=function(){
+    s.textContent='Mic gagal, ketik manual';
+    document.getElementById('micBodyBbmAwal').setAttribute('fill','#8a9bb5');
+    document.getElementById('micArcBbmAwal').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micLineBbmAwal').setAttribute('stroke','#8a9bb5');
+  };
+  micBbmAwalRec.onend=function(){
+    micBbmAwalJalan=false;
+    document.getElementById('micBodyBbmAwal').setAttribute('fill','#8a9bb5');
+    document.getElementById('micArcBbmAwal').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micLineBbmAwal').setAttribute('stroke','#8a9bb5');
+    if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';
+  };
+  try{micBbmAwalRec.start()}catch(e){
+    micBbmAwalJalan=false;
+    document.getElementById('micBodyBbmAwal').setAttribute('fill','#9fb0c3');
+    document.getElementById('micArcBbmAwal').setAttribute('stroke','#9fb0c3');
+    document.getElementById('micLineBbmAwal').setAttribute('stroke','#9fb0c3');
+  }
+}
+let micBbmAkhirRec=null,micBbmAkhirJalan=false;
+function mulaiMicBbmAkhir(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const s=document.getElementById('micBbmAkhirStatus');
+  if(!SR){s.textContent='HP ini belum support mic, ketik manual';return;}
+  if(micBbmAkhirJalan){try{micBbmAkhirRec.stop()}catch(e){}return;}
+  micBbmAkhirRec=new SR();micBbmAkhirRec.lang='id-ID';micBbmAkhirRec.interimResults=false;
+  micBbmAkhirJalan=true;
+  document.getElementById('micBodyBbmAkhir').setAttribute('fill','#e11d2e');
+  document.getElementById('micArcBbmAkhir').setAttribute('stroke','#e11d2e');
+  document.getElementById('micLineBbmAkhir').setAttribute('stroke','#e11d2e');
+  s.textContent='Mendengarkan... ngomong angka KM nya';
+  micBbmAkhirRec.onresult=function(e){
+    let txt=e.results[0][0].transcript.toLowerCase().trim();
+    let a=parseAngkaKm(txt);
+    if(a>0){document.getElementById('bbm_kmAkhir').value=a;cekBbm();s.textContent='Kedengeran: '+txt+' -> '+a;}
+    else{s.textContent='Ga kedengeran angkanya: '+txt;}
+  };
+  micBbmAkhirRec.onerror=function(){
+    s.textContent='Mic gagal, ketik manual';
+    document.getElementById('micBodyBbmAkhir').setAttribute('fill','#8a9bb5');
+    document.getElementById('micArcBbmAkhir').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micLineBbmAkhir').setAttribute('stroke','#8a9bb5');
+  };
+  micBbmAkhirRec.onend=function(){
+    micBbmAkhirJalan=false;
+    document.getElementById('micBodyBbmAkhir').setAttribute('fill','#8a9bb5');
+    document.getElementById('micArcBbmAkhir').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micLineBbmAkhir').setAttribute('stroke','#8a9bb5');
+    if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';
+  };
+  try{micBbmAkhirRec.start()}catch(e){
+    micBbmAkhirJalan=false;
+    document.getElementById('micBodyBbmAkhir').setAttribute('fill','#9fb0c3');
+    document.getElementById('micArcBbmAkhir').setAttribute('stroke','#9fb0c3');
+    document.getElementById('micLineBbmAkhir').setAttribute('stroke','#9fb0c3');
+  }
+}
+</script>
+<script>
+let micSpRataRec=null,micSpRataJalan=false;
+function mulaiMicSpRata(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const s=document.getElementById('micSpRataStatus');
+  if(!SR){s.textContent='HP ini belum support mic, ketik manual';return;}
+  if(micSpRataJalan){try{micSpRataRec.stop()}catch(e){}return;}
+  micSpRataRec=new SR();micSpRataRec.lang='id-ID';micSpRataRec.interimResults=false;
+  micSpRataJalan=true;
+  document.getElementById('micBodySpRata').setAttribute('fill','#e11d2e');
+  document.getElementById('micArcSpRata').setAttribute('stroke','#e11d2e');
+  document.getElementById('micLineSpRata').setAttribute('stroke','#e11d2e');
+  s.textContent='Mendengarkan... ngomong angka KM nya';
+  micSpRataRec.onresult=function(e){
+    let txt=e.results[0][0].transcript.toLowerCase().trim();
+    let a=parseAngkaKm(txt);
+    if(a>0){document.getElementById('sp_rata').value=a;cekSp();s.textContent='Kedengeran: '+txt+' -> '+a;}
+    else{s.textContent='Ga kedengeran angkanya: '+txt;}
+  };
+  micSpRataRec.onerror=function(){
+    s.textContent='Mic gagal, ketik manual';
+    document.getElementById('micBodySpRata').setAttribute('fill','#8a9bb5');
+    document.getElementById('micArcSpRata').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micLineSpRata').setAttribute('stroke','#8a9bb5');
+  };
+  micSpRataRec.onend=function(){
+    micSpRataJalan=false;
+    document.getElementById('micBodySpRata').setAttribute('fill','#8a9bb5');
+    document.getElementById('micArcSpRata').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micLineSpRata').setAttribute('stroke','#8a9bb5');
+    if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';
+  };
+  try{micSpRataRec.start()}catch(e){
+    micSpRataJalan=false;
+    document.getElementById('micBodySpRata').setAttribute('fill','#9fb0c3');
+    document.getElementById('micArcSpRata').setAttribute('stroke','#9fb0c3');
+    document.getElementById('micLineSpRata').setAttribute('stroke','#9fb0c3');
+  }
+}
+</script>
+<script>
+let micSpHargaRec=null,micSpHargaJalan=false;
+function mulaiMicSpHarga(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const s=document.getElementById('micSpHargaStatus');
+  if(!SR){s.textContent='HP ini belum support mic, ketik manual';return;}
+  if(micSpHargaJalan){try{micSpHargaRec.stop()}catch(e){}return;}
+  micSpHargaRec=new SR();micSpHargaRec.lang='id-ID';micSpHargaRec.interimResults=false;
+  micSpHargaJalan=true;
+  document.getElementById('micBodySpHarga').setAttribute('fill','#e11d2e');
+  document.getElementById('micArcSpHarga').setAttribute('stroke','#e11d2e');
+  document.getElementById('micLineSpHarga').setAttribute('stroke','#e11d2e');
+  s.textContent='Mendengarkan... ngomong angka KM nya';
+  micSpHargaRec.onresult=function(e){
+    let txt=e.results[0][0].transcript.toLowerCase().trim();
+    let a=parseAngkaKm(txt);
+    if(a>0){document.getElementById('sp_harga').value=a;cekSp();s.textContent='Kedengeran: '+txt+' -> '+a;}
+    else{s.textContent='Ga kedengeran angkanya: '+txt;}
+  };
+  micSpHargaRec.onerror=function(){
+    s.textContent='Mic gagal, ketik manual';
+    document.getElementById('micBodySpHarga').setAttribute('fill','#8a9bb5');
+    document.getElementById('micArcSpHarga').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micLineSpHarga').setAttribute('stroke','#8a9bb5');
+  };
+  micSpHargaRec.onend=function(){
+    micSpHargaJalan=false;
+    document.getElementById('micBodySpHarga').setAttribute('fill','#8a9bb5');
+    document.getElementById('micArcSpHarga').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micLineSpHarga').setAttribute('stroke','#8a9bb5');
+    if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';
+  };
+  try{micSpHargaRec.start()}catch(e){
+    micSpHargaJalan=false;
+    document.getElementById('micBodySpHarga').setAttribute('fill','#9fb0c3');
+    document.getElementById('micArcSpHarga').setAttribute('stroke','#9fb0c3');
+    document.getElementById('micLineSpHarga').setAttribute('stroke','#9fb0c3');
+  }
+}
+</script>
+<script>
+let micSpIntervalRec=null,micSpIntervalJalan=false;
+function mulaiMicSpInterval(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const s=document.getElementById('micSpIntervalStatus');
+  if(!SR){s.textContent='HP ini belum support mic, ketik manual';return;}
+  if(micSpIntervalJalan){try{micSpIntervalRec.stop()}catch(e){}return;}
+  micSpIntervalRec=new SR();micSpIntervalRec.lang='id-ID';micSpIntervalRec.interimResults=false;
+  micSpIntervalJalan=true;
+  document.getElementById('micBodySpInterval').setAttribute('fill','#e11d2e');
+  document.getElementById('micArcSpInterval').setAttribute('stroke','#e11d2e');
+  document.getElementById('micLineSpInterval').setAttribute('stroke','#e11d2e');
+  s.textContent='Mendengarkan... ngomong angka KM nya';
+  micSpIntervalRec.onresult=function(e){
+    let txt=e.results[0][0].transcript.toLowerCase().trim();
+    let a=parseAngkaKm(txt);
+    if(a>0){document.getElementById('sp_interval').value=a;cekSp();s.textContent='Kedengeran: '+txt+' -> '+a;}
+    else{s.textContent='Ga kedengeran angkanya: '+txt;}
+  };
+  micSpIntervalRec.onerror=function(){
+    s.textContent='Mic gagal, ketik manual';
+    document.getElementById('micBodySpInterval').setAttribute('fill','#8a9bb5');
+    document.getElementById('micArcSpInterval').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micLineSpInterval').setAttribute('stroke','#8a9bb5');
+  };
+  micSpIntervalRec.onend=function(){
+    micSpIntervalJalan=false;
+    document.getElementById('micBodySpInterval').setAttribute('fill','#8a9bb5');
+    document.getElementById('micArcSpInterval').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micLineSpInterval').setAttribute('stroke','#8a9bb5');
+    if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';
+  };
+  try{micSpIntervalRec.start()}catch(e){
+    micSpIntervalJalan=false;
+    document.getElementById('micBodySpInterval').setAttribute('fill','#9fb0c3');
+    document.getElementById('micArcSpInterval').setAttribute('stroke','#9fb0c3');
+    document.getElementById('micLineSpInterval').setAttribute('stroke','#9fb0c3');
+  }
+}
+</script>
+<script>
+let micCostHargaRec=null,micCostHargaJalan=false;
+function mulaiMicCostHarga(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const s=document.getElementById('micCostHargaStatus');
+  if(!SR){s.textContent='HP ini belum support mic, ketik manual';return;}
+  if(micCostHargaJalan){try{micCostHargaRec.stop()}catch(e){}return;}
+  micCostHargaRec=new SR();micCostHargaRec.lang='id-ID';micCostHargaRec.interimResults=false;
+  micCostHargaJalan=true;
+  document.getElementById('micBodyCostHarga').setAttribute('fill','#e11d2e');
+  document.getElementById('micArcCostHarga').setAttribute('stroke','#e11d2e');
+  document.getElementById('micLineCostHarga').setAttribute('stroke','#e11d2e');
+  s.textContent='Mendengarkan... ngomong angka KM nya';
+  micCostHargaRec.onresult=function(e){
+    let txt=e.results[0][0].transcript.toLowerCase().trim();
+    let a=parseAngkaKm(txt);
+    if(a>0){document.getElementById('cost_harga').value=a;cekCost();s.textContent='Kedengeran: '+txt+' -> '+a;}
+    else{s.textContent='Ga kedengeran angkanya: '+txt;}
+  };
+  micCostHargaRec.onerror=function(){
+    s.textContent='Mic gagal, ketik manual';
+    document.getElementById('micBodyCostHarga').setAttribute('fill','#8a9bb5');
+    document.getElementById('micArcCostHarga').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micLineCostHarga').setAttribute('stroke','#8a9bb5');
+  };
+  micCostHargaRec.onend=function(){
+    micCostHargaJalan=false;
+    document.getElementById('micBodyCostHarga').setAttribute('fill','#8a9bb5');
+    document.getElementById('micArcCostHarga').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micLineCostHarga').setAttribute('stroke','#8a9bb5');
+    if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';
+  };
+  try{micCostHargaRec.start()}catch(e){
+    micCostHargaJalan=false;
+    document.getElementById('micBodyCostHarga').setAttribute('fill','#9fb0c3');
+    document.getElementById('micArcCostHarga').setAttribute('stroke','#9fb0c3');
+    document.getElementById('micLineCostHarga').setAttribute('stroke','#9fb0c3');
+  }
+}
+</script>
+<script>
+let micBbmHargaLiterRec=null,micBbmHargaLiterJalan=false;
+function mulaiMicBbmHargaLiter(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const s=document.getElementById('micBbmHargaLiterStatus');
+  if(!SR){s.textContent='HP ini belum support mic, ketik manual';return;}
+  if(micBbmHargaLiterJalan){try{micBbmHargaLiterRec.stop()}catch(e){}return;}
+  micBbmHargaLiterRec=new SR();micBbmHargaLiterRec.lang='id-ID';micBbmHargaLiterRec.interimResults=false;
+  micBbmHargaLiterJalan=true;
+  document.getElementById('micBodyBbmHargaLiter').setAttribute('fill','#e11d2e');
+  document.getElementById('micArcBbmHargaLiter').setAttribute('stroke','#e11d2e');
+  document.getElementById('micLineBbmHargaLiter').setAttribute('stroke','#e11d2e');
+  s.textContent='Mendengarkan... ngomong angka KM nya';
+  micBbmHargaLiterRec.onresult=function(e){
+    let txt=e.results[0][0].transcript.toLowerCase().trim();
+    let a=parseAngkaKm(txt);
+    if(a>0){document.getElementById('bbm_hargaLiter').value=a;cekBbm();s.textContent='Kedengeran: '+txt+' -> '+a;}
+    else{s.textContent='Ga kedengeran angkanya: '+txt;}
+  };
+  micBbmHargaLiterRec.onerror=function(){
+    s.textContent='Mic gagal, ketik manual';
+    document.getElementById('micBodyBbmHargaLiter').setAttribute('fill','#8a9bb5');
+    document.getElementById('micArcBbmHargaLiter').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micLineBbmHargaLiter').setAttribute('stroke','#8a9bb5');
+  };
+  micBbmHargaLiterRec.onend=function(){
+    micBbmHargaLiterJalan=false;
+    document.getElementById('micBodyBbmHargaLiter').setAttribute('fill','#8a9bb5');
+    document.getElementById('micArcBbmHargaLiter').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micLineBbmHargaLiter').setAttribute('stroke','#8a9bb5');
+    if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';
+  };
+  try{micBbmHargaLiterRec.start()}catch(e){
+    micBbmHargaLiterJalan=false;
+    document.getElementById('micBodyBbmHargaLiter').setAttribute('fill','#9fb0c3');
+    document.getElementById('micArcBbmHargaLiter').setAttribute('stroke','#9fb0c3');
+    document.getElementById('micLineBbmHargaLiter').setAttribute('stroke','#9fb0c3');
+  }
+}
+</script>
+<script>
+function parseAngkaLiter(txt){
+  txt=(txt||'').toLowerCase().trim();
+  txt=txt.replace('liter','').replace('litre','').trim();
+  const digitMap={nol:'0',kosong:'0',satu:'1',dua:'2',tiga:'3',empat:'4',lima:'5',enam:'6',tujuh:'7',delapan:'8',sembilan:'9'};
+  if(txt.indexOf('setengah')>-1){
+    let sebelum=txt.replace('setengah','').trim();
+    let bulat=sebelum?parseAngkaKm(sebelum):0;
+    return bulat+0.5;
+  }
+  let pisah=null;
+  if(txt.indexOf('koma')>-1) pisah='koma';
+  else if(txt.indexOf('titik')>-1) pisah='titik';
+  if(pisah){
+    let parts=txt.split(pisah);
+    let kiri=parseAngkaKm(parts[0].trim());
+    let kananWords=parts[1].trim().split(/\s+/);
+    let kananStr='';
+    kananWords.forEach(function(w){
+      if(digitMap[w]!==undefined) kananStr+=digitMap[w];
+      else{
+        let n=parseAngkaKm(w);
+        if(n>0) kananStr+=n;
+      }
+    });
+    if(kananStr==='') return kiri;
+    return parseFloat(kiri+'.'+kananStr);
+  }
+  return parseAngkaKm(txt);
+}
+let micBbmLiterRec=null,micBbmLiterJalan=false;
+function mulaiMicBbmLiter(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const s=document.getElementById('micBbmLiterStatus');
+  if(!SR){s.textContent='HP ini belum support mic, ketik manual';return;}
+  if(micBbmLiterJalan){try{micBbmLiterRec.stop()}catch(e){}return;}
+  micBbmLiterRec=new SR();micBbmLiterRec.lang='id-ID';micBbmLiterRec.interimResults=false;
+  micBbmLiterJalan=true;
+  document.getElementById('micBodyBbmLiter').setAttribute('fill','#e11d2e');
+  document.getElementById('micArcBbmLiter').setAttribute('stroke','#e11d2e');
+  document.getElementById('micLineBbmLiter').setAttribute('stroke','#e11d2e');
+  s.textContent='Mendengarkan... ngomong liter nya';
+  micBbmLiterRec.onresult=function(e){
+    let txt=e.results[0][0].transcript.toLowerCase().trim();
+    let a=parseAngkaLiter(txt);
+    if(a>0){document.getElementById('bbm_liter').value=a;cekBbm();s.textContent='Kedengeran: '+txt+' -> '+a;}
+    else{s.textContent='Ga kedengeran angkanya: '+txt;}
+  };
+  micBbmLiterRec.onerror=function(){
+    s.textContent='Mic gagal, ketik manual';
+    document.getElementById('micBodyBbmLiter').setAttribute('fill','#8a9bb5');
+    document.getElementById('micArcBbmLiter').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micLineBbmLiter').setAttribute('stroke','#8a9bb5');
+  };
+  micBbmLiterRec.onend=function(){
+    micBbmLiterJalan=false;
+    document.getElementById('micBodyBbmLiter').setAttribute('fill','#8a9bb5');
+    document.getElementById('micArcBbmLiter').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micLineBbmLiter').setAttribute('stroke','#8a9bb5');
+    if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';
+  };
+  try{micBbmLiterRec.start()}catch(e){
+    micBbmLiterJalan=false;
+    document.getElementById('micBodyBbmLiter').setAttribute('fill','#9fb0c3');
+    document.getElementById('micArcBbmLiter').setAttribute('stroke','#9fb0c3');
+    document.getElementById('micLineBbmLiter').setAttribute('stroke','#9fb0c3');
+  }
 }
 </script>
 </body>
