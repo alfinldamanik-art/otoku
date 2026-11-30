@@ -1098,7 +1098,7 @@ document.addEventListener('change', function(e){
   <div style="font-size:17px;font-weight:800;color:#000;">Hasil Scan:</div>
   <span onclick="hapusHasilTes()" style="color:#cc0000;font-weight:700;font-size:13px;text-decoration:underline;cursor:pointer;">Hapus</span>
 </div>
-<div id="hasilTes" style="background:linear-gradient(180deg,rgba(255,255,255,0.95) 0%,rgba(255,255,255,0.35) 45%,rgba(255,255,255,0.10) 50%,rgba(255,255,255,0.35) 100%);color:#000 !important;font-weight:600;font-size:14px;padding:14px 12px;border-radius:12px;min-height:48px;border:1px solid rgba(255,255,255,0.9);box-shadow:0 4px 12px rgba(0,0,0,0.25),inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(255,255,255,0.4);backdrop-filter:blur(6px);">Belum di-scan...</div>
+<div id="hasilTes" style="background:linear-gradient(180deg,rgba(255,255,255,0.95) 0%,rgba(255,255,255,0.35) 45%,rgba(255,255,255,0.10) 50%,rgba(255,255,255,0.35) 100%);color:#000 !important;font-weight:600;font-size:14px;padding:14px 12px;border-radius:12px;min-height:48px;border:1px solid rgba(255,255,255,0.9);box-shadow:0 4px 12px rgba(0,0,0,0.25),inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(255,255,255,0.4);backdrop-filter:blur(6px);">Belum ada hasil pindaian</div>
 <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#666;margin-top:10px;margin-bottom:14px;">
   <span id="jamTes"></span>
 </div>
@@ -3994,11 +3994,11 @@ function updateTes(){
   var st = document.getElementById('statusTes');
   if(tesHasil){
     hasilEl.innerHTML = '<b>Kode:</b> ' + tesHasil;
-    if(jamEl) jamEl.textContent = 'Terakhir scan: ' + jamTes;
+    if(jamEl) jamEl.textContent = 'Terakhir dipindai: ' + jamTes;
     teksBtn.textContent = 'PENCARIAN';
-    if(st) st.textContent = 'Hapus untuk memulai';
+    if(st) st.textContent = 'Hapus untuk memulai kembali';
   } else {
-    hasilEl.innerHTML = 'Belum di-scan...';
+    hasilEl.innerHTML = 'Belum ada hasil pindaian';
     if(jamEl) jamEl.textContent = '';
     teksBtn.textContent = 'SCAN BARCODE';
     if(st) st.textContent = '';
@@ -4015,7 +4015,7 @@ function aksiTesUtama(){
 
 function hapusHasilTes(){
   if(!tesHasil) return;
-  tampilPopupKonfirmasiBSC('Hapus ' + tesHasil + ' ? Tombol bakal balik jadi SCAN BARCODE.', 'HAPUS HASIL TES', ()=>{
+  tampilPopupKonfirmasiBSC(tesHasil + ' ? Kembali ke SCAN BARCODE.', 'HAPUS HASIL TES', ()=>{
     tesHasil = ''; jamTes = '';
     localStorage.removeItem('hasilScanTerakhir');
     localStorage.removeItem('jamScanTerakhir');
@@ -4028,11 +4028,13 @@ var scannerTesAktif = null;
 function bukaScannerTes(){
   var ov = document.getElementById('scannerTesOverlay');
   ov.style.display = 'flex';
+  var reader = document.getElementById('readerTes');
+  reader.innerHTML = '<div style="color:#fff;padding:20px;text-align:center;">Meminta izin kamera...</div>';
   function mulai(){
     try{ if(scannerTesAktif){ scannerTesAktif.stop().catch(function(){}); } }catch(e){}
     var hq = new Html5Qrcode('readerTes');
     scannerTesAktif = hq;
-    hq.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 280, height: 160 } }, function(decodedText){
+    hq.start({ facingMode: 'environment' }, { fps: 20, qrbox: { width: 320, height: 220 } }, function(decodedText){
       tesHasil = decodedText;
       jamTes = new Date().toLocaleString('id-ID');
       localStorage.setItem('hasilScanTerakhir', tesHasil);
@@ -4040,15 +4042,27 @@ function bukaScannerTes(){
       tutupScannerTes();
       updateTes();
     }, function(){ }).catch(function(err){
-      document.getElementById('readerTes').innerHTML = '<div style="color:#fff;padding:20px;text-align:center;">Kamera gagal dibuka. Pastikan di github Pages (HTTPS) & izin kamera aktif.</div>';
+      reader.innerHTML = '<div style="color:#fff;padding:20px;text-align:center;line-height:1.6;">Kamera tidak dapat dibuka.<br><br>Pastikan izin kamera telah diberikan pada aplikasi ini.<br><br>Pengaturan > Aplikasi > OtoKu > Izin > Kamera</div>';
     });
   }
-  if(window.Html5Qrcode){ mulai(); return; }
-  var s = document.createElement('script');
-  s.src = 'https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';
-  s.onload = mulai;
-  s.onerror = function(){ document.getElementById('readerTes').innerHTML = '<div style="color:#fff;padding:20px;text-align:center;">Gagal load scanner. Cek internet.</div>'; };
-  document.head.appendChild(s);
+  function loadLaluMulai(){
+    if(window.Html5Qrcode){ mulai(); return; }
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';
+    s.onload = mulai;
+    s.onerror = function(){ reader.innerHTML = '<div style="color:#fff;padding:20px;text-align:center;">Gagal memuat pemindai. Periksa koneksi internet Anda.</div>'; };
+    document.head.appendChild(s);
+  }
+  if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }).then(function(stream){
+      stream.getTracks().forEach(function(t){ t.stop(); });
+      loadLaluMulai();
+    }).catch(function(err){
+      reader.innerHTML = '<div style="color:#fff;padding:20px;text-align:center;line-height:1.6;">Izin kamera ditolak.<br><br>Untuk memindai barcode, Anda perlu mengizinkan akses kamera.<br><br>Pengaturan > Aplikasi > OtoKu > Izin > Kamera > Izinkan<br><br>Setelah itu, silakan coba kembali.</div>';
+    });
+  } else {
+    reader.innerHTML = '<div style="color:#fff;padding:20px;text-align:center;line-height:1.6;">Perangkat ini belum mendukung akses kamera.</div>';
+  }
 }
 function tutupScannerTes(){
   var ov = document.getElementById('scannerTesOverlay');
@@ -4249,7 +4263,7 @@ function bscUpdateGrup(){
   });
   var info=document.getElementById('bscCekInfo');
   if(info){
-    if(done===5) info.textContent='Semua sudah diperiksa (5/5) - masuk dashboard...';
+    if(done===5) info.textContent='Semua sudah diperiksa (5/5), melanjutkan ke beranda...';
   }
   if(done===5){
     setTimeout(function(){
@@ -5167,22 +5181,22 @@ let micKmRec=null,micKmJalan=false;
 function mulaiMicKm(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const s=document.getElementById('micKmStatus');
-  if(!SR){s.textContent='HP ini belum support mic, ketik manual';return;}
+  if(!SR){s.textContent='Perangkat ini belum mendukung mikrofon, silakan ketik manual';return;}
   if(micKmJalan){try{micKmRec.stop()}catch(e){}return;}
   micKmRec=new SR();micKmRec.lang='id-ID';micKmRec.interimResults=false;
   micKmJalan=true;
   document.getElementById('micBodyKm').setAttribute('fill','#e11d2e');
   document.getElementById('micArcKm').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineKm').setAttribute('stroke','#e11d2e');
-  s.textContent='Mendengarkan... ngomong angka KM nya';
+  s.textContent='Ucapkan  KM nya';
   micKmRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     let a=parseAngkaKm(txt);
-    if(a>0){document.getElementById('km_baru').value=a;cekKm();s.textContent='Kedengeran: '+txt+' -> '+a;}
-    else{s.textContent='Ga kedengeran angkanya: '+txt;}
+    if(a>0){document.getElementById('km_baru').value=a;cekKm();s.textContent='Terdengar: '+txt+' -> '+a;}
+    else{s.textContent='Angka kurang jelas, silakan ucapkan kembali.';}
   };
   micKmRec.onerror=function(){
-    s.textContent='Mic gagal, ketik manual';
+    s.textContent='Mikrofon gagal, silakan ketik manual';
     document.getElementById('micBodyKm').setAttribute('fill','#8a9bb5');
     document.getElementById('micArcKm').setAttribute('stroke','#8a9bb5');
     document.getElementById('micLineKm').setAttribute('stroke','#8a9bb5');
@@ -5192,7 +5206,7 @@ function mulaiMicKm(){
     document.getElementById('micBodyKm').setAttribute('fill','#8a9bb5');
     document.getElementById('micArcKm').setAttribute('stroke','#8a9bb5');
     document.getElementById('micLineKm').setAttribute('stroke','#8a9bb5');
-    if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';
+    if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
   };
   try{micKmRec.start()}catch(e){
     micKmJalan=false;
@@ -5202,11 +5216,11 @@ document.getElementById('micLineKm').setAttribute('stroke','#9fb0c3');
   }
 }
 function parseAngkaKm(txt){
+  txt=(txt||'').toLowerCase().trim();
   let d=txt.replace(/[^0-9]/g,'');
   if(d && txt.search(/[0-9]/)>-1) return parseInt(d);
   const u={nol:0,kosong:0,satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9};
   let kata=txt.split(' ').filter(function(x){return x;});
-  // MODE 1: NGOMONG SATU-SATU, cth: lima kosong kosong kosong
   let semuaDigit = kata.length>1 && kata.every(function(k){ return k in u; });
   if(semuaDigit){
     return parseInt(kata.map(function(k){return u[k];}).join(''));
@@ -5223,6 +5237,30 @@ function parseAngkaKm(txt){
     if(n[0]==='seribu')return 1000;
     return 0;
   }
+  if(kata.indexOf('setengah')>-1){
+    // pola: dua puluh ribu dua setengah = 20250
+    let iRibu=kata.indexOf('ribu');
+    if(iRibu>-1){
+      let kiri=bw(kata.slice(0,iRibu));
+      let kananKata=kata.slice(iRibu+1).filter(function(k){return k!=='setengah';});
+      let kanan=bw(kananKata);
+      let kananFinal = (kanan>0 && kanan<10) ? kanan*100+50 : kanan+50;
+      if(!kananKata.length) kananFinal=500;
+      return (kiri||1)*1000 + kananFinal;
+    }
+    let tanpaSetengah=kata.filter(function(k){return k!=='setengah';});
+    let base=bw(tanpaSetengah);
+    if(kata.indexOf('ratus')>-1){
+      return base+50;
+    }
+    if(base>0 && base<10){
+      return base*100+50;
+    }
+    if(base>=10){
+      return base+50;
+    }
+    return 50;
+  }
   let h=bw(kata);
   return h>0?h:(d?parseInt(d):0);
 }
@@ -5232,22 +5270,22 @@ let micSpKmRec=null,micSpKmJalan=false;
 function mulaiMicSpKm(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const s=document.getElementById('micSpKmStatus');
-  if(!SR){s.textContent='HP ini belum support mic, ketik manual';return;}
+  if(!SR){s.textContent='Perangkat ini belum mendukung mikrofon, silakan ketik manual';return;}
   if(micSpKmJalan){try{micSpKmRec.stop()}catch(e){}return;}
   micSpKmRec=new SR();micSpKmRec.lang='id-ID';micSpKmRec.interimResults=false;
   micSpKmJalan=true;
   document.getElementById('micBodySpKm').setAttribute('fill','#e11d2e');
   document.getElementById('micArcSpKm').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineSpKm').setAttribute('stroke','#e11d2e');
-  s.textContent='Mendengarkan... ngomong angka KM nya';
+  s.textContent='Silakan ucapkan angka kilometer';
   micSpKmRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     let a=parseAngkaKm(txt);
-    if(a>0){document.getElementById('sp_km').value=a;cekSp();s.textContent='Kedengeran: '+txt+' -> '+a;}
-    else{s.textContent='Ga kedengeran angkanya: '+txt;}
+    if(a>0){document.getElementById('sp_km').value=a;cekSp();s.textContent='Terdengar: '+txt+' -> '+a;}
+    else{s.textContent='Angka tidak terdengar: '+txt;}
   };
   micSpKmRec.onerror=function(){
-    s.textContent='Mic gagal, ketik manual';
+    s.textContent='Mikrofon gagal, silakan ketik manual';
     document.getElementById('micBodySpKm').setAttribute('fill','#8a9bb5');
     document.getElementById('micArcSpKm').setAttribute('stroke','#8a9bb5');
     document.getElementById('micLineSpKm').setAttribute('stroke','#8a9bb5');
@@ -5257,7 +5295,7 @@ function mulaiMicSpKm(){
     document.getElementById('micBodySpKm').setAttribute('fill','#8a9bb5');
     document.getElementById('micArcSpKm').setAttribute('stroke','#8a9bb5');
     document.getElementById('micLineSpKm').setAttribute('stroke','#8a9bb5');
-    if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';
+    if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
   };
   try{micSpKmRec.start()}catch(e){
     micSpKmJalan=false;
@@ -5272,22 +5310,22 @@ let micCostKmRec=null,micCostKmJalan=false;
 function mulaiMicCostKm(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const s=document.getElementById('micCostKmStatus');
-  if(!SR){s.textContent='HP ini belum support mic, ketik manual';return;}
+  if(!SR){s.textContent='Perangkat ini belum mendukung mikrofon, silakan ketik manual';return;}
   if(micCostKmJalan){try{micCostKmRec.stop()}catch(e){}return;}
   micCostKmRec=new SR();micCostKmRec.lang='id-ID';micCostKmRec.interimResults=false;
   micCostKmJalan=true;
   document.getElementById('micBodyCostKm').setAttribute('fill','#e11d2e');
   document.getElementById('micArcCostKm').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineCostKm').setAttribute('stroke','#e11d2e');
-  s.textContent='Mendengarkan... ngomong angka KM nya';
+  s.textContent='Silakan ucapkan angka kilometer';
   micCostKmRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     let a=parseAngkaKm(txt);
-    if(a>0){document.getElementById('cost_km').value=a;cekCost();s.textContent='Kedengeran: '+txt+' -> '+a;}
-    else{s.textContent='Ga kedengeran angkanya: '+txt;}
+    if(a>0){document.getElementById('cost_km').value=a;cekCost();s.textContent='Terdengar: '+txt+' -> '+a;}
+    else{s.textContent='Angka tidak terdengar: '+txt;}
   };
   micCostKmRec.onerror=function(){
-    s.textContent='Mic gagal, ketik manual';
+    s.textContent='Mikrofon gagal, silakan ketik manual';
     document.getElementById('micBodyCostKm').setAttribute('fill','#8a9bb5');
     document.getElementById('micArcCostKm').setAttribute('stroke','#8a9bb5');
     document.getElementById('micLineCostKm').setAttribute('stroke','#8a9bb5');
@@ -5297,7 +5335,7 @@ function mulaiMicCostKm(){
     document.getElementById('micBodyCostKm').setAttribute('fill','#8a9bb5');
     document.getElementById('micArcCostKm').setAttribute('stroke','#8a9bb5');
     document.getElementById('micLineCostKm').setAttribute('stroke','#8a9bb5');
-    if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';
+    if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
   };
   try{micCostKmRec.start()}catch(e){
     micCostKmJalan=false;
@@ -5312,22 +5350,22 @@ let micBbmAwalRec=null,micBbmAwalJalan=false;
 function mulaiMicBbmAwal(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const s=document.getElementById('micBbmAwalStatus');
-  if(!SR){s.textContent='HP ini belum support mic, ketik manual';return;}
+  if(!SR){s.textContent='Perangkat ini belum mendukung mikrofon, silakan ketik manual';return;}
   if(micBbmAwalJalan){try{micBbmAwalRec.stop()}catch(e){}return;}
   micBbmAwalRec=new SR();micBbmAwalRec.lang='id-ID';micBbmAwalRec.interimResults=false;
   micBbmAwalJalan=true;
   document.getElementById('micBodyBbmAwal').setAttribute('fill','#e11d2e');
   document.getElementById('micArcBbmAwal').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineBbmAwal').setAttribute('stroke','#e11d2e');
-  s.textContent='Mendengarkan... ngomong angka KM nya';
+  s.textContent='Silakan ucapkan angka kilometer';
   micBbmAwalRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     let a=parseAngkaKm(txt);
-    if(a>0){document.getElementById('bbm_kmAwal').value=a;cekBbm();s.textContent='Kedengeran: '+txt+' -> '+a;}
-    else{s.textContent='Ga kedengeran angkanya: '+txt;}
+    if(a>0){document.getElementById('bbm_kmAwal').value=a;cekBbm();s.textContent='Terdengar: '+txt+' -> '+a;}
+    else{s.textContent='Angka tidak terdengar: '+txt;}
   };
   micBbmAwalRec.onerror=function(){
-    s.textContent='Mic gagal, ketik manual';
+    s.textContent='Mikrofon gagal, silakan ketik manual';
     document.getElementById('micBodyBbmAwal').setAttribute('fill','#8a9bb5');
     document.getElementById('micArcBbmAwal').setAttribute('stroke','#8a9bb5');
     document.getElementById('micLineBbmAwal').setAttribute('stroke','#8a9bb5');
@@ -5337,7 +5375,7 @@ function mulaiMicBbmAwal(){
     document.getElementById('micBodyBbmAwal').setAttribute('fill','#8a9bb5');
     document.getElementById('micArcBbmAwal').setAttribute('stroke','#8a9bb5');
     document.getElementById('micLineBbmAwal').setAttribute('stroke','#8a9bb5');
-    if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';
+    if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
   };
   try{micBbmAwalRec.start()}catch(e){
     micBbmAwalJalan=false;
@@ -5350,22 +5388,22 @@ let micBbmAkhirRec=null,micBbmAkhirJalan=false;
 function mulaiMicBbmAkhir(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const s=document.getElementById('micBbmAkhirStatus');
-  if(!SR){s.textContent='HP ini belum support mic, ketik manual';return;}
+  if(!SR){s.textContent='Perangkat ini belum mendukung mikrofon, silakan ketik manual';return;}
   if(micBbmAkhirJalan){try{micBbmAkhirRec.stop()}catch(e){}return;}
   micBbmAkhirRec=new SR();micBbmAkhirRec.lang='id-ID';micBbmAkhirRec.interimResults=false;
   micBbmAkhirJalan=true;
   document.getElementById('micBodyBbmAkhir').setAttribute('fill','#e11d2e');
   document.getElementById('micArcBbmAkhir').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineBbmAkhir').setAttribute('stroke','#e11d2e');
-  s.textContent='Mendengarkan... ngomong angka KM nya';
+  s.textContent='Silakan ucapkan angka kilometer';
   micBbmAkhirRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     let a=parseAngkaKm(txt);
-    if(a>0){document.getElementById('bbm_kmAkhir').value=a;cekBbm();s.textContent='Kedengeran: '+txt+' -> '+a;}
-    else{s.textContent='Ga kedengeran angkanya: '+txt;}
+    if(a>0){document.getElementById('bbm_kmAkhir').value=a;cekBbm();s.textContent='Terdengar: '+txt+' -> '+a;}
+    else{s.textContent='Angka tidak terdengar: '+txt;}
   };
   micBbmAkhirRec.onerror=function(){
-    s.textContent='Mic gagal, ketik manual';
+    s.textContent='Mikrofon gagal, silakan ketik manual';
     document.getElementById('micBodyBbmAkhir').setAttribute('fill','#8a9bb5');
     document.getElementById('micArcBbmAkhir').setAttribute('stroke','#8a9bb5');
     document.getElementById('micLineBbmAkhir').setAttribute('stroke','#8a9bb5');
@@ -5375,7 +5413,7 @@ function mulaiMicBbmAkhir(){
     document.getElementById('micBodyBbmAkhir').setAttribute('fill','#8a9bb5');
     document.getElementById('micArcBbmAkhir').setAttribute('stroke','#8a9bb5');
     document.getElementById('micLineBbmAkhir').setAttribute('stroke','#8a9bb5');
-    if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';
+    if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
   };
   try{micBbmAkhirRec.start()}catch(e){
     micBbmAkhirJalan=false;
@@ -5390,22 +5428,22 @@ let micSpRataRec=null,micSpRataJalan=false;
 function mulaiMicSpRata(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const s=document.getElementById('micSpRataStatus');
-  if(!SR){s.textContent='HP ini belum support mic, ketik manual';return;}
+  if(!SR){s.textContent='Perangkat ini belum mendukung mikrofon, silakan ketik manual';return;}
   if(micSpRataJalan){try{micSpRataRec.stop()}catch(e){}return;}
   micSpRataRec=new SR();micSpRataRec.lang='id-ID';micSpRataRec.interimResults=false;
   micSpRataJalan=true;
   document.getElementById('micBodySpRata').setAttribute('fill','#e11d2e');
   document.getElementById('micArcSpRata').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineSpRata').setAttribute('stroke','#e11d2e');
-  s.textContent='Mendengarkan... ngomong angka KM nya';
+  s.textContent='Silakan ucapkan angka kilometer';
   micSpRataRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     let a=parseAngkaKm(txt);
-    if(a>0){document.getElementById('sp_rata').value=a;cekSp();s.textContent='Kedengeran: '+txt+' -> '+a;}
-    else{s.textContent='Ga kedengeran angkanya: '+txt;}
+    if(a>0){document.getElementById('sp_rata').value=a;cekSp();s.textContent='Terdengar: '+txt+' -> '+a;}
+    else{s.textContent='Angka tidak terdengar: '+txt;}
   };
   micSpRataRec.onerror=function(){
-    s.textContent='Mic gagal, ketik manual';
+    s.textContent='Mikrofon gagal, silakan ketik manual';
     document.getElementById('micBodySpRata').setAttribute('fill','#8a9bb5');
     document.getElementById('micArcSpRata').setAttribute('stroke','#8a9bb5');
     document.getElementById('micLineSpRata').setAttribute('stroke','#8a9bb5');
@@ -5415,7 +5453,7 @@ function mulaiMicSpRata(){
     document.getElementById('micBodySpRata').setAttribute('fill','#8a9bb5');
     document.getElementById('micArcSpRata').setAttribute('stroke','#8a9bb5');
     document.getElementById('micLineSpRata').setAttribute('stroke','#8a9bb5');
-    if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';
+    if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
   };
   try{micSpRataRec.start()}catch(e){
     micSpRataJalan=false;
@@ -5430,22 +5468,22 @@ let micSpHargaRec=null,micSpHargaJalan=false;
 function mulaiMicSpHarga(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const s=document.getElementById('micSpHargaStatus');
-  if(!SR){s.textContent='HP ini belum support mic, ketik manual';return;}
+  if(!SR){s.textContent='Perangkat ini belum mendukung mikrofon, silakan ketik manual';return;}
   if(micSpHargaJalan){try{micSpHargaRec.stop()}catch(e){}return;}
   micSpHargaRec=new SR();micSpHargaRec.lang='id-ID';micSpHargaRec.interimResults=false;
   micSpHargaJalan=true;
   document.getElementById('micBodySpHarga').setAttribute('fill','#e11d2e');
   document.getElementById('micArcSpHarga').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineSpHarga').setAttribute('stroke','#e11d2e');
-  s.textContent='Mendengarkan... ngomong angka KM nya';
+  s.textContent='Silakan ucapkan angka kilometer';
   micSpHargaRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     let a=parseAngkaKm(txt);
-    if(a>0){document.getElementById('sp_harga').value=a;cekSp();s.textContent='Kedengeran: '+txt+' -> '+a;}
-    else{s.textContent='Ga kedengeran angkanya: '+txt;}
+    if(a>0){document.getElementById('sp_harga').value=a;cekSp();s.textContent='Terdengar: '+txt+' -> '+a;}
+    else{s.textContent='Angka tidak terdengar: '+txt;}
   };
   micSpHargaRec.onerror=function(){
-    s.textContent='Mic gagal, ketik manual';
+    s.textContent='Mikrofon gagal, silakan ketik manual';
     document.getElementById('micBodySpHarga').setAttribute('fill','#8a9bb5');
     document.getElementById('micArcSpHarga').setAttribute('stroke','#8a9bb5');
     document.getElementById('micLineSpHarga').setAttribute('stroke','#8a9bb5');
@@ -5455,7 +5493,7 @@ function mulaiMicSpHarga(){
     document.getElementById('micBodySpHarga').setAttribute('fill','#8a9bb5');
     document.getElementById('micArcSpHarga').setAttribute('stroke','#8a9bb5');
     document.getElementById('micLineSpHarga').setAttribute('stroke','#8a9bb5');
-    if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';
+    if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
   };
   try{micSpHargaRec.start()}catch(e){
     micSpHargaJalan=false;
@@ -5470,22 +5508,22 @@ let micSpIntervalRec=null,micSpIntervalJalan=false;
 function mulaiMicSpInterval(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const s=document.getElementById('micSpIntervalStatus');
-  if(!SR){s.textContent='HP ini belum support mic, ketik manual';return;}
+  if(!SR){s.textContent='Perangkat ini belum mendukung mikrofon, silakan ketik manual';return;}
   if(micSpIntervalJalan){try{micSpIntervalRec.stop()}catch(e){}return;}
   micSpIntervalRec=new SR();micSpIntervalRec.lang='id-ID';micSpIntervalRec.interimResults=false;
   micSpIntervalJalan=true;
   document.getElementById('micBodySpInterval').setAttribute('fill','#e11d2e');
   document.getElementById('micArcSpInterval').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineSpInterval').setAttribute('stroke','#e11d2e');
-  s.textContent='Mendengarkan... ngomong angka KM nya';
+  s.textContent='Silakan ucapkan angka kilometer';
   micSpIntervalRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     let a=parseAngkaKm(txt);
-    if(a>0){document.getElementById('sp_interval').value=a;cekSp();s.textContent='Kedengeran: '+txt+' -> '+a;}
-    else{s.textContent='Ga kedengeran angkanya: '+txt;}
+    if(a>0){document.getElementById('sp_interval').value=a;cekSp();s.textContent='Terdengar: '+txt+' -> '+a;}
+    else{s.textContent='Angka tidak terdengar: '+txt;}
   };
   micSpIntervalRec.onerror=function(){
-    s.textContent='Mic gagal, ketik manual';
+    s.textContent='Mikrofon gagal, silakan ketik manual';
     document.getElementById('micBodySpInterval').setAttribute('fill','#8a9bb5');
     document.getElementById('micArcSpInterval').setAttribute('stroke','#8a9bb5');
     document.getElementById('micLineSpInterval').setAttribute('stroke','#8a9bb5');
@@ -5495,7 +5533,7 @@ function mulaiMicSpInterval(){
     document.getElementById('micBodySpInterval').setAttribute('fill','#8a9bb5');
     document.getElementById('micArcSpInterval').setAttribute('stroke','#8a9bb5');
     document.getElementById('micLineSpInterval').setAttribute('stroke','#8a9bb5');
-    if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';
+    if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
   };
   try{micSpIntervalRec.start()}catch(e){
     micSpIntervalJalan=false;
@@ -5510,22 +5548,22 @@ let micCostHargaRec=null,micCostHargaJalan=false;
 function mulaiMicCostHarga(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const s=document.getElementById('micCostHargaStatus');
-  if(!SR){s.textContent='HP ini belum support mic, ketik manual';return;}
+  if(!SR){s.textContent='Perangkat ini belum mendukung mikrofon, silakan ketik manual';return;}
   if(micCostHargaJalan){try{micCostHargaRec.stop()}catch(e){}return;}
   micCostHargaRec=new SR();micCostHargaRec.lang='id-ID';micCostHargaRec.interimResults=false;
   micCostHargaJalan=true;
   document.getElementById('micBodyCostHarga').setAttribute('fill','#e11d2e');
   document.getElementById('micArcCostHarga').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineCostHarga').setAttribute('stroke','#e11d2e');
-  s.textContent='Mendengarkan... ngomong angka KM nya';
+  s.textContent='Silakan ucapkan angka kilometer';
   micCostHargaRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     let a=parseAngkaKm(txt);
-    if(a>0){document.getElementById('cost_harga').value=a;cekCost();s.textContent='Kedengeran: '+txt+' -> '+a;}
-    else{s.textContent='Ga kedengeran angkanya: '+txt;}
+    if(a>0){document.getElementById('cost_harga').value=a;cekCost();s.textContent='Terdengar: '+txt+' -> '+a;}
+    else{s.textContent='Angka tidak terdengar: '+txt;}
   };
   micCostHargaRec.onerror=function(){
-    s.textContent='Mic gagal, ketik manual';
+    s.textContent='Mikrofon gagal, silakan ketik manual';
     document.getElementById('micBodyCostHarga').setAttribute('fill','#8a9bb5');
     document.getElementById('micArcCostHarga').setAttribute('stroke','#8a9bb5');
     document.getElementById('micLineCostHarga').setAttribute('stroke','#8a9bb5');
@@ -5535,7 +5573,7 @@ function mulaiMicCostHarga(){
     document.getElementById('micBodyCostHarga').setAttribute('fill','#8a9bb5');
     document.getElementById('micArcCostHarga').setAttribute('stroke','#8a9bb5');
     document.getElementById('micLineCostHarga').setAttribute('stroke','#8a9bb5');
-    if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';
+    if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
   };
   try{micCostHargaRec.start()}catch(e){
     micCostHargaJalan=false;
@@ -5550,22 +5588,22 @@ let micBbmHargaLiterRec=null,micBbmHargaLiterJalan=false;
 function mulaiMicBbmHargaLiter(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const s=document.getElementById('micBbmHargaLiterStatus');
-  if(!SR){s.textContent='HP ini belum support mic, ketik manual';return;}
+  if(!SR){s.textContent='Perangkat ini belum mendukung mikrofon, silakan ketik manual';return;}
   if(micBbmHargaLiterJalan){try{micBbmHargaLiterRec.stop()}catch(e){}return;}
   micBbmHargaLiterRec=new SR();micBbmHargaLiterRec.lang='id-ID';micBbmHargaLiterRec.interimResults=false;
   micBbmHargaLiterJalan=true;
   document.getElementById('micBodyBbmHargaLiter').setAttribute('fill','#e11d2e');
   document.getElementById('micArcBbmHargaLiter').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineBbmHargaLiter').setAttribute('stroke','#e11d2e');
-  s.textContent='Mendengarkan... ngomong angka KM nya';
+  s.textContent='Silakan ucapkan angka kilometer';
   micBbmHargaLiterRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     let a=parseAngkaKm(txt);
-    if(a>0){document.getElementById('bbm_hargaLiter').value=a;cekBbm();s.textContent='Kedengeran: '+txt+' -> '+a;}
-    else{s.textContent='Ga kedengeran angkanya: '+txt;}
+    if(a>0){document.getElementById('bbm_hargaLiter').value=a;cekBbm();s.textContent='Terdengar: '+txt+' -> '+a;}
+    else{s.textContent='Angka tidak terdengar: '+txt;}
   };
   micBbmHargaLiterRec.onerror=function(){
-    s.textContent='Mic gagal, ketik manual';
+    s.textContent='Mikrofon gagal, silakan ketik manual';
     document.getElementById('micBodyBbmHargaLiter').setAttribute('fill','#8a9bb5');
     document.getElementById('micArcBbmHargaLiter').setAttribute('stroke','#8a9bb5');
     document.getElementById('micLineBbmHargaLiter').setAttribute('stroke','#8a9bb5');
@@ -5575,7 +5613,7 @@ function mulaiMicBbmHargaLiter(){
     document.getElementById('micBodyBbmHargaLiter').setAttribute('fill','#8a9bb5');
     document.getElementById('micArcBbmHargaLiter').setAttribute('stroke','#8a9bb5');
     document.getElementById('micLineBbmHargaLiter').setAttribute('stroke','#8a9bb5');
-    if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';
+    if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
   };
   try{micBbmHargaLiterRec.start()}catch(e){
     micBbmHargaLiterJalan=false;
@@ -5619,22 +5657,22 @@ let micBbmLiterRec=null,micBbmLiterJalan=false;
 function mulaiMicBbmLiter(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const s=document.getElementById('micBbmLiterStatus');
-  if(!SR){s.textContent='HP ini belum support mic, ketik manual';return;}
+  if(!SR){s.textContent='Perangkat ini belum mendukung mikrofon, silakan ketik manual';return;}
   if(micBbmLiterJalan){try{micBbmLiterRec.stop()}catch(e){}return;}
   micBbmLiterRec=new SR();micBbmLiterRec.lang='id-ID';micBbmLiterRec.interimResults=false;
   micBbmLiterJalan=true;
   document.getElementById('micBodyBbmLiter').setAttribute('fill','#e11d2e');
   document.getElementById('micArcBbmLiter').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineBbmLiter').setAttribute('stroke','#e11d2e');
-  s.textContent='Mendengarkan... ngomong liter nya';
+  s.textContent='Ucapkan angka liter nya';
   micBbmLiterRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     let a=parseAngkaLiter(txt);
-    if(a>0){document.getElementById('bbm_liter').value=a;cekBbm();s.textContent='Kedengeran: '+txt+' -> '+a;}
-    else{s.textContent='Ga kedengeran angkanya: '+txt;}
+    if(a>0){document.getElementById('bbm_liter').value=a;cekBbm();s.textContent='Terdengar: '+txt+' -> '+a;}
+    else{s.textContent='Angka tidak terdengar: '+txt;}
   };
   micBbmLiterRec.onerror=function(){
-    s.textContent='Mic gagal, ketik manual';
+    s.textContent='Mikrofon gagal, silakan ketik manual';
     document.getElementById('micBodyBbmLiter').setAttribute('fill','#8a9bb5');
     document.getElementById('micArcBbmLiter').setAttribute('stroke','#8a9bb5');
     document.getElementById('micLineBbmLiter').setAttribute('stroke','#8a9bb5');
@@ -5644,7 +5682,7 @@ function mulaiMicBbmLiter(){
     document.getElementById('micBodyBbmLiter').setAttribute('fill','#8a9bb5');
     document.getElementById('micArcBbmLiter').setAttribute('stroke','#8a9bb5');
     document.getElementById('micLineBbmLiter').setAttribute('stroke','#8a9bb5');
-    if(s.textContent.indexOf('Mendengarkan')===0)s.textContent='';
+    if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
   };
   try{micBbmLiterRec.start()}catch(e){
     micBbmLiterJalan=false;
