@@ -5218,7 +5218,8 @@ document.getElementById('micLineKm').setAttribute('stroke','#9fb0c3');
 function parseAngkaKm(txt){
   txt=(txt||'').toLowerCase().trim();
   let d=txt.replace(/[^0-9]/g,'');
-  if(d && txt.search(/[0-9]/)>-1) return parseInt(d);
+  if(d && txt.search(/[0-9]/)>-1 && txt.indexOf('setengah')===-1 && txt.indexOf('ribu')===-1) return parseInt(d);
+if(d && txt.search(/[0-9]/)>-1 && txt.indexOf('setengah')>-1){ let baseDigit=parseInt(d); let k2=txt.split(' ').filter(function(x){return x && x!=='setengah' && !/[0-9]/.test(x);}); let u2={satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9}; let lastK=k2[k2.length-1]; let extra=(u2[lastK]||0)*100+50; if(!lastK) extra=500; return baseDigit+extra; }
   const u={nol:0,kosong:0,satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9};
   let kata=txt.split(' ').filter(function(x){return x;});
   let semuaDigit = kata.length>1 && kata.every(function(k){ return k in u; });
