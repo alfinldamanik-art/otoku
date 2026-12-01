@@ -5253,13 +5253,35 @@ if(grp.length===2 && /^\d+$/.test(grp[0]) && /^\d+$/.test(grp[1].replace(/\s/g,'
 }
   let d=txt.replace(/[^0-9]/g,'');
   if(d && txt.search(/[0-9]/)>-1 && txt.indexOf('setengah')===-1 && txt.indexOf('ribu')===-1) return parseInt(d);
-if(d && txt.search(/[0-9]/)>-1 && txt.indexOf('setengah')>-1){ let baseDigit=parseInt(d); let k2=txt.split(' ').filter(function(x){return x && x!=='setengah' && !/[0-9]/.test(x);}); let u2={satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9}; let lastK=k2[k2.length-1]; if(lastK){ return baseDigit+(u2[lastK]||0)*100+50; } if(baseDigit<10){ return baseDigit*100+50; } if(baseDigit>=1000){ return baseDigit+500; } return baseDigit+50; }
-  const u={nol:0,kosong:0,satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9};
-  let kata=txt.split(' ').filter(function(x){return x;});
-  let semuaDigit = kata.length>1 && kata.every(function(k){ return k in u; });
-  if(semuaDigit){
-    return parseInt(kata.map(function(k){return u[k];}).join(''));
+if(d && txt.search(/[0-9]/)>-1 && txt.indexOf('setengah')>-1){ let baseDigit=parseInt(d); let k2=txt.split(' ').filter(function(x){return x && x!=='setengah' && !/[0-9]/.test(x);}); let u2={satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9}; let lastK=k2[k2.length-1]; if(lastK){ return baseDigit+(u2[lastK]||0)*100+50; } if(baseDigit<10){ return baseDigit*100+50; } if(baseDigit>=1000){ return baseDigit+500; } return baseDigit+50; }  
   }
+function kataKeAngka(txt){
+  let setengah=false;
+  if(/setengah/.test(txt)){ setengah=true; txt=txt.replace(/setengah/g,'').trim(); }
+  txt=txt.replace(/sejuta/g,'satu juta').replace(/semilyar/g,'satu miliar').replace(/setriliun/g,'satu triliun').replace(/seratus/g,'satu ratus').replace(/seribu/g,'satu ribu').replace(/sepuluh/g,'sepuluh').replace(/sebelas/g,'sebelas');
+  const u={nol:0,kosong:0,satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9,sepuluh:10,sebelas:11};
+  let kata=txt.split(' ').filter(function(x){return x;});
+  if(!kata.length) return 0;
+  let hasil=0, cur=0;
+  for(let i=0;i<kata.length;i++){
+    let k=kata[i];
+    if(k in u){ cur+=u[k]; }
+    else if(k==='belas'){ cur=(cur||1)+10; }
+    else if(k==='puluh'){ cur=(cur||1)*10; }
+    else if(k==='ratus'){ cur=(cur||1)*100; }
+    else if(k==='ribu'){ hasil+=(cur||1)*1000; cur=0; }
+    else if(k==='juta'){ hasil+=(cur||1)*1000000; cur=0; }
+    else if(k==='miliar'){ hasil+=(cur||1)*1000000000; cur=0; }
+    else if(k==='triliun'){ hasil+=(cur||1)*1000000000000; cur=0; }
+  }
+  let total=hasil+cur;
+  if(setengah){
+    if(total>0 && total<10) total=total*100+50;
+    else if(total>=1000) total=total+500;
+    else total=total+50;
+  }
+  return total;
+}
   function bw(n){
     if(!n.length)return 0;
     if(n[0]==='seribu')return 1000+bw(n.slice(1));
