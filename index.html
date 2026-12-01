@@ -5228,6 +5228,9 @@ function parseAngkaKm(txt){
   txt=(txt||'').toLowerCase().trim();
   txt=txt.split('koma')[0];
   let cleanRp=txt.replace('rp','').replace(/\s+/g,' ').trim();
+  const mapSetengah={satu:150,dua:250,tiga:350,empat:450,lima:550,enam:650,tujuh:750,delapan:850,sembilan:950,sepuluh:1050};
+cleanRp=cleanRp.replace(/(\w+)\s+setengah/g,(m,w)=> mapSetengah[w]||m);
+cleanRp=cleanRp.replace(/\bsetengah\b/g,'500');
 let grp=cleanRp.split('.');
 if(grp.length===2 && /^000/.test(grp[1].replace(/\s/g,''))){
   return parseInt(grp[0]+grp[1].replace(/\s/g,'').replace(/^0+/,''));
