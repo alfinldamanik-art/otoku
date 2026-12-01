@@ -5245,6 +5245,12 @@ function parseAngkaKm(txt){
 if(grp.length===2 && grp[1]==='000' && /^\d+$/.test(grp[0])){
   return parseInt(grp[0],10)*1000;
 }
+if(grp.length===2 && /^\d+$/.test(grp[0]) && /^\d+$/.test(grp[1].replace(/\s/g,''))){
+  let ekor2=grp[1].replace(/\s/g,'').replace(/^0+/,'');
+  if(ekor2.length===1) ekor2=ekor2+'00';
+  if(ekor2.length===2) ekor2=ekor2+'0';
+  return parseInt(grp[0]+ekor2);
+}
   let d=txt.replace(/[^0-9]/g,'');
   if(d && txt.search(/[0-9]/)>-1 && txt.indexOf('setengah')===-1 && txt.indexOf('ribu')===-1) return parseInt(d);
 if(d && txt.search(/[0-9]/)>-1 && txt.indexOf('setengah')>-1){ let baseDigit=parseInt(d); let k2=txt.split(' ').filter(function(x){return x && x!=='setengah' && !/[0-9]/.test(x);}); let u2={satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9}; let lastK=k2[k2.length-1]; if(lastK){ return baseDigit+(u2[lastK]||0)*100+50; } if(baseDigit<10){ return baseDigit*100+50; } if(baseDigit>=1000){ return baseDigit+500; } return baseDigit+50; }
