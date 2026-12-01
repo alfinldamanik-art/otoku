@@ -510,6 +510,7 @@ input::-webkit-calendar-picker-indicator{display:none!important}
 #dk_list{--gap:14px!important;flex:1!important;min-height:0!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:thin!important;display:flex!important;flex-direction:column!important;padding-bottom:var(--gap)!important;margin-bottom:0!important;margin-top:6px!important;}
 #daftarKendaraanModalPro .card > div:last-child{margin-top:0!important;padding-top:var(--gap)!important;}
 #btnTutupKirim{position:relative!important;flex:none!important;bottom:auto!important;top:5px!important;background:transparent!important;background-image:none!important;box-shadow:none!important;border:none!important;padding:6px 0 4px!important;margin-top:0!important;z-index:5!important;}
+[id*="mic"][id*="Status"]{color:rgba(0,0,0,0.5) !important;font-weight:normal !important;}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -5188,9 +5189,10 @@ function mulaiMicKm(){
   document.getElementById('micBodyKm').setAttribute('fill','#e11d2e');
   document.getElementById('micArcKm').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineKm').setAttribute('stroke','#e11d2e');
-  s.textContent='Silahkan ucapkan angka kilometer';
+  s.textContent='Silahkan ucapkan angka kilometernya';
   micKmRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
+    txt=txt.replace(/^rp\s*/,'').trim();
     let a=parseAngkaKm(txt);
     if(a>0){document.getElementById('km_baru').value=a;cekKm();s.textContent='Terdengar: '+txt+' -> '+a;}
     else{s.textContent='Angka kurang jelas, silakan ucapkan kembali.';}
@@ -5217,6 +5219,14 @@ document.getElementById('micLineKm').setAttribute('stroke','#9fb0c3');
 }
 function parseAngkaKm(txt){
   txt=(txt||'').toLowerCase().trim();
+  let cleanRp=txt.replace('rp','').replace(/\s+/g,' ').trim();
+let grp=cleanRp.split('.');
+if(grp.length===3 && grp[1]==='000' && /^\d+$/.test(grp[0]) && /^\d+$/.test(grp[2])){
+  return parseInt(grp[0]+grp[2],10);
+}
+if(grp.length===2 && grp[1]==='000' && /^\d+$/.test(grp[0])){
+  return parseInt(grp[0],10)*1000;
+}
   let d=txt.replace(/[^0-9]/g,'');
   if(d && txt.search(/[0-9]/)>-1 && txt.indexOf('setengah')===-1 && txt.indexOf('ribu')===-1) return parseInt(d);
 if(d && txt.search(/[0-9]/)>-1 && txt.indexOf('setengah')>-1){ let baseDigit=parseInt(d); let k2=txt.split(' ').filter(function(x){return x && x!=='setengah' && !/[0-9]/.test(x);}); let u2={satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9}; let lastK=k2[k2.length-1]; if(lastK){ return baseDigit+(u2[lastK]||0)*100+50; } if(baseDigit<10){ return baseDigit*100+50; } if(baseDigit>=1000){ return baseDigit+500; } return baseDigit+50; }
@@ -5278,9 +5288,10 @@ function mulaiMicSpKm(){
   document.getElementById('micBodySpKm').setAttribute('fill','#e11d2e');
   document.getElementById('micArcSpKm').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineSpKm').setAttribute('stroke','#e11d2e');
-  s.textContent='Silakan ucapkan angka kilometer';
+  s.textContent='Silakan ucapkan angka kilometernya';
   micSpKmRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
+    txt=txt.replace(/^rp\s*/,'').trim();
     let a=parseAngkaKm(txt);
     if(a>0){document.getElementById('sp_km').value=a;cekSp();s.textContent='Terdengar: '+txt+' -> '+a;}
     else{s.textContent='Angka tidak terdengar: '+txt;}
@@ -5318,9 +5329,10 @@ function mulaiMicCostKm(){
   document.getElementById('micBodyCostKm').setAttribute('fill','#e11d2e');
   document.getElementById('micArcCostKm').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineCostKm').setAttribute('stroke','#e11d2e');
-  s.textContent='Silakan ucapkan angka kilometer';
+  s.textContent='Silakan ucapkan angka kilometernya';
   micCostKmRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
+    txt=txt.replace(/^rp\s*/,'').trim();
     let a=parseAngkaKm(txt);
     if(a>0){document.getElementById('cost_km').value=a;cekCost();s.textContent='Terdengar: '+txt+' -> '+a;}
     else{s.textContent='Angka tidak terdengar: '+txt;}
@@ -5358,9 +5370,10 @@ function mulaiMicBbmAwal(){
   document.getElementById('micBodyBbmAwal').setAttribute('fill','#e11d2e');
   document.getElementById('micArcBbmAwal').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineBbmAwal').setAttribute('stroke','#e11d2e');
-  s.textContent='Silakan ucapkan angka kilometer';
+  s.textContent='Silakan ucapkan angka kilometernya';
   micBbmAwalRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
+    txt=txt.replace(/^rp\s*/,'').trim();
     let a=parseAngkaKm(txt);
     if(a>0){document.getElementById('bbm_kmAwal').value=a;cekBbm();s.textContent='Terdengar: '+txt+' -> '+a;}
     else{s.textContent='Angka tidak terdengar: '+txt;}
@@ -5396,9 +5409,10 @@ function mulaiMicBbmAkhir(){
   document.getElementById('micBodyBbmAkhir').setAttribute('fill','#e11d2e');
   document.getElementById('micArcBbmAkhir').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineBbmAkhir').setAttribute('stroke','#e11d2e');
-  s.textContent='Silakan ucapkan angka kilometer';
+  s.textContent='Silakan ucapkan angka kilometernya';
   micBbmAkhirRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
+    txt=txt.replace(/^rp\s*/,'').trim();
     let a=parseAngkaKm(txt);
     if(a>0){document.getElementById('bbm_kmAkhir').value=a;cekBbm();s.textContent='Terdengar: '+txt+' -> '+a;}
     else{s.textContent='Angka tidak terdengar: '+txt;}
@@ -5436,9 +5450,10 @@ function mulaiMicSpRata(){
   document.getElementById('micBodySpRata').setAttribute('fill','#e11d2e');
   document.getElementById('micArcSpRata').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineSpRata').setAttribute('stroke','#e11d2e');
-  s.textContent='Silakan ucapkan angka kilometer';
+  s.textContent='Silakan ucapkan angka estimasinya';
   micSpRataRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
+    txt=txt.replace(/^rp\s*/,'').trim();
     let a=parseAngkaKm(txt);
     if(a>0){document.getElementById('sp_rata').value=a;cekSp();s.textContent='Terdengar: '+txt+' -> '+a;}
     else{s.textContent='Angka tidak terdengar: '+txt;}
@@ -5479,6 +5494,7 @@ function mulaiMicSpHarga(){
   s.textContent='Silakan ucapkan harga belinya';
   micSpHargaRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
+    txt=txt.replace(/^rp\s*/,'').trim();
     let a=parseAngkaKm(txt);
     if(a>0){document.getElementById('sp_harga').value=a;cekSp();s.textContent='Terdengar: '+txt+' -> '+a;}
     else{s.textContent='Angka tidak terdengar: '+txt;}
@@ -5516,9 +5532,10 @@ function mulaiMicSpInterval(){
   document.getElementById('micBodySpInterval').setAttribute('fill','#e11d2e');
   document.getElementById('micArcSpInterval').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineSpInterval').setAttribute('stroke','#e11d2e');
-  s.textContent='Silakan ucapkan angka kilometer';
+  s.textContent='Silakan ucapkan angka klaimnya';
   micSpIntervalRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
+    txt=txt.replace(/^rp\s*/,'').trim();
     let a=parseAngkaKm(txt);
     if(a>0){document.getElementById('sp_interval').value=a;cekSp();s.textContent='Terdengar: '+txt+' -> '+a;}
     else{s.textContent='Angka tidak terdengar: '+txt;}
@@ -5556,9 +5573,10 @@ function mulaiMicCostHarga(){
   document.getElementById('micBodyCostHarga').setAttribute('fill','#e11d2e');
   document.getElementById('micArcCostHarga').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineCostHarga').setAttribute('stroke','#e11d2e');
-  s.textContent='Silakan ucapkan harganya';
+  s.textContent='Silakan ucapkan harga / belinya';
   micCostHargaRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
+    txt=txt.replace(/^rp\s*/,'').trim();
     let a=parseAngkaKm(txt);
     if(a>0){document.getElementById('cost_harga').value=a;cekCost();s.textContent='Terdengar: '+txt+' -> '+a;}
     else{s.textContent='Angka tidak terdengar: '+txt;}
@@ -5599,6 +5617,7 @@ function mulaiMicBbmHargaLiter(){
   s.textContent='Silakan ucapkan harga per liternya';
   micBbmHargaLiterRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
+    txt=txt.replace(/^rp\s*/,'').trim();
     let a=parseAngkaKm(txt);
     if(a>0){document.getElementById('bbm_hargaLiter').value=a;cekBbm();s.textContent='Terdengar: '+txt+' -> '+a;}
     else{s.textContent='Angka tidak terdengar: '+txt;}
@@ -5652,7 +5671,10 @@ function parseAngkaLiter(txt){
     if(kananStr==='') return kiri;
     return parseFloat(kiri+'.'+kananStr);
   }
-  return parseAngkaKm(txt);
+  if(/^\d+[.,]\d+$/.test(txt)){
+  return parseFloat(txt.replace(',','.'));
+}
+return parseAngkaKm(txt);
 }
 let micBbmLiterRec=null,micBbmLiterJalan=false;
 function mulaiMicBbmLiter(){
@@ -5665,9 +5687,10 @@ function mulaiMicBbmLiter(){
   document.getElementById('micBodyBbmLiter').setAttribute('fill','#e11d2e');
   document.getElementById('micArcBbmLiter').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineBbmLiter').setAttribute('stroke','#e11d2e');
-  s.textContent='Silahkan ucapkan angka liter nya';
+  s.textContent='Silahkan ucapkan angka liternya';
   micBbmLiterRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
+    txt=txt.replace(/^rp\s*/,'').trim();
     let a=parseAngkaLiter(txt);
     if(a>0){document.getElementById('bbm_liter').value=a;cekBbm();s.textContent='Terdengar: '+txt+' -> '+a;}
     else{s.textContent='Angka tidak terdengar: '+txt;}
