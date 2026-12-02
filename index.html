@@ -5226,101 +5226,105 @@ document.getElementById('micLineKm').setAttribute('stroke','#8a9bb5');
 }
 function parseAngkaKm(txt){
   txt=(txt||'').toLowerCase().trim();
-  txt=txt.split('koma')[0];
-  let cleanRp=txt.replace('rp','').replace(/\s+/g,' ').trim();
-  const mapSetengah={satu:150,dua:250,tiga:350,empat:450,lima:550,enam:650,tujuh:750,delapan:850,sembilan:950,sepuluh:1050};
-  cleanRp=cleanRp.replace(/(\w+)\s+setengah/g,(m,w)=> mapSetengah[w]||m);
-  cleanRp=cleanRp.replace(/\bsetengah\b/g,'500');
-  cleanRp=cleanRp.replace(/,5/g,'50').replace(/,/g,'');
-  let grp=cleanRp.split('.');
-  if(grp.length===2 && /^000/.test(grp[1].replace(/\s/g,''))){
-    let ekor=grp[1].replace(/\s/g,'').replace(/^0+/,'');
-    if(ekor.length===1) ekor=ekor+'00';
-    if(ekor.length===2) ekor=ekor+'0';
-    return parseInt(grp[0]+ekor);
-  }
-  if(grp.length===3 && grp[1]==='000' && /^\d+$/.test(grp[0]) && /^\d+$/.test(grp[2])){
-    return parseInt(grp[0]+grp[2],10);
-  }
-if(grp.length===2 && grp[1]==='000' && /^\d+$/.test(grp[0])){
-  return parseInt(grp[0],10)*1000;
-}
-if(grp.length===2 && /^\d+$/.test(grp[0]) && /^\d+$/.test(grp[1].replace(/\s/g,''))){
-  let ekor2=grp[1].replace(/\s/g,'').replace(/^0+/,'');
-  if(ekor2.length===1) ekor2=ekor2+'00';
-  if(ekor2.length===2) ekor2=ekor2+'0';
-  return parseInt(grp[0]+ekor2);
-}
-  let d=txt.replace(/[^0-9]/g,'');
-  if(d && txt.search(/[0-9]/)>-1 && txt.indexOf('setengah')===-1 && txt.indexOf('ribu')===-1) return parseInt(d);
-if(d && txt.search(/[0-9]/)>-1 && txt.indexOf('setengah')>-1){ let baseDigit=parseInt(d); let k2=txt.split(' ').filter(function(x){return x && x!=='setengah' && !/[0-9]/.test(x);}); let u2={satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9}; let lastK=k2[k2.length-1]; if(lastK){ return baseDigit+(u2[lastK]||0)*100+50; } if(baseDigit<10){ return baseDigit*100+50; } if(baseDigit>=1000){ return baseDigit+500; } return baseDigit+50; }  
-  }
-function kataKeAngka(txt){
+  if(!txt) return 0;
+  txt = txt.replace(/se-juta/g,'sejuta')
+           .replace(/\bse\s+juta\b/g,'sejuta')
+           .replace(/\bse\s+ribu\b/g,'seribu')
+           .replace(/\bse\s+ratus\b/g,'seratus');
+
+  // tangkap setengah / se-tengah
   let setengah=false;
-  if(/setengah/.test(txt)){ setengah=true; txt=txt.replace(/setengah/g,'').trim(); }
-  txt=txt.replace(/sejuta/g,'satu juta').replace(/semilyar/g,'satu miliar').replace(/setriliun/g,'satu triliun').replace(/seratus/g,'satu ratus').replace(/seribu/g,'satu ribu').replace(/sepuluh/g,'sepuluh').replace(/sebelas/g,'sebelas');
+  if(/se-tengah|setengah/.test(txt)){
+    setengah=true;
+    txt=txt.replace(/se-tengah/g,' ').replace(/setengah/g,' ').replace(/\s+/g,' ').trim();
+  }
+
+  // koma / titik buat kolom lain -> 2,5 = 250
+  let isDesimal=false, pemisah=null;
+  if(/\bkoma\b/.test(txt)){ isDesimal=true; pemisah='koma'; }
+  if(/\btitik\b/.test(txt)){ isDesimal=true; pemisah='titik'; }
+
   const u={nol:0,kosong:0,satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9,sepuluh:10,sebelas:11};
-  let kata=txt.split(' ').filter(function(x){return x;});
-  if(!kata.length) return 0;
-  let hasil=0, cur=0;
-  for(let i=0;i<kata.length;i++){
-    let k=kata[i];
-    if(k in u){ cur+=u[k]; }
-    else if(k==='belas'){ cur=(cur||1)+10; }
-    else if(k==='puluh'){ cur=(cur||1)*10; }
-    else if(k==='ratus'){ cur=(cur||1)*100; }
-    else if(k==='ribu'){ hasil+=(cur||1)*1000; cur=0; }
-    else if(k==='juta'){ hasil+=(cur||1)*1000000; cur=0; }
-    else if(k==='miliar'){ hasil+=(cur||1)*1000000000; cur=0; }
-    else if(k==='triliun'){ hasil+=(cur||1)*1000000000000; cur=0; }
-  }
-  let total=hasil+cur;
-  if(setengah){
-    if(total>0 && total<10) total=total*100+50;
-    else if(total>=1000) total=total+500;
-    else total=total+50;
-  }
-  return total;
-}
-  function bw(n){
-    if(!n.length)return 0;
-    if(n[0]==='seribu')return 1000+bw(n.slice(1));
-    if(n[0]==='seratus')return 100+bw(n.slice(1));
-    let i=n.indexOf('ribu'); if(i>-1)return (i===0?1000:bw(n.slice(0,i))*1000)+bw(n.slice(i+1));
-    i=n.indexOf('ratus'); if(i>-1)return (i===0?100:(u[n[i-1]]||1)*100)+bw(n.slice(i+1));
-    i=n.indexOf('puluh'); if(i>-1)return (u[n[i-1]]||1)*10+bw(n.slice(i+1));
-    i=n.indexOf('belas'); if(i>-1)return (u[n[i-1]]||1)+10+bw(n.slice(i+1));
-    if(n.length===1 && n[0] in u)return u[n[0]];
-    if(n[0]==='sepuluh')return 10+bw(n.slice(1));
-    if(n[0]==='sebelas')return 11+bw(n.slice(1));
+
+    function bw(n){
+    if(!n.length) return 0;
+    if(n.length>1 && n.every(function(w){return (w in u && u[w]<10);})) return parseInt(n.map(function(w){return u[w];}).join(''),10);
+    if(n[0]==='seribu') return 1000+bw(n.slice(1));
+    if(n[0]==='seratus') return 100+bw(n.slice(1));
+    if(n[0]==='sejuta') return 1000000+bw(n.slice(1));
+    let i=n.indexOf('juta'); if(i>-1) return (i===0?1000000:bw(n.slice(0,i))*1000000)+bw(n.slice(i+1));
+    i=n.indexOf('ribu'); if(i>-1) return (i===0?1000:bw(n.slice(0,i))*1000)+bw(n.slice(i+1));
+    i=n.indexOf('ratus'); if(i>-1) return (i===0?100:(u[n[i-1]]||1)*100)+bw(n.slice(i+1));
+    i=n.indexOf('puluh'); if(i>-1) return (u[n[i-1]]||1)*10+bw(n.slice(i+1));
+    i=n.indexOf('belas'); if(i>-1) return (u[n[i-1]]||1)+10+bw(n.slice(i+1));
+    if(n.length===1 && n[0] in u) return u[n[0]];
+    if(n[0]==='sepuluh') return 10+bw(n.slice(1));
+    if(n[0]==='sebelas') return 11+bw(n.slice(1));
     return 0;
   }
-  if(kata.indexOf('setengah')>-1){
-    // pola: dua puluh ribu dua setengah = 20250
-    let iRibu=kata.indexOf('ribu');
-    if(iRibu>-1){
-      let kiri=bw(kata.slice(0,iRibu));
-      let kananKata=kata.slice(iRibu+1).filter(function(k){return k!=='setengah';});
-      let kanan=bw(kananKata);
-      let kananFinal = (kanan>0 && kanan<10) ? kanan*100+50 : kanan+50;
-      if(!kananKata.length) kananFinal=500;
-      return (kiri||1)*1000 + kananFinal;
-    }
-    let tanpaSetengah=kata.filter(function(k){return k!=='setengah';});
-    let base=bw(tanpaSetengah);
-    if(kata.indexOf('ratus')>-1){
-      return base+50;
-    }
-    if(base>0 && base<10){
-      return base*100+50;
-    }
-    if(base>=10){
-      return base+50;
-    }
-    return 50;
+
+  function kataKeAngka(str){
+    str=str.replace(/se-juta/g,'sejuta').replace(/seratus/g,'seratus').replace(/seribu/g,'seribu');
+    let kata=str.split(' ').filter(function(x){return x;});
+    return bw(kata);
   }
-  let h=bw(kata);
-  return h>0?h:(d?parseInt(d):0);
+
+  let total=0;
+
+  if(isDesimal){
+    let parts=txt.split(pemisah);
+    let depan=kataKeAngka(parts[0]||"");
+    let belakangKata=(parts[1]||"").trim().split(/\s+/).filter(Boolean);
+    let belakangStr="";
+    belakangKata.forEach(function(w){
+      if(w in u && u[w]<10) belakangStr+=u[w];
+      else if(w==='nol'||w==='kosong') belakangStr+="0";
+    });
+    if(belakangStr.length===1) total=(depan*100)+(parseInt(belakangStr)*10); // 2,5 -> 250
+    else if(belakangStr.length>=2) total=parseInt(depan+belakangStr);
+    else total=depan;
+  } else if(/[0-9]/.test(txt) && !/satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|puluh|ratus|ribu|juta/.test(txt)){
+    total=parseInt(txt.replace(/[^0-9]/g,''))||0;
+  } else {
+    total=kataKeAngka(txt);
+    // campuran angka + kata, misal "2 ribu"
+    let d=txt.replace(/[^0-9]/g,'');
+    if(d && /ribu|ratus|puluh/.test(txt) && total===0) total=parseInt(d);
+  }
+
+  if(setengah){
+    let kataSisa = txt.split(' ').filter(function(x){return x;});
+    let iRibu = kataSisa.indexOf('ribu');
+    if(iRibu > -1 && !isDesimal){
+      let kiri = bw(kataSisa.slice(0,iRibu));
+      let kananKata = kataSisa.slice(iRibu+1);
+      let kanan = bw(kananKata);
+      let kananFinal = kananKata.length===0 ? 500 : ((kanan>0 && kanan<10) ? kanan*100+50 : kanan+50);
+if(kananKata.length===0 && kiri>0 && kiri<10){
+  total = kiri*100000+50000;
+} else if(kananKata.length===0 && kiri%100===0){
+  total = kiri*1000+50000;
+} else {
+  total = (kiri||1)*1000 + kananFinal;
+}
+          } else if(total>0 && total<10){
+      total = total*100+50;
+    } else if(total>=10 && total<1000){
+      if(total%100===0){
+        total = total*1000+50000;
+      } else {
+        total = total*1000+500;
+      }
+    } else if(total>=1000){
+      if(kataSisa.indexOf('sejuta')>-1 || kataSisa.indexOf('juta')>-1) total = total+500000;
+      else total = total+500;
+    } else if(total>0){
+      total = total+500;
+    } else {
+      total = 500;
+    }
+  }
+  return total;
 }
 </script>
 <script>
@@ -5695,8 +5699,22 @@ function parseAngkaLiter(txt){
   txt=(txt||'').toLowerCase().trim();
   txt=txt.replace('liter','').replace('litre','').trim();
   const digitMap={nol:'0',kosong:'0',satu:'1',dua:'2',tiga:'3',empat:'4',lima:'5',enam:'6',tujuh:'7',delapan:'8',sembilan:'9'};
-  if(txt.indexOf('setengah')>-1){
-    let sebelum=txt.replace('setengah','').trim();
+    if(/se-tengah|setengah/.test(txt)){
+    let sebelum=txt.replace(/se-tengah|setengah/g,'').trim();
+    let pisahTmp=null;
+    if(sebelum.indexOf('koma')>-1) pisahTmp='koma';
+    else if(sebelum.indexOf('titik')>-1) pisahTmp='titik';
+    if(pisahTmp){
+      let p=sebelum.split(pisahTmp);
+      let kiri=parseAngkaKm(p[0].trim());
+      let kananWords=p[1].trim().split(/\s+/);
+      let kananStr='';
+      kananWords.forEach(function(w){
+        if(digitMap[w]!==undefined) kananStr+=digitMap[w];
+      });
+      if(kananStr.length===1) return parseFloat(kiri+'.'+kananStr+'5');
+      return parseAngkaKm(sebelum);
+    }
     let bulat=sebelum?parseAngkaKm(sebelum):0;
     return bulat+0.5;
   }
