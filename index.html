@@ -4283,10 +4283,6 @@ function bscUpdateGrup(){
     if(g) g.classList.toggle('ok', c.checked);
     if(c.checked) done++;
   });
-  var info=document.getElementById('bscCekInfo');
-  if(info){
-    if(done===5) info.textContent='Semua sudah diperiksa (5/5), melanjutkan ke beranda...';
-  }
   if(done===5){
     setTimeout(function(){
       var cek=document.querySelectorAll('.bsc-cek-grup');
