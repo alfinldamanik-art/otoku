@@ -5205,18 +5205,18 @@ function mulaiMicKm(){
   const s=document.getElementById('micKmStatus');
   if(!SR){s.textContent='Mic gagal';return;}
   if(micKmJalan){try{micKmRec.stop()}catch(e){}return;}
-  micKmRec=new SR();micKmRec.lang='id-ID';micKmRec.interimResults=false;
+  micKmRec=new SR();micKmRec.lang='id-ID';micKmRec.interimResults=true;micKmRec.continuous=true;
   micKmJalan=true;
   document.getElementById('micBodyKm').setAttribute('fill','#e11d2e');
   document.getElementById('micArcKm').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineKm').setAttribute('stroke','#e11d2e');
   s.textContent='Ucapkan angka per angkanya';
   micKmRec.onresult=function(e){
-    let txt=e.results[0][0].transcript.toLowerCase().trim();
-    txt=txt.replace(/^rp\s*/,'').trim();
-    let a=parseAngkaKm(txt);
-    if(a>0){document.getElementById('km_baru').value=a;cekKm();s.textContent=txt+' -> '+a;s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.lineHeight='1.2';s.style.margin='2px 0';s.style.letterSpacing='-0.3px';}
-    else{s.textContent='Kurang jelas ucapkan kembali.';}
+    let txt='';
+    for(let i=0;i<e.results.length;i++){ txt+=e.results[i][0].transcript; }
+    txt=txt.toLowerCase().trim();
+    if(txt) s.textContent=txt;
+    window._txtKm=txt;
   };
   micKmRec.onerror=function(){
     s.textContent='Mic gagal';
@@ -5229,17 +5229,19 @@ function mulaiMicKm(){
     document.getElementById('micBodyKm').setAttribute('fill','#6e6e6e');
     document.getElementById('micArcKm').setAttribute('stroke','#6e6e6e');
     document.getElementById('micLineKm').setAttribute('stroke','#6e6e6e');
-    if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
+    let txt=(window._txtKm||'').toLowerCase().trim().replace(/^rp\s*/,'').trim();
+    if(!txt){ s.textContent='Kurang jelas ucapkan kembali.'; return; }
+    let a=parseAngkaKm(txt);
+    if(a>0){document.getElementById('km_baru').value=a;cekKm();s.textContent=txt+' -> '+a;s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.lineHeight='1.2';s.style.margin='2px 0';s.style.letterSpacing='-0.3px';}
+    else{s.textContent='Kurang jelas ucapkan kembali.';}
   };
   try{micKmRec.start()}catch(e){
     micKmJalan=false;
     document.getElementById('micBodyKm').setAttribute('fill','#6e6e6e');
-document.getElementById('micArcKm').setAttribute('stroke','#6e6e6e');
-document.getElementById('micLineKm').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micArcKm').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineKm').setAttribute('stroke','#6e6e6e');
   }
 }
-
-let modeSuara = 'auto';
 
 function parseAngkaKm(txt){
   if(!txt) return 0;
