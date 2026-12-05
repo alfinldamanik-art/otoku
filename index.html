@@ -5842,52 +5842,6 @@ function mulaiMicBbmLiter(){
 }
 </script>
 <script>
-// === MESIN MIC HEMAT 1x - 3 GUDANG ===
-let _micRec=null, _micJalan=false;
-function micMulai(mode, inputId, statusId, prefix, cekFn){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  const s=document.getElementById(statusId);
-  const inp=document.getElementById(inputId);
-  if(!SR){ if(s) s.textContent='Mic gagal'; return; }
-  if(_micJalan){ try{_micRec.stop()}catch(e){} return; }
-  _micRec=new SR(); _micRec.lang='id-ID'; _micRec.interimResults=false;
-  _micJalan=true;
-  const setWarna=(c)=>{ ['Body','Arc','Line'].forEach(k=>{ const el=document.getElementById('mic'+k+prefix); if(el) el.setAttribute(k==='Body'?'fill':'stroke',c); }); };
-  setWarna('#e11d2e');
-  if(s) s.textContent = mode==='kata' ? 'Ucapkan kata-katanya' : (mode==='liter' ? 'Ucapkan liternya' : 'Ucapkan angkanya');
-  _micRec.onresult=function(e){
-    let txt=e.results[0][0].transcript.toLowerCase().trim();
-    if(mode==='kata'){
-      // GUDANG 3: BEGO BUAT ANGKA. Copas huruf doang.
-      inp.value = txt.charAt(0).toUpperCase()+txt.slice(1);
-      if(s) s.textContent=txt;
-    } else {
-      // GUDANG 1 & 2: BEGO BUAT KATA. Wajib jadi angka.
-      txt=txt.replace(/^rp\s*/,'').trim();
-      let a = mode==='liter' ? parseAngkaLiter(txt) : parseAngkaKm(txt);
-      if(a>0){ inp.value=a; if(s) s.textContent=txt+' -> '+a; }
-      else if(s) s.textContent='Tidak terdengar';
-    }
-    if(cekFn && window[cekFn]) window[cekFn]();
-  };
-  _micRec.onerror=function(){ if(s) s.textContent='Mic gagal'; };
-  _micRec.onend=function(){ _micJalan=false; setWarna('#6e6e6e'); if(s && s.textContent.indexOf('Ucapkan')===0) s.textContent=''; };
-  try{_micRec.start()}catch(e){ _micJalan=false; setWarna('#6e6e6e'); }
-}
-// Wrapper lama biar tombol lama ga error, isinya cuma manggil mesin baru
-function mulaiMicKm(){ micMulai('angka','km_baru','micKmStatus','Km','cekKm') }
-function mulaiMicSpKm(){ micMulai('angka','sp_km','micSpKmStatus','SpKm','cekSp') }
-function mulaiMicSpHarga(){ micMulai('angka','sp_harga','micSpHargaStatus','SpHarga','cekSp') }
-function mulaiMicCostKm(){ micMulai('angka','cost_km','micCostKmStatus','CostKm','cekCost') }
-function mulaiMicCostHarga(){ micMulai('angka','cost_harga','micCostHargaStatus','CostHarga','cekCost') }
-function mulaiMicBbmAwal(){ micMulai('angka','bbm_kmAwal','micBbmAwalStatus','BbmAwal','cekBbm') }
-function mulaiMicBbmAkhir(){ micMulai('angka','bbm_kmAkhir','micBbmAkhirStatus','BbmAkhir','cekBbm') }
-function mulaiMicBbmHargaLiter(){ micMulai('angka','bbm_hargaLiter','micBbmHargaLiterStatus','BbmHargaLiter','cekBbm') }
-function mulaiMicBbmLiter(){ micMulai('liter','bbm_liter','micBbmLiterStatus','BbmLiter','cekBbm') }
-function mulaiMicSpRata(){ micMulai('angka','sp_rata','micSpRataStatus','SpRata','cekSp') }
-function mulaiMicSpInterval(){ micMulai('angka','sp_interval','micSpIntervalStatus','SpInterval','cekSp') }
-</script>
-<script>
 var BOX_CFG = {
   nama: { input:'sp_nama', err:'errSpNama', key:'boxSp_', judul:'Nama Sparepart', ph:'Ketik nama sparepart' },
   merk: { input:'sp_merk', err:'errSpMerk', key:'boxMerk_', judul:'Merk Sparepart', ph:'Ketik merk sparepart' }
