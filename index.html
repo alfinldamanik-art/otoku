@@ -920,7 +920,7 @@ document.addEventListener('change', function(e){
 <div class="card" style="display:flex;flex-direction:column;gap:10px">
 <h3 class="chrome-silver" style="font-size:19px">PILIH FUNGSI</h3>
   <button id="btnSp" class="fbtn btn-kunci-merah" onclick="toggleCard('sp')" style="flex:none; width:100%;"><span>CATAT GANTI SPAREPART</span></button>
-  <button id="btnCost" class="fbtn btn-kunci-merah" onclick="toggleCard('cost')" style="flex:none; width:100%;"><span>CATAT BIAYA</span></button>
+  <button id="btnCost" class="fbtn btn-kunci-merah" onclick="toggleCard('cost')" style="flex:none; width:100%;"><span>CATAT BIAYA & TEMPO</span></button>
   <button id="btnTes" class="fbtn btn-kunci-merah" onclick="toggleCard('tes')" style="flex:none; width:100%;"><span>TES KEASLIAN SPAREPART</span></button>
   <button id="btnBbm" class="fbtn btn-kunci-merah" onclick="bukaPopupBbm()" style="flex:none; width:100%;"><span>TES KONSUMSI BBM</span></button>
 </div>
@@ -937,15 +937,39 @@ document.addEventListener('change', function(e){
   <div style="position:relative">
     <input id="sp_rata" type="number" inputmode="numeric" placeholder="750" oninput="cekSp()" style="width:100%;box-sizing:border-box;padding-right:40px">
     <button type="button" id="btnMicSpRata" onclick="mulaiMicSpRata()" style="position:absolute;right:4px;top:40%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodySpRata" x="9" y="2" width="6" height="12" rx="3" fill="#5c6b7f" fill-opacity="1"/><path id="micArcSpRata" d="M5 10a7 7 0 0 0 14 0" stroke="#5c6b7f" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineSpRata" x1="12" y1="19" x2="12" y2="22" stroke="#5c6b7f" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodySpRata" x="9" y="2" width="6" height="12" rx="3" fill="#6e6e6e" fill-opacity="1"/><path id="micArcSpRata" d="M5 10a7 7 0 0 0 14 0" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineSpRata" x1="12" y1="19" x2="12" y2="22" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
   </div>
   <div id="micSpRataStatus" style="font-size:12px;font-weight:normal;color:rgba(0,0,0,0.5);text-align:center;min-height:14px;margin-top:4px"></div>
 </div>
-<div><label>Nama Sparepart</label><input id="sp_nama" placeholder="Busi / Oli" oninput="cekSp()"></div>
+<div>
+  <label>Nama Sparepart</label>
+  <div style="position:relative">
+    <input id="sp_nama" placeholder="Busi / Oli" oninput="cekSp();document.getElementById('errSpNama').style.display='none'" style="width:100%;box-sizing:border-box;padding-right:30px">
+    <span onclick="event.preventDefault();bukaBox()" style="position:absolute;right:9px;top:40%;transform:translateY(-50%);width:18px;height:18px;display:flex;align-items:center;justify-content:center;pointer-events:auto;cursor:pointer;z-index:10">
+      <svg viewBox="8.5 8.5 12.5 13" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;display:block">
+        <path d="M20 12L9.35 9" stroke="#6e6e6e" stroke-width="1" stroke-linecap="round"/>
+        <path fill-rule="evenodd" d="M9 12H20V21H9V12ZM13 13.9H16V14.5H13V13.9Z" fill="#6e6e6e"/>
+      </svg>
+    </span>
+  </div>
+  <div id="errSpNama" style="display:none;color:#E10600;font-weight:800;font-size:13px;text-align:center;margin-top:-6px;line-height:1">Pilih Kendaraan Dahulu</div>
+</div>
 </div>
 <div class="row2">
-<div><label>Merk Sparepart</label><input id="sp_merk" placeholder="NGK / BRT" oninput="cekSp()"></div>
+<div>
+  <label>Merk Sparepart</label>
+  <div style="position:relative">
+    <input id="sp_merk" placeholder="NGK / BRT" oninput="cekSp();document.getElementById('errSpMerk').style.display='none'" style="width:100%;box-sizing:border-box;padding-right:30px">
+    <span onclick="event.preventDefault();bukaBoxMerk()" style="position:absolute;right:9px;top:40%;transform:translateY(-50%);width:18px;height:18px;display:flex;align-items:center;justify-content:center;pointer-events:auto;cursor:pointer;z-index:10">
+      <svg viewBox="8.5 8.5 12.5 13" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;display:block">
+        <path d="M20 12L9.35 9" stroke="#6e6e6e" stroke-width="1" stroke-linecap="round"/>
+        <path fill-rule="evenodd" d="M9 12H20V21H9V12ZM13 13.9H16V14.5H13V13.9Z" fill="#6e6e6e"/>
+      </svg>
+    </span>
+  </div>
+  <div id="errSpMerk" style="display:none;color:#E10600;font-weight:800;font-size:13px;text-align:center;margin-top:-6px;line-height:1">Pilih Kendaraan Dahulu</div>
+</div>
 <div style="position:relative;"><label>Kualitas Sparepart</label><button class="btn-laci" id="sp_kualitas_btn" onclick="toggleLaciKualitas(event)"><span id="sp_kualitas_txt">Pilih</span><span>&#9662;</span></button><input type="hidden" id="sp_kualitas" value=""><div id="laciKualitas" class="laci-melayang" style="display:none;position:absolute;top:calc(100% + 4px);left:0;width:100%;z-index:9999;box-sizing:border-box;"><div class="laci-melayang-item" onclick="pilihKualitas('ORI',this)">ORI</div><div class="laci-melayang-item" onclick="pilihKualitas('KW',this)">KW</div><div class="laci-melayang-item" onclick="pilihKualitas('RACING',this)">RACING</div><div class="laci-melayang-item" onclick="pilihKualitas('OEM',this)">OEM</div></div></div>
 </div>
 <div class="row2">
@@ -954,7 +978,7 @@ document.addEventListener('change', function(e){
   <div style="position:relative">
     <input id="sp_harga" type="number" inputmode="numeric" placeholder="65000" oninput="cekSp()" style="width:100%;box-sizing:border-box;padding-right:40px">
     <button type="button" id="btnMicSpHarga" onclick="mulaiMicSpHarga()" style="position:absolute;right:4px;top:45%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodySpHarga" x="9" y="2" width="6" height="12" rx="3" fill="#5c6b7f" fill-opacity="1"/><path id="micArcSpHarga" d="M5 10a7 7 0 0 0 14 0" stroke="#5c6b7f" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineSpHarga" x1="12" y1="19" x2="12" y2="22" stroke="#5c6b7f" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodySpHarga" x="9" y="2" width="6" height="12" rx="3" fill="#6e6e6e" fill-opacity="1"/><path id="micArcSpHarga" d="M5 10a7 7 0 0 0 14 0" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineSpHarga" x1="12" y1="19" x2="12" y2="22" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
   </div>
   <div id="micSpHargaStatus" style="font-size:12px;font-weight:normal;color:rgba(0,0,0,0.5);text-align:center;min-height:14px;margin-top:4px"></div>
@@ -964,7 +988,7 @@ document.addEventListener('change', function(e){
   <div style="position:relative">
     <input id="sp_km" type="number" inputmode="numeric" placeholder="50000" oninput="cekSp()" style="width:100%;box-sizing:border-box;padding-right:40px">
     <button type="button" id="btnMicSpKm" onclick="mulaiMicSpKm()" style="position:absolute;right:4px;top:45%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodySpKm" x="9" y="2" width="6" height="12" rx="3" fill="#5c6b7f" fill-opacity="1"/><path id="micArcSpKm" d="M5 10a7 7 0 0 0 14 0" stroke="#5c6b7f" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineSpKm" x1="12" y1="19" x2="12" y2="22" stroke="#5c6b7f" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodySpKm" x="9" y="2" width="6" height="12" rx="3" fill="#6e6e6e" fill-opacity="1"/><path id="micArcSpKm" d="M5 10a7 7 0 0 0 14 0" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineSpKm" x1="12" y1="19" x2="12" y2="22" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
   </div>
   <div id="micSpKmStatus" style="font-size:12px;font-weight:normal;color:rgba(0,0,0,0.5);text-align:center;min-height:14px;margin-top:4px"></div>
@@ -976,7 +1000,7 @@ document.addEventListener('change', function(e){
   <div style="position:relative">
     <input id="sp_interval" type="number" inputmode="numeric" placeholder="20000" oninput="cekSp()" style="width:100%;box-sizing:border-box;padding-right:40px">
     <button type="button" id="btnMicSpInterval" onclick="mulaiMicSpInterval()" style="position:absolute;right:4px;top:40%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodySpInterval" x="9" y="2" width="6" height="12" rx="3" fill="#5c6b7f" fill-opacity="1"/><path id="micArcSpInterval" d="M5 10a7 7 0 0 0 14 0" stroke="#5c6b7f" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineSpInterval" x1="12" y1="19" x2="12" y2="22" stroke="#5c6b7f" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodySpInterval" x="9" y="2" width="6" height="12" rx="3" fill="#6e6e6e" fill-opacity="1"/><path id="micArcSpInterval" d="M5 10a7 7 0 0 0 14 0" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineSpInterval" x1="12" y1="19" x2="12" y2="22" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
   </div>
   <div id="micSpIntervalStatus" style="font-size:12px;font-weight:normal;color:rgba(0,0,0,0.5);text-align:center;min-height:14px;margin-top:4px"></div>
@@ -990,7 +1014,7 @@ document.addEventListener('change', function(e){
 <button class="btn btn-kunci-chrome" id="btnSimpanSp" disabled onclick="simpanSp()"><span>SIMPAN SPAREPART</span></button>
 </div>
 <div class="card" id="cardCost" style="display:none;">
-<h3 class="chrome-silver" style="font-size:19px">CATAT BIAYA</h3>
+<h3 class="chrome-silver" style="font-size:19px">CATAT BIAYA & TEMPO</h3>
 <div class="row2">
 <div style="position:relative;margin-top:5px;"><label style="position:relative;top:-5px;display:block;">Nama Kendaraan</label>
 <button type="button" id="btnCostKendaraan" onclick="toggleLaciCost(event)" style="width:100%;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:#101f33;color:#fff;font-size:15px;box-sizing:border-box;height:52px;min-height:52px;max-height:52px;display:flex;justify-content:space-between;align-items:center;"><span id="txtCostKendaraan">Pilih</span><span style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #fff;flex-shrink:0;"></span></button><select id="cost_kendaraan" onchange="cekCost()" style="display:none;"><option value="">Pilih</option><option value="MOBIL">MOBIL</option><option value="MOTOR">MOTOR</option></select>
@@ -1028,7 +1052,7 @@ document.addEventListener('change', function(e){
   <div style="position:relative">
     <input id="cost_harga" type="number" inputmode="numeric" placeholder="60000" oninput="cekCost()" style="width:100%;box-sizing:border-box;padding-right:40px">
     <button type="button" id="btnMicCostHarga" onclick="mulaiMicCostHarga()" style="position:absolute;right:4px;top:45%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyCostHarga" x="9" y="2" width="6" height="12" rx="3" fill="#5c6b7f" fill-opacity="1"/><path id="micArcCostHarga" d="M5 10a7 7 0 0 0 14 0" stroke="#5c6b7f" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineCostHarga" x1="12" y1="19" x2="12" y2="22" stroke="#5c6b7f" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyCostHarga" x="9" y="2" width="6" height="12" rx="3" fill="#6e6e6e" fill-opacity="1"/><path id="micArcCostHarga" d="M5 10a7 7 0 0 0 14 0" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineCostHarga" x1="12" y1="19" x2="12" y2="22" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
   </div>
   <div id="micCostHargaStatus" style="font-size:12px;font-weight:normal;color:rgba(0,0,0,0.5);text-align:center;min-height:14px;margin-top:4px"></div>
@@ -1038,7 +1062,7 @@ document.addEventListener('change', function(e){
   <div style="position:relative">
     <input id="cost_km" type="number" inputmode="numeric" placeholder="50000" oninput="cekCost()" style="width:100%;box-sizing:border-box;padding-right:40px">
     <button type="button" id="btnMicCostKm" onclick="mulaiMicCostKm()" style="position:absolute;right:4px;top:45%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyCostKm" x="9" y="2" width="6" height="12" rx="3" fill="#5c6b7f" fill-opacity="1"/><path id="micArcCostKm" d="M5 10a7 7 0 0 0 14 0" stroke="#5c6b7f" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineCostKm" x1="12" y1="19" x2="12" y2="22" stroke="#5c6b7f" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyCostKm" x="9" y="2" width="6" height="12" rx="3" fill="#6e6e6e" fill-opacity="1"/><path id="micArcCostKm" d="M5 10a7 7 0 0 0 14 0" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineCostKm" x1="12" y1="19" x2="12" y2="22" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
   </div>
   <div id="micCostKmStatus" style="font-size:12px;font-weight:normal;color:rgba(0,0,0,0.5);text-align:center;min-height:14px;margin-top:4px"></div>
@@ -1155,7 +1179,7 @@ document.addEventListener('change', function(e){
   <div style="position:relative">
     <input id="bbm_kmAwal" type="number" inputmode="numeric" placeholder="12045" oninput="cekBbm()" style="width:100%;box-sizing:border-box;padding-right:40px">
     <button type="button" id="btnMicBbmAwal" onclick="mulaiMicBbmAwal()" style="position:absolute;right:4px;top:45%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyBbmAwal" x="9" y="2" width="6" height="12" rx="3" fill="#5c6b7f" fill-opacity="1"/><path id="micArcBbmAwal" d="M5 10a7 7 0 0 0 14 0" stroke="#5c6b7f" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineBbmAwal" x1="12" y1="19" x2="12" y2="22" stroke="#5c6b7f" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyBbmAwal" x="9" y="2" width="6" height="12" rx="3" fill="#6e6e6e" fill-opacity="1"/><path id="micArcBbmAwal" d="M5 10a7 7 0 0 0 14 0" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineBbmAwal" x1="12" y1="19" x2="12" y2="22" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
   </div>
   <div id="micBbmAwalStatus" style="font-size:12px;font-weight:normal;color:rgba(0,0,0,0.5);text-align:center;min-height:14px;margin-top:4px"></div>
@@ -1165,7 +1189,7 @@ document.addEventListener('change', function(e){
   <div style="position:relative">
     <input id="bbm_kmAkhir" type="number" inputmode="numeric" placeholder="12170" oninput="cekBbm()" style="width:100%;box-sizing:border-box;padding-right:40px">
     <button type="button" id="btnMicBbmAkhir" onclick="mulaiMicBbmAkhir()" style="position:absolute;right:4px;top:45%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyBbmAkhir" x="9" y="2" width="6" height="12" rx="3" fill="#5c6b7f" fill-opacity="1"/><path id="micArcBbmAkhir" d="M5 10a7 7 0 0 0 14 0" stroke="#5c6b7f" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineBbmAkhir" x1="12" y1="19" x2="12" y2="22" stroke="#5c6b7f" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyBbmAkhir" x="9" y="2" width="6" height="12" rx="3" fill="#6e6e6e" fill-opacity="1"/><path id="micArcBbmAkhir" d="M5 10a7 7 0 0 0 14 0" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineBbmAkhir" x1="12" y1="19" x2="12" y2="22" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
   </div>
   <div id="micBbmAkhirStatus" style="font-size:12px;font-weight:normal;color:rgba(0,0,0,0.5);text-align:center;min-height:14px;margin-top:4px"></div>
@@ -1177,7 +1201,7 @@ document.addEventListener('change', function(e){
   <div style="position:relative">
     <input id="bbm_liter" type="number" inputmode="decimal" placeholder="3.5" oninput="cekBbm()" style="width:100%;box-sizing:border-box;padding-right:40px">
     <button type="button" id="btnMicBbmLiter" onclick="mulaiMicBbmLiter()" style="position:absolute;right:4px;top:45%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyBbmLiter" x="9" y="2" width="6" height="12" rx="3" fill="#5c6b7f" fill-opacity="1"/><path id="micArcBbmLiter" d="M5 10a7 7 0 0 0 14 0" stroke="#5c6b7f" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineBbmLiter" x1="12" y1="19" x2="12" y2="22" stroke="#5c6b7f" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyBbmLiter" x="9" y="2" width="6" height="12" rx="3" fill="#6e6e6e" fill-opacity="1"/><path id="micArcBbmLiter" d="M5 10a7 7 0 0 0 14 0" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineBbmLiter" x1="12" y1="19" x2="12" y2="22" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
   </div>
   <div id="micBbmLiterStatus" style="font-size:12px;font-weight:normal;color:rgba(0,0,0,0.5);text-align:center;min-height:14px;margin-top:4px"></div>
@@ -1187,7 +1211,7 @@ document.addEventListener('change', function(e){
   <div style="position:relative">
     <input id="bbm_hargaLiter" type="number" inputmode="numeric" placeholder="12500" oninput="cekBbm()" style="width:100%;box-sizing:border-box;padding-right:40px">
     <button type="button" id="btnMicBbmHargaLiter" onclick="mulaiMicBbmHargaLiter()" style="position:absolute;right:4px;top:45%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyBbmHargaLiter" x="9" y="2" width="6" height="12" rx="3" fill="#5c6b7f" fill-opacity="1"/><path id="micArcBbmHargaLiter" d="M5 10a7 7 0 0 0 14 0" stroke="#5c6b7f" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineBbmHargaLiter" x1="12" y1="19" x2="12" y2="22" stroke="#5c6b7f" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyBbmHargaLiter" x="9" y="2" width="6" height="12" rx="3" fill="#6e6e6e" fill-opacity="1"/><path id="micArcBbmHargaLiter" d="M5 10a7 7 0 0 0 14 0" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineBbmHargaLiter" x1="12" y1="19" x2="12" y2="22" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
   </div>
   <div id="micBbmHargaLiterStatus" style="font-size:12px;font-weight:normal;color:rgba(0,0,0,0.5);text-align:center;min-height:14px;margin-top:4px"></div>
@@ -1422,6 +1446,7 @@ function tutupFormAbisSimpan(){
 var bS=document.getElementById('btnSp'); if(bS) bS.style.setProperty('background',merah,'important');
   var bC=document.getElementById('btnCost'); if(bC) bC.style.setProperty('background',merah,'important');
   var bT=document.getElementById('btnTes'); if(bT) bT.style.setProperty('background',merah,'important');
+    cekMintaBintang();
   setTimeout(function(){
     var r=document.getElementById('fSEMUA');
     if(r) r.scrollIntoView({behavior:'smooth',block:'start'});
@@ -1520,9 +1545,6 @@ function simpanKm(){
   let type=km_type.value.trim();
   let kmBaru=parseInt(km_baru.value)||0;
 
-  // DIBUANG - KODE MATI, UDAH DICEGAT VALIDASI TOMBOL
-  // Ga ada lagi tampilPopupBSC / alert di sini
-
   let data={id:Date.now(), tgl:new Date().toLocaleString('id-ID'), kendaraan, type, km:kmBaru};
   let all=JSON.parse(localStorage.getItem('hist_km')||'[]');
   all.unshift(data);
@@ -1557,7 +1579,9 @@ function simpanKm(){
   // === AKHIR TAMBAHAN ===
 
   km_kendaraan.value=''; km_type.value=''; km_baru.value=''; sentuhKm.clear(); cekKm(); render();
+  cekMintaBintang();
 }
+
 function simpanSp(){
   if(!validasiType('sp_type')) return;
   let kmBaru=parseInt(sp_km.value);
@@ -1566,15 +1590,6 @@ function simpanSp(){
   let rataBaru=parseInt(sp_rata.value)||0;
   let intervalBaru=parseInt(sp_interval.value)||0;
   let tglPasangVal=sp_tgl_pasang.value;
-
-  // DIBUANG SEMUA - KODE MATI, UDAH DICEGAT VALIDASI TOMBOL
-  // Ga ada lagi alert / popup di sini:
-  // - Rata-rata 0
-  // - Interval 0
-  // - KM 0
-  // - Tgl pasang masa depan
-  // - Keluhan wajib
-  // - KM mundur
 
   let data={id:Date.now(), tgl:new Date().toLocaleString('id-ID'), tglPasang:tglPasangVal, kendaraan, type, rata:rataBaru, nama, merk:sp_merk.value.trim(), kualitas:sp_kualitas.value.trim(), harga:sp_harga.value?parseInt(sp_harga.value):0, km:kmBaru, interval:intervalBaru, keluhan:keluhan};
   let all=JSON.parse(localStorage.getItem('hist_sp')||'[]'); 
@@ -1600,7 +1615,7 @@ function simpanSp(){
 }
 function simpanCost(){
   if(!validasiType('cost_type')) return;
-  // === NO.2 - SIMPAN BISA 3 GAYA: BIAYA DOANG / JT DOANG / BERDUA ===
+
   var adaBiaya = false;
   try{
     adaBiaya = document.getElementById('cost_kendaraan').value.trim() &&
@@ -1624,7 +1639,6 @@ function simpanCost(){
 
   if(!adaBiaya && !adaJT){ return; }
 
-  // --- SIMPAN BIAYA KALO ADA ---
   if(adaBiaya){
     let batTotal=document.getElementById('cost_bat_total').value?parseInt(document.getElementById('cost_bat_total').value):0;
     let batKm=document.getElementById('cost_bat_km').value?parseInt(document.getElementById('cost_bat_km').value):0;
@@ -1639,7 +1653,6 @@ function simpanCost(){
     document.getElementById('cost_tgl').valueAsDate = new Date();
   }
 
-  // --- SIMPAN JT KALO ADA - MASUK KE RIWAYAT BIAYA BIAR KETEMU DI FILTER BIAYA ---
   if(adaJT){
     let dataJT={id:Date.now()+1, tgl:new Date().toLocaleString('id-ID'), tglCost:jtTgl, kendaraan:adaBiaya ? '' : (document.getElementById('cost_kendaraan').value.trim() || ''), type:adaBiaya ? '' : (document.getElementById('cost_type').value.trim() || ''), jenis:jtJenis, nama:jtKet ? jtKet : jtJenis, harga:0, km:0, batTotal:0, batKm:0, isJatuhTempo:true, jtJenis:jtJenis, jtKet:jtKet, jtTgl:jtTgl};
     // Kalo Biaya + JT barengan, kendaraan/type ngikut Biaya biar nyambung
@@ -2570,6 +2583,7 @@ function cekSp(){
     h.textContent=teks;
     h.style.color=merah ? '#ff0000' : '#111';
   }
+  
 function cekTahapAwalSp(masihKosong, jumlahKosong, idKosong){
   if(jumlahKosong > 1){
     setHint('Semua Wajib Diisi', false);
@@ -5196,58 +5210,155 @@ function mulaiMicKm(){
   document.getElementById('micBodyKm').setAttribute('fill','#e11d2e');
   document.getElementById('micArcKm').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineKm').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan angka kilometernya';
+  s.textContent='Ucapkan angka per angkanya';
   micKmRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     txt=txt.replace(/^rp\s*/,'').trim();
     let a=parseAngkaKm(txt);
     if(a>0){document.getElementById('km_baru').value=a;cekKm();s.textContent=txt+' -> '+a;s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.lineHeight='1.2';s.style.margin='2px 0';s.style.letterSpacing='-0.3px';}
-    else{s.textContent='Angka kurang jelas, Ucapkan kembali.';}
+    else{s.textContent='Kurang jelas ucapkan kembali.';}
   };
   micKmRec.onerror=function(){
     s.textContent='Mic gagal';
-    document.getElementById('micBodyKm').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcKm').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineKm').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodyKm').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcKm').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineKm').setAttribute('stroke','#6e6e6e');
   };
   micKmRec.onend=function(){
     micKmJalan=false;
-    document.getElementById('micBodyKm').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcKm').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineKm').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodyKm').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcKm').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineKm').setAttribute('stroke','#6e6e6e');
     if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
   };
   try{micKmRec.start()}catch(e){
     micKmJalan=false;
-    document.getElementById('micBodyKm').setAttribute('fill','#8a9bb5');
-document.getElementById('micArcKm').setAttribute('stroke','#8a9bb5');
-document.getElementById('micLineKm').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodyKm').setAttribute('fill','#6e6e6e');
+document.getElementById('micArcKm').setAttribute('stroke','#6e6e6e');
+document.getElementById('micLineKm').setAttribute('stroke','#6e6e6e');
   }
 }
-function parseAngkaKm(txt){
-  txt=(txt||'').toLowerCase().trim();
-  if(!txt) return 0;
-  txt = txt.replace(/se-juta/g,'sejuta')
-           .replace(/\bse\s+juta\b/g,'sejuta')
-           .replace(/\bse\s+ribu\b/g,'seribu')
-           .replace(/\bse\s+ratus\b/g,'seratus');
 
-  // tangkap setengah / se-tengah
-  let setengah=false;
-  if(/se-tengah|setengah/.test(txt)){
-    setengah=true;
-    txt=txt.replace(/se-tengah/g,' ').replace(/setengah/g,' ').replace(/\s+/g,' ').trim();
+let modeSuara = 'auto';
+
+function parseAngkaKm(txt){
+  if(!txt) return 0;
+  txt = txt.toLowerCase().trim().replace(/[.,]/g,' ');
+
+  if(txt==='nol' || txt==='kosong' || txt==='0') return 0;
+
+  txt = txt.replace(/\bseratus\b/g,'satu ratus')
+           .replace(/\bseribu\b/g,'satu ribu')
+           .replace(/\bsejuta\b/g,'satu juta');
+
+  let adaTitik = /titik|koma/.test(txt);
+  txt = txt.replace(/titik|koma/g,' titik ');
+
+  let setengah = /setengah/.test(txt);
+  txt = txt.replace(/setengah/g,'').replace(/\s+/g,' ').trim();
+  if(!txt) return setengah ? 0.5 : 0;
+
+  let total = 0;
+  let kata = txt.split(' ').filter(Boolean);
+
+  let semuaDigit = kata.every(w => ['nol','kosong','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan'].includes(w));
+  if((modeSuara==='digit' || (modeSuara==='auto' && semuaDigit)) && !adaTitik && !setengah){
+    let map={'nol':0,'kosong':0,'satu':1,'dua':2,'tiga':3,'empat':4,'lima':5,'enam':6,'tujuh':7,'delapan':8,'sembilan':9};
+    return parseInt(kata.map(w=>map[w]).join(''),10);
   }
 
-  // koma / titik buat kolom lain -> 2,5 = 250
-  let isDesimal=false, pemisah=null;
-  if(/\bkoma\b/.test(txt)){ isDesimal=true; pemisah='koma'; }
-  if(/\btitik\b/.test(txt)){ isDesimal=true; pemisah='titik'; }
+  let jumlahRatus = kata.filter(w=>w==='ratus').length;
+  if(modeSuara==='33' || (modeSuara==='auto' && jumlahRatus>1)){
+    let chunks=[]; let i=0;
+    while(i<kata.length){
+      let j=kata.indexOf('ratus',i);
+      if(j===-1) break;
+      let nextJ=kata.indexOf('ratus',j+1);
+      let ambil=kata.slice(j+1, nextJ===-1 ? j+4 : nextJ);
+      let chunkKata=kata.slice(i,j+1).concat(ambil);
+      chunks.push(String(kataKeAngka(chunkKata.join(' '))).padStart(3,'0'));
+      i=j+1+ambil.length;
+    }
+    if(chunks.length>1) total=parseInt(chunks.join(''),10);
+  }
 
-  const u={nol:0,kosong:0,satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9,sepuluh:10,sebelas:11};
+  let jumlahPuluh = kata.filter(w=>w==='puluh').length;
+  if(total===0 && (modeSuara==='22' || (modeSuara==='auto' && jumlahPuluh>1 && !/ribu|juta/.test(txt)))){
+    let chunks=[]; let i=0;
+    while(i<kata.length){
+      if(kata[i+1]==='puluh'){
+        let len = (kata[i+2] && kata[i+3]!=='puluh' && !['ratus','ribu','juta'].includes(kata[i+2])) ? 3 : 2;
+        chunks.push(String(kataKeAngka(kata.slice(i,i+len).join(' '))).padStart(2,'0'));
+        i+=len;
+      } else if(kata[i+1] && !['puluh','ratus','ribu','juta','belas'].includes(kata[i+1])){
+        chunks.push(String(kataKeAngka(kata.slice(i,i+2).join(' '))).padStart(2,'0'));
+        i+=2;
+      } else { i++; }
+    }
+    if(chunks.length>1) total=parseInt(chunks.join(''),10);
+  }
 
-    function bw(n){
+  if(total===0 && !adaTitik) total = kataKeAngka(txt);
+
+      if(adaTitik){
+    let [kiri,kanan] = txt.split(' titik ');
+    kanan = kanan || '';
+    let mapD={'nol':0,'kosong':0,'satu':1,'dua':2,'tiga':3,'empat':4,'lima':5,'enam':6,'tujuh':7,'delapan':8,'sembilan':9};
+    let kiriKata = (kiri||'').trim().split(' ').filter(Boolean);
+    let k = kiriKata.length===0 ? 0 : (kiriKata.every(w=>mapD[w]!==undefined) ? parseInt(kiriKata.map(w=>mapD[w]).join(''),10) : kataKeAngka(kiri.trim()));
+
+    if(setengah){
+      let kataAsli = kiri.trim().split(' ').filter(Boolean);
+      let terakhir = kataAsli[kataAsli.length-1];
+      if(mapD[terakhir]!==undefined && kataAsli.length>1){
+        let depanKata = kataAsli.slice(0,-1);
+        let depan = depanKata.every(w=>mapD[w]!==undefined) ? parseInt(depanKata.map(w=>mapD[w]).join(''),10) : kataKeAngka(depanKata.join(' '));
+        if(depan>=1000) k = depan + mapD[terakhir]*100 + 50;
+        else if(depan>0) k = depan*1000 + mapD[terakhir]*100 + 50;
+        else k = mapD[terakhir]*100 + 50;
+      }
+    }
+
+    let kananTxt = kanan.trim();
+    let des;
+    if(/puluh|ratus|ribu|belas/.test(kananTxt)){
+      des = String(kataKeAngka(kananTxt));
+    } else {
+      des = kananTxt.split(' ').filter(Boolean).map(w=>mapD[w]!==undefined?mapD[w]:'').join('');
+    }
+    total = des ? k + parseFloat('0.'+des) : k;
+  }
+
+    if(setengah && !adaTitik){
+    let kataAsli = txt.split(' ').filter(Boolean);
+    let terakhir = kataAsli[kataAsli.length-1];
+    let mapD={'nol':0,'kosong':0,'satu':1,'dua':2,'tiga':3,'empat':4,'lima':5,'enam':6,'tujuh':7,'delapan':8,'sembilan':9};
+    if(mapD[terakhir]!==undefined && kataAsli.length>1){
+      let depanKata = kataAsli.slice(0,-1);
+      let depan = depanKata.every(w=>mapD[w]!==undefined) ? parseInt(depanKata.map(w=>mapD[w]).join(''),10) : kataKeAngka(depanKata.join(' '));
+      if(depan>=1000){
+        total = depan + mapD[terakhir]*100 + 50;
+      } else if(depan>0){
+        total = depan*1000 + mapD[terakhir]*100 + 50;
+      } else {
+        total = mapD[terakhir]*100 + 50;
+      }
+    } else if(total>=1000){
+      let ribu=Math.floor(total/1000);
+      let sisa=total%1000;
+      total = ribu*1000 + (sisa===0?500:sisa+500);
+    } else if(total>0 && total<10){
+      total = total*100 + 50;
+    } else if(total>0){
+      total = total*1000+500;
+    }
+  }
+
+  return total;
+}
+function bw(n){
     if(!n.length) return 0;
+    if(n.length===1 && /^\d[\d.]*$/.test(n[0])) return parseInt(n[0].replace(/\./g,''),10);
     if(n.length>1 && n.every(function(w){return (w in u && u[w]<10);})) return parseInt(n.map(function(w){return u[w];}).join(''),10);
     if(n[0]==='seribu') return 1000+bw(n.slice(1));
     if(n[0]==='seratus') return 100+bw(n.slice(1));
@@ -5260,72 +5371,21 @@ function parseAngkaKm(txt){
     if(n.length===1 && n[0] in u) return u[n[0]];
     if(n[0]==='sepuluh') return 10+bw(n.slice(1));
     if(n[0]==='sebelas') return 11+bw(n.slice(1));
+    let s=0, has=false;
+    n.forEach(function(w){
+      if(/^\d[\d.]*$/.test(w)){ s+=parseInt(w.replace(/\./g,''),10); has=true; }
+      else if(w in u){ s+=u[w]; has=true; }
+    });
+    if(has) return s;
     return 0;
   }
 
   function kataKeAngka(str){
+    if(str.trim()==='nol' || str.trim()==='kosong') return 0;
     str=str.replace(/se-juta/g,'sejuta').replace(/seratus/g,'seratus').replace(/seribu/g,'seribu');
     let kata=str.split(' ').filter(function(x){return x;});
     return bw(kata);
   }
-
-  let total=0;
-
-  if(isDesimal){
-    let parts=txt.split(pemisah);
-    let depan=kataKeAngka(parts[0]||"");
-    let belakangKata=(parts[1]||"").trim().split(/\s+/).filter(Boolean);
-    let belakangStr="";
-    belakangKata.forEach(function(w){
-      if(w in u && u[w]<10) belakangStr+=u[w];
-      else if(w==='nol'||w==='kosong') belakangStr+="0";
-    });
-    if(belakangStr.length===1) total=(depan*100)+(parseInt(belakangStr)*10); // 2,5 -> 250
-    else if(belakangStr.length>=2) total=parseInt(depan+belakangStr);
-    else total=depan;
-  } else if(/[0-9]/.test(txt) && !/satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|puluh|ratus|ribu|juta/.test(txt)){
-    total=parseInt(txt.replace(/[^0-9]/g,''))||0;
-  } else {
-    total=kataKeAngka(txt);
-    // campuran angka + kata, misal "2 ribu"
-    let d=txt.replace(/[^0-9]/g,'');
-    if(d && /ribu|ratus|puluh/.test(txt) && total===0) total=parseInt(d);
-  }
-
-  if(setengah){
-    let kataSisa = txt.split(' ').filter(function(x){return x;});
-    let iRibu = kataSisa.indexOf('ribu');
-    if(iRibu > -1 && !isDesimal){
-      let kiri = bw(kataSisa.slice(0,iRibu));
-      let kananKata = kataSisa.slice(iRibu+1);
-      let kanan = bw(kananKata);
-      let kananFinal = kananKata.length===0 ? 500 : ((kanan>0 && kanan<10) ? kanan*100+50 : kanan+50);
-if(kananKata.length===0 && kiri>0 && kiri<10){
-  total = kiri*100000+50000;
-} else if(kananKata.length===0 && kiri%100===0){
-  total = kiri*1000+50000;
-} else {
-  total = (kiri||1)*1000 + kananFinal;
-}
-          } else if(total>0 && total<10){
-      total = total*100+50;
-    } else if(total>=10 && total<1000){
-      if(total%100===0){
-        total = total*1000+50000;
-      } else {
-        total = total*1000+500;
-      }
-    } else if(total>=1000){
-      if(kataSisa.indexOf('sejuta')>-1 || kataSisa.indexOf('juta')>-1) total = total+500000;
-      else total = total+500;
-    } else if(total>0){
-      total = total+500;
-    } else {
-      total = 500;
-    }
-  }
-  return total;
-}
 </script>
 <script>
 let micSpKmRec=null,micSpKmJalan=false;
@@ -5339,7 +5399,7 @@ function mulaiMicSpKm(){
   document.getElementById('micBodySpKm').setAttribute('fill','#e11d2e');
   document.getElementById('micArcSpKm').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineSpKm').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan angka kilometernya';
+  s.textContent='Ucapkan angka per angkanya';
   micSpKmRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     txt=txt.replace(/^rp\s*/,'').trim();
@@ -5349,22 +5409,22 @@ function mulaiMicSpKm(){
   };
   micSpKmRec.onerror=function(){
     s.textContent='Mic gagal';
-    document.getElementById('micBodySpKm').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcSpKm').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineSpKm').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodySpKm').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcSpKm').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineSpKm').setAttribute('stroke','#6e6e6e');
   };
   micSpKmRec.onend=function(){
     micSpKmJalan=false;
-    document.getElementById('micBodySpKm').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcSpKm').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineSpKm').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodySpKm').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcSpKm').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineSpKm').setAttribute('stroke','#6e6e6e');
     if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
   };
   try{micSpKmRec.start()}catch(e){
     micSpKmJalan=false;
-    document.getElementById('micBodySpKm').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcSpKm').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineSpKm').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodySpKm').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcSpKm').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineSpKm').setAttribute('stroke','#6e6e6e');
   }
 }
 </script>
@@ -5380,7 +5440,7 @@ function mulaiMicCostKm(){
   document.getElementById('micBodyCostKm').setAttribute('fill','#e11d2e');
   document.getElementById('micArcCostKm').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineCostKm').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan angka kilometernya';
+  s.textContent='Ucapkan angka per angkanya';
   micCostKmRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     txt=txt.replace(/^rp\s*/,'').trim();
@@ -5390,22 +5450,22 @@ function mulaiMicCostKm(){
   };
   micCostKmRec.onerror=function(){
     s.textContent='Mic gagal';
-    document.getElementById('micBodyCostKm').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcCostKm').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineCostKm').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodyCostKm').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcCostKm').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineCostKm').setAttribute('stroke','#6e6e6e');
   };
   micCostKmRec.onend=function(){
     micCostKmJalan=false;
-    document.getElementById('micBodyCostKm').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcCostKm').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineCostKm').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodyCostKm').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcCostKm').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineCostKm').setAttribute('stroke','#6e6e6e');
     if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
   };
   try{micCostKmRec.start()}catch(e){
     micCostKmJalan=false;
-    document.getElementById('micBodyCostKm').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcCostKm').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineCostKm').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodyCostKm').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcCostKm').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineCostKm').setAttribute('stroke','#6e6e6e');
   }
 }
 </script>
@@ -5421,7 +5481,7 @@ function mulaiMicBbmAwal(){
   document.getElementById('micBodyBbmAwal').setAttribute('fill','#e11d2e');
   document.getElementById('micArcBbmAwal').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineBbmAwal').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan angka kilometernya';
+  s.textContent='Ucapkan angka per angkanya';
   micBbmAwalRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     txt=txt.replace(/^rp\s*/,'').trim();
@@ -5431,22 +5491,22 @@ function mulaiMicBbmAwal(){
   };
   micBbmAwalRec.onerror=function(){
     s.textContent='Mic gagal';
-    document.getElementById('micBodyBbmAwal').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcBbmAwal').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineBbmAwal').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodyBbmAwal').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcBbmAwal').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineBbmAwal').setAttribute('stroke','#6e6e6e');
   };
   micBbmAwalRec.onend=function(){
     micBbmAwalJalan=false;
-    document.getElementById('micBodyBbmAwal').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcBbmAwal').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineBbmAwal').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodyBbmAwal').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcBbmAwal').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineBbmAwal').setAttribute('stroke','#6e6e6e');
     if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
   };
   try{micBbmAwalRec.start()}catch(e){
     micBbmAwalJalan=false;
-    document.getElementById('micBodyBbmAwal').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcBbmAwal').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineBbmAwal').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodyBbmAwal').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcBbmAwal').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineBbmAwal').setAttribute('stroke','#6e6e6e');
   }
 }
 let micBbmAkhirRec=null,micBbmAkhirJalan=false;
@@ -5460,7 +5520,7 @@ function mulaiMicBbmAkhir(){
   document.getElementById('micBodyBbmAkhir').setAttribute('fill','#e11d2e');
   document.getElementById('micArcBbmAkhir').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineBbmAkhir').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan angka kilometernya';
+  s.textContent='Ucapkan angka per angkanya';
   micBbmAkhirRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     txt=txt.replace(/^rp\s*/,'').trim();
@@ -5470,22 +5530,22 @@ function mulaiMicBbmAkhir(){
   };
   micBbmAkhirRec.onerror=function(){
     s.textContent='Mic gagal';
-    document.getElementById('micBodyBbmAkhir').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcBbmAkhir').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineBbmAkhir').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodyBbmAkhir').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcBbmAkhir').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineBbmAkhir').setAttribute('stroke','#6e6e6e');
   };
   micBbmAkhirRec.onend=function(){
     micBbmAkhirJalan=false;
-    document.getElementById('micBodyBbmAkhir').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcBbmAkhir').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineBbmAkhir').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodyBbmAkhir').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcBbmAkhir').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineBbmAkhir').setAttribute('stroke','#6e6e6e');
     if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
   };
   try{micBbmAkhirRec.start()}catch(e){
     micBbmAkhirJalan=false;
-    document.getElementById('micBodyBbmAkhir').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcBbmAkhir').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineBbmAkhir').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodyBbmAkhir').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcBbmAkhir').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineBbmAkhir').setAttribute('stroke','#6e6e6e');
   }
 }
 </script>
@@ -5501,7 +5561,7 @@ function mulaiMicSpRata(){
   document.getElementById('micBodySpRata').setAttribute('fill','#e11d2e');
   document.getElementById('micArcSpRata').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineSpRata').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan angka estimasinya';
+  s.textContent='Ucapkan angka bulat estimasinya';
   micSpRataRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     txt=txt.replace(/^rp\s*/,'').trim();
@@ -5511,22 +5571,22 @@ function mulaiMicSpRata(){
   };
   micSpRataRec.onerror=function(){
     s.textContent='Mic gagal';
-    document.getElementById('micBodySpRata').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcSpRata').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineSpRata').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodySpRata').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcSpRata').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineSpRata').setAttribute('stroke','#6e6e6e');
   };
   micSpRataRec.onend=function(){
     micSpRataJalan=false;
-    document.getElementById('micBodySpRata').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcSpRata').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineSpRata').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodySpRata').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcSpRata').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineSpRata').setAttribute('stroke','#6e6e6e');
     if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
   };
   try{micSpRataRec.start()}catch(e){
     micSpRataJalan=false;
-    document.getElementById('micBodySpRata').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcSpRata').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineSpRata').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodySpRata').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcSpRata').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineSpRata').setAttribute('stroke','#6e6e6e');
   }
 }
 </script>
@@ -5542,7 +5602,7 @@ function mulaiMicSpHarga(){
   document.getElementById('micBodySpHarga').setAttribute('fill','#e11d2e');
   document.getElementById('micArcSpHarga').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineSpHarga').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan harga belinya';
+  s.textContent='Ucapkan nilai uangnya';
   micSpHargaRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     txt=txt.replace(/^rp\s*/,'').trim();
@@ -5552,22 +5612,22 @@ function mulaiMicSpHarga(){
   };
   micSpHargaRec.onerror=function(){
     s.textContent='Mic gagal';
-    document.getElementById('micBodySpHarga').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcSpHarga').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineSpHarga').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodySpHarga').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcSpHarga').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineSpHarga').setAttribute('stroke','#6e6e6e');
   };
   micSpHargaRec.onend=function(){
     micSpHargaJalan=false;
-    document.getElementById('micBodySpHarga').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcSpHarga').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineSpHarga').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodySpHarga').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcSpHarga').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineSpHarga').setAttribute('stroke','#6e6e6e');
     if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
   };
   try{micSpHargaRec.start()}catch(e){
     micSpHargaJalan=false;
-    document.getElementById('micBodySpHarga').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcSpHarga').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineSpHarga').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodySpHarga').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcSpHarga').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineSpHarga').setAttribute('stroke','#6e6e6e');
   }
 }
 </script>
@@ -5583,7 +5643,7 @@ function mulaiMicSpInterval(){
   document.getElementById('micBodySpInterval').setAttribute('fill','#e11d2e');
   document.getElementById('micArcSpInterval').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineSpInterval').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan angka klaimnya';
+  s.textContent='Ucapkan angka per angkanya';
   micSpIntervalRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     txt=txt.replace(/^rp\s*/,'').trim();
@@ -5593,22 +5653,22 @@ function mulaiMicSpInterval(){
   };
   micSpIntervalRec.onerror=function(){
     s.textContent='Mic gagal';
-    document.getElementById('micBodySpInterval').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcSpInterval').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineSpInterval').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodySpInterval').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcSpInterval').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineSpInterval').setAttribute('stroke','#6e6e6e');
   };
   micSpIntervalRec.onend=function(){
     micSpIntervalJalan=false;
-    document.getElementById('micBodySpInterval').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcSpInterval').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineSpInterval').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodySpInterval').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcSpInterval').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineSpInterval').setAttribute('stroke','#6e6e6e');
     if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
   };
   try{micSpIntervalRec.start()}catch(e){
     micSpIntervalJalan=false;
-    document.getElementById('micBodySpInterval').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcSpInterval').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineSpInterval').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodySpInterval').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcSpInterval').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineSpInterval').setAttribute('stroke','#6e6e6e');
   }
 }
 </script>
@@ -5624,7 +5684,7 @@ function mulaiMicCostHarga(){
   document.getElementById('micBodyCostHarga').setAttribute('fill','#e11d2e');
   document.getElementById('micArcCostHarga').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineCostHarga').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan harga / belinya';
+  s.textContent='Ucapkan nilai uangnya';
   micCostHargaRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     txt=txt.replace(/^rp\s*/,'').trim();
@@ -5634,22 +5694,22 @@ function mulaiMicCostHarga(){
   };
   micCostHargaRec.onerror=function(){
     s.textContent='Mic gagal';
-    document.getElementById('micBodyCostHarga').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcCostHarga').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineCostHarga').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodyCostHarga').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcCostHarga').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineCostHarga').setAttribute('stroke','#6e6e6e');
   };
   micCostHargaRec.onend=function(){
     micCostHargaJalan=false;
-    document.getElementById('micBodyCostHarga').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcCostHarga').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineCostHarga').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodyCostHarga').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcCostHarga').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineCostHarga').setAttribute('stroke','#6e6e6e');
     if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
   };
   try{micCostHargaRec.start()}catch(e){
     micCostHargaJalan=false;
-    document.getElementById('micBodyCostHarga').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcCostHarga').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineCostHarga').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodyCostHarga').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcCostHarga').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineCostHarga').setAttribute('stroke','#6e6e6e');
   }
 }
 </script>
@@ -5675,22 +5735,22 @@ function mulaiMicBbmHargaLiter(){
   };
   micBbmHargaLiterRec.onerror=function(){
     s.textContent='Mic gagal';
-    document.getElementById('micBodyBbmHargaLiter').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcBbmHargaLiter').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineBbmHargaLiter').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodyBbmHargaLiter').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcBbmHargaLiter').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineBbmHargaLiter').setAttribute('stroke','#6e6e6e');
   };
   micBbmHargaLiterRec.onend=function(){
     micBbmHargaLiterJalan=false;
-    document.getElementById('micBodyBbmHargaLiter').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcBbmHargaLiter').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineBbmHargaLiter').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodyBbmHargaLiter').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcBbmHargaLiter').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineBbmHargaLiter').setAttribute('stroke','#6e6e6e');
     if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
   };
   try{micBbmHargaLiterRec.start()}catch(e){
     micBbmHargaLiterJalan=false;
-    document.getElementById('micBodyBbmHargaLiter').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcBbmHargaLiter').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineBbmHargaLiter').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodyBbmHargaLiter').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcBbmHargaLiter').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineBbmHargaLiter').setAttribute('stroke','#6e6e6e');
   }
 }
 </script>
@@ -5752,7 +5812,7 @@ function mulaiMicBbmLiter(){
   document.getElementById('micBodyBbmLiter').setAttribute('fill','#e11d2e');
   document.getElementById('micArcBbmLiter').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineBbmLiter').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan angka liternya';
+  s.textContent='Ucapkan angka per karakternya';
   micBbmLiterRec.onresult=function(e){
     let txt=e.results[0][0].transcript.toLowerCase().trim();
     txt=txt.replace(/^rp\s*/,'').trim();
@@ -5762,24 +5822,214 @@ function mulaiMicBbmLiter(){
   };
   micBbmLiterRec.onerror=function(){
     s.textContent='Mic gagal';
-    document.getElementById('micBodyBbmLiter').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcBbmLiter').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineBbmLiter').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodyBbmLiter').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcBbmLiter').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineBbmLiter').setAttribute('stroke','#6e6e6e');
   };
   micBbmLiterRec.onend=function(){
     micBbmLiterJalan=false;
-    document.getElementById('micBodyBbmLiter').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcBbmLiter').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineBbmLiter').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodyBbmLiter').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcBbmLiter').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineBbmLiter').setAttribute('stroke','#6e6e6e');
     if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
   };
   try{micBbmLiterRec.start()}catch(e){
     micBbmLiterJalan=false;
-    document.getElementById('micBodyBbmLiter').setAttribute('fill','#8a9bb5');
-    document.getElementById('micArcBbmLiter').setAttribute('stroke','#8a9bb5');
-    document.getElementById('micLineBbmLiter').setAttribute('stroke','#8a9bb5');
+    document.getElementById('micBodyBbmLiter').setAttribute('fill','#6e6e6e');
+    document.getElementById('micArcBbmLiter').setAttribute('stroke','#6e6e6e');
+    document.getElementById('micLineBbmLiter').setAttribute('stroke','#6e6e6e');
   }
 }
 </script>
+<script>
+// === MESIN MIC HEMAT 1x - 3 GUDANG ===
+let _micRec=null, _micJalan=false;
+function micMulai(mode, inputId, statusId, prefix, cekFn){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const s=document.getElementById(statusId);
+  const inp=document.getElementById(inputId);
+  if(!SR){ if(s) s.textContent='Mic gagal'; return; }
+  if(_micJalan){ try{_micRec.stop()}catch(e){} return; }
+  _micRec=new SR(); _micRec.lang='id-ID'; _micRec.interimResults=false;
+  _micJalan=true;
+  const setWarna=(c)=>{ ['Body','Arc','Line'].forEach(k=>{ const el=document.getElementById('mic'+k+prefix); if(el) el.setAttribute(k==='Body'?'fill':'stroke',c); }); };
+  setWarna('#e11d2e');
+  if(s) s.textContent = mode==='kata' ? 'Ucapkan kata-katanya' : (mode==='liter' ? 'Ucapkan liternya' : 'Ucapkan angkanya');
+  _micRec.onresult=function(e){
+    let txt=e.results[0][0].transcript.toLowerCase().trim();
+    if(mode==='kata'){
+      // GUDANG 3: BEGO BUAT ANGKA. Copas huruf doang.
+      inp.value = txt.charAt(0).toUpperCase()+txt.slice(1);
+      if(s) s.textContent=txt;
+    } else {
+      // GUDANG 1 & 2: BEGO BUAT KATA. Wajib jadi angka.
+      txt=txt.replace(/^rp\s*/,'').trim();
+      let a = mode==='liter' ? parseAngkaLiter(txt) : parseAngkaKm(txt);
+      if(a>0){ inp.value=a; if(s) s.textContent=txt+' -> '+a; }
+      else if(s) s.textContent='Tidak terdengar';
+    }
+    if(cekFn && window[cekFn]) window[cekFn]();
+  };
+  _micRec.onerror=function(){ if(s) s.textContent='Mic gagal'; };
+  _micRec.onend=function(){ _micJalan=false; setWarna('#6e6e6e'); if(s && s.textContent.indexOf('Ucapkan')===0) s.textContent=''; };
+  try{_micRec.start()}catch(e){ _micJalan=false; setWarna('#6e6e6e'); }
+}
+// Wrapper lama biar tombol lama ga error, isinya cuma manggil mesin baru
+function mulaiMicKm(){ micMulai('angka','km_baru','micKmStatus','Km','cekKm') }
+function mulaiMicSpKm(){ micMulai('angka','sp_km','micSpKmStatus','SpKm','cekSp') }
+function mulaiMicSpHarga(){ micMulai('angka','sp_harga','micSpHargaStatus','SpHarga','cekSp') }
+function mulaiMicCostKm(){ micMulai('angka','cost_km','micCostKmStatus','CostKm','cekCost') }
+function mulaiMicCostHarga(){ micMulai('angka','cost_harga','micCostHargaStatus','CostHarga','cekCost') }
+function mulaiMicBbmAwal(){ micMulai('angka','bbm_kmAwal','micBbmAwalStatus','BbmAwal','cekBbm') }
+function mulaiMicBbmAkhir(){ micMulai('angka','bbm_kmAkhir','micBbmAkhirStatus','BbmAkhir','cekBbm') }
+function mulaiMicBbmHargaLiter(){ micMulai('angka','bbm_hargaLiter','micBbmHargaLiterStatus','BbmHargaLiter','cekBbm') }
+function mulaiMicBbmLiter(){ micMulai('liter','bbm_liter','micBbmLiterStatus','BbmLiter','cekBbm') }
+function mulaiMicSpRata(){ micMulai('angka','sp_rata','micSpRataStatus','SpRata','cekSp') }
+function mulaiMicSpInterval(){ micMulai('angka','sp_interval','micSpIntervalStatus','SpInterval','cekSp') }
+</script>
+<script>
+var BOX_CFG = {
+  nama: { input:'sp_nama', err:'errSpNama', key:'boxSp_', judul:'Nama Sparepart', ph:'Ketik nama sparepart' },
+  merk: { input:'sp_merk', err:'errSpMerk', key:'boxMerk_', judul:'Merk Sparepart', ph:'Ketik merk sparepart' }
+};
+var boxAktif = 'nama';
+function boxKeyUmum(){
+  var ken = ((document.getElementById('sp_kendaraan').value || document.getElementById('sp_kendaraan_txt').textContent) || '').trim().toUpperCase();
+  return BOX_CFG[boxAktif].key + (ken === 'MOTOR' ? 'MOTOR' : 'MOBIL');
+}
+function getListUmum(){ try{ return JSON.parse(localStorage.getItem(boxKeyUmum()) || '[]'); }catch(e){ return []; } }
+function bukaBoxUmum(jenis){
+  boxAktif = jenis;
+  var c = BOX_CFG[jenis];
+  var ken = ((document.getElementById('sp_kendaraan').value || document.getElementById('sp_kendaraan_txt').textContent) || '').trim().toUpperCase();
+  if(!ken || ken === 'PILIH'){ document.getElementById(c.err).style.display='block'; return; }
+  document.getElementById(c.err).style.display='none';
+  document.getElementById('sheetJudul').innerHTML = 'BOX<br>' + c.judul + ' ' + (ken === 'MOTOR' ? 'Motor' : 'Mobil');
+  var inp = document.getElementById('boxInput');
+  inp.placeholder = c.ph;
+  inp.value = document.getElementById(c.input).value || '';
+  document.getElementById('btnMasukan').style.display = inp.value.trim() ? 'block' : 'none';
+  renderUmum();
+  document.getElementById('sheetBox').style.display='block';
+  var p = document.getElementById('sheetPanel');
+  p.style.animation='none'; void p.offsetWidth; p.style.animation='sheetMasuk .85s cubic-bezier(0.22,1,0.36,1)';
+  var startX = 0;
+  p.ontouchstart = function(e){ startX = e.touches[0].clientX; };
+  p.ontouchend = function(e){ if(e.changedTouches[0].clientX - startX > 60){ tutupBox(); } };
+}
+function bukaBox(){ bukaBoxUmum('nama'); }
+function bukaBoxMerk(){ bukaBoxUmum('merk'); }
+function tutupBox(){
+  var p = document.getElementById('sheetPanel');
+  p.style.animation = 'sheetKeluar .5s cubic-bezier(0.22,1,0.36,1)';
+  setTimeout(function(){ document.getElementById('sheetBox').style.display = 'none'; }, 500);
+}
+function renderUmum(){
+  var list = getListUmum();
+  var html = '';
+  list.forEach(function(n, i){
+    var aman = n.replace(/'/g,"\\'");
+    html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 4px;height:32px;box-sizing:border-box;">'
+      + '<span onclick="pilihUmum(\'' + aman + '\')" style="color:#fff;cursor:pointer;font-size:15px;flex:1;">' + n + '</span>'
+      + '<span onclick="keluarUmum(' + i + ')" style="color:#888;cursor:pointer;font-size:13px;margin-left:12px;margin-right:11px;">Keluarkan</span>'
+      + '</div>';
+  });
+  document.getElementById('sheetIsi').innerHTML = html || '<div style="color:#fff;font-size:15px;line-height:1.6;padding-top:4px;">Belum ada isi box.<br>Ketik dan Masukkan.<br>Tutup geser kanan.</div>';
+}
+function keluarUmum(i){
+  var list = getListUmum();
+  list.splice(i, 1);
+  localStorage.setItem(boxKeyUmum(), JSON.stringify(list));
+  renderUmum();
+}
+function masukanBox(){
+  var v = (document.getElementById('boxInput').value || '').trim();
+  if(!v) return;
+  var list = getListUmum();
+  if(list.indexOf(v) === -1){ list.unshift(v); localStorage.setItem(boxKeyUmum(), JSON.stringify(list)); }
+  document.getElementById('boxInput').value = '';
+  document.getElementById('btnMasukan').style.display = 'none';
+  renderUmum();
+}
+function pilihUmum(n){
+  document.getElementById(BOX_CFG[boxAktif].input).value = n;
+  cekSp();
+  tutupBox();
+}
+document.addEventListener('DOMContentLoaded', function(){
+  var s = document.getElementById('sheetBox');
+  if(s){ s.style.display = 'none'; s.style.zIndex = '999999'; }
+  setInterval(function(){
+    var k = ((document.getElementById('sp_kendaraan').value || document.getElementById('sp_kendaraan_txt').textContent) || '').trim().toUpperCase();
+    if(k === 'MOBIL' || k === 'MOTOR'){
+      Object.values(BOX_CFG).forEach(function(c){
+        var e = document.getElementById(c.err); if(e) e.style.display='none';
+      });
+    }
+  }, 300);
+  var bd = document.querySelector('#sheetBox > div');
+  var panel = bd ? bd.nextElementSibling : null;
+  if(panel){ panel.onclick = function(e){ e.stopPropagation(); }; }
+});
+function cekMintaBintang(){
+  if(localStorage.getItem('otoKu_rated')) return;
+  var nanti = parseInt(localStorage.getItem('otoKu_nanti') || '0');
+  if(nanti >= 2) return;
+  var batas = nanti === 0 ? 2 : 3;
+  var c = parseInt(localStorage.getItem('otoKu_pakai') || '0') + 1;
+  localStorage.setItem('otoKu_pakai', c);
+  if(c >= batas){ document.getElementById('popBintang').style.display='flex'; }
+}
+function gasBintang(){
+  localStorage.setItem('otoKu_rated','1');
+  window.open('https://play.google.com/store/apps/details?id=com.otoku.app','_blank');
+  tutupPop();
+}
+function tutupPop(){
+  document.getElementById('popBintang').style.display='none';
+  localStorage.setItem('otoKu_pakai','0');
+  var nanti = parseInt(localStorage.getItem('otoKu_nanti') || '0') + 1;
+  localStorage.setItem('otoKu_nanti', nanti);
+}
+function tampilkanMasukan(){ document.getElementById('btnMasukan').style.display = 'block'; }
+function sembunyikanMasukan(){
+  var v = (document.getElementById('boxInput').value || '').trim();
+  if(v) return;
+  document.getElementById('btnMasukan').style.display = 'none';
+}
+</script>
+<style>
+@keyframes sheetMasuk {
+  from { transform: translateX(calc(100% + 20px)); }
+  to { transform: translateX(0); }
+}
+@keyframes sheetKeluar {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100% + 20px)); }
+}
+</style>
+<div id="sheetBox" style="display:none;position:fixed;inset:0;z-index:10000;">
+  <div style="position:absolute;inset:0;background:transparent;"></div>
+  <div id="sheetPanel" style="position:absolute;left:10px;right:10px;bottom:3px;background:rgba(0,0,0,0.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:2px solid #d6d6d6;border-radius:12px;padding:16px;max-height:70vh;overflow:hidden;display:flex;flex-direction:column;animation:sheetMasuk .85s cubic-bezier(0.22,1,0.36,1);">
+    <div style="width:40px;height:4px;background:#444;border-radius:4px;margin:0 auto 12px;"></div>
+    <div id="sheetJudul" style="color:#fff;font-weight:bold;font-size:18px;margin-bottom:12px;text-align:center;line-height:1.2;display:block;width:100%;">Box Sparepart</div>
+    <div style="position:relative;margin-bottom:10px;">
+  <input id="boxInput" placeholder="Ketik nama sparepart" onfocus="tampilkanMasukan()" oninput="tampilkanMasukan()" onblur="sembunyikanMasukan()" style="width:100%;box-sizing:border-box;padding:12px 84px 12px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:transparent;color:#fff;">
+  <button id="btnMasukan" type="button" onclick="masukanBox()" style="display:none;position:absolute;right:10px;top:13px;background:linear-gradient(180deg,#ff5a5a 0%,#e10600 45%,#8f0000 100%);color:#fff;border:2px solid #fff;border-radius:999px;padding:6px 12px;font-weight:900;font-size:12px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.6);line-height:1;">Masukan</button>
+</div>
+<div id="sheetIsi" style="height:145px;max-height:145px;flex:none;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:thin;"></div>
+<div style="height:18px;margin-top:-18px;background:linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.55));pointer-events:none;position:relative;z-index:2;"></div>
+  </div>
+</div>
+
+<div id="popBintang" style="display:none;position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,0.7);align-items:center;justify-content:center;">
+  <div style="background:#1a1a1a;border:2px solid #fff;border-radius:16px;padding:20px;width:85%;max-width:320px;text-align:center;color:#fff;">
+    <div style="font-size:32px;margin-bottom:8px;">⭐⭐⭐⭐⭐</div>
+    <div style="font-weight:bold;font-size:17px;margin-bottom:8px;">Suka pakai OtoKu?</div>
+    <div style="font-size:14px;color:#ccc;margin-bottom:16px;">Kasih bintang 5 ya bos, biar makin banyak yang kebantu.</div>
+    <button onclick="gasBintang()" style="width:100%;background:#e10600;color:#fff;border:2px solid #fff;border-radius:999px;padding:12px;font-weight:900;cursor:pointer;margin-bottom:8px;">KASIH BINTANG</button>
+    <button onclick="tutupPop()" style="width:100%;background:transparent;color:#888;border:none;padding:8px;cursor:pointer;">Nanti aja</button>
+  </div>
+</div>
 </body>
 </html>
