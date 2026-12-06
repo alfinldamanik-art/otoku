@@ -5196,6 +5196,7 @@ document.addEventListener('click',function(e){
 })();
 </script>
 <script>
+// SEMUA MIC DISINI 
 let micKmRec=null,micKmJalan=false,micKmSelesai=false;
 function mulaiMicKm(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -5220,7 +5221,7 @@ function mulaiMicKm(){
     g.textContent=txt;
     if(!res.isFinal || micKmSelesai) return;
     micKmSelesai=true;
-    let out=copasGoogle(txt);
+    let out=copasGoogle(txt,false);
     if(!out){
       s.textContent='Kurang jelas ucapkan kembali.';
       s.style.fontSize='11px';
@@ -5245,24 +5246,33 @@ function mulaiMicKm(){
   try{micKmRec.start()}catch(e){micKmJalan=false;}
 }
 const GUDANG_KATA={nol:'0',kosong:'0',satu:'1',dua:'2',tiga:'3',empat:'4',lima:'5',enam:'6',tujuh:'7',delapan:'8',sembilan:'9',sepuluh:'10',seribu:'1000',sejuta:'1000000',setengah:'setengah',titik:'titik',koma:'koma'};
-function copasGoogle(txt){
+function copasGoogle(txt, isLiter){
   if(!txt) return '';
   txt=txt.toLowerCase().trim().replace(/^rp\s*/,'');
-  txt=txt.replace(/,/g,'.');
-let kata=txt.split(/\s+/).filter(Boolean);
+  if(isLiter){
+    txt=txt.replace(/,/g,'.');
+  }else{
+    txt=txt.replace(/,/g,'').replace(/\./g,'');
+  }
+  let kata=txt.split(/\s+/).filter(Boolean);
   let hasil='';
   for(let k of kata){
     if(/^\d+(\.\d+)?$/.test(k)){ hasil+=k; continue; }
     if(GUDANG_KATA[k]===undefined) return '';
     if(k==='setengah'){
-  if(hasil.endsWith('000000')){ hasil=hasil.slice(0,-6)+'500000'; }
-  else if(hasil.endsWith('000')){ hasil=hasil.slice(0,-3)+'500'; }
-  else{ hasil+='50'; }
-  continue;
-}
-    if(k==='titik'||k==='koma'){ hasil+='.'; continue; }
+      if(hasil.endsWith('000000')){ hasil=hasil.slice(0,-6)+'500000'; }
+      else if(hasil.endsWith('000')){ hasil=hasil.slice(0,-3)+'500'; }
+      else{ hasil+='50'; }
+      continue;
+    }
+    if(k==='titik'||k==='koma'){
+      if(isLiter && !hasil.includes('.')) hasil+='.';
+      continue;
+    }
     hasil+=GUDANG_KATA[k];
   }
+  if(!isLiter) hasil=hasil.replace(/\./g,'');
+  if(isLiter && (hasil.match(/\./g)||[]).length>1) return '';
   return hasil;
 }
 
@@ -5281,7 +5291,7 @@ function micAngka(statusId,inputId,cekFn,prefix,arahan){
     let txt=res[0].transcript.toLowerCase().trim();
     s.textContent=txt;
     if(!res.isFinal) return;
-    let out=copasGoogle(txt);
+    let out=copasGoogle(txt, arahan.includes('komanya'));
     if(!out){s.textContent='Kurang jelas ucapkan kembali.';return;}
     inp.value=out;
     try{ if(cekFn) window[cekFn](); }catch(err){}
@@ -5295,36 +5305,44 @@ function micAngka(statusId,inputId,cekFn,prefix,arahan){
   };
   try{rec.start()}catch(e){}
 }
-</script>
-<script>
+
 function mulaiMicSpKm(){ micAngka('micSpKmStatus','sp_km','cekSp','SpKm','Ucapkan angka per angkanya'); }
-</script>
-<script>
 function mulaiMicCostKm(){ micAngka('micCostKmStatus','cost_km','cekCost','CostKm','Ucapkan angka per angkanya'); }
-</script>
-<script>
 function mulaiMicBbmAwal(){ micAngka('micBbmAwalStatus','bbm_kmAwal','cekBbm','BbmAwal','Ucapkan angka per angkanya'); }
 function mulaiMicBbmAkhir(){ micAngka('micBbmAkhirStatus','bbm_kmAkhir','cekBbm','BbmAkhir','Ucapkan angka per angkanya'); }
-</script>
-<script>
 function mulaiMicSpRata(){ micAngka('micSpRataStatus','sp_rata','cekSp','SpRata','Ucapkan angka estimasinya'); }
-</script>
-<script>
 function mulaiMicSpHarga(){ micAngka('micSpHargaStatus','sp_harga','cekSp','SpHarga','Ucapkan nilai uangnya'); }
-</script>
-<script>
 function mulaiMicSpInterval(){ micAngka('micSpIntervalStatus','sp_interval','cekSp','SpInterval','Ucapkan angka klaimnya'); }
-</script>
-<script>
 function mulaiMicCostHarga(){ micAngka('micCostHargaStatus','cost_harga','cekCost','CostHarga','Ucapkan nilai uangnya'); }
-</script>
-<script>
 function mulaiMicBbmHargaLiter(){ micAngka('micBbmHargaLiterStatus','bbm_hargaLiter','cekBbm','BbmHargaLiter','Ucapkan nilai uangnya'); }
-</script>
-<script>
 function mulaiMicBbmLiter(){ micAngka('micBbmLiterStatus','bbm_liter','cekBbm','BbmLiter','Ucapkan angka dan komanya'); }
 </script>
+<style>
+/* BIKIN KATA GOOGLE NEMPEL KE ATAS */
+#micStatus, #transcript, #liveText, .mic-live {
+  min-height: 18px !important;
+  height: 18px !important;
+  margin: 1px 0 3px 0 !important;
+  padding: 0 !important;
+  line-height: 18px !important;
+  font-size: 13px !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+}
+
+/* RAPETIN ANTAR KOLOM BIAR GA RENGGANG PAS KOSONG */
+.field, .form-group, .input-box {
+  margin-bottom: 6px !important;
+}
+label {
+  margin-bottom: 2px !important;
+}
+input {
+  margin-bottom: 0 !important;
+}
+</style> 
 <script>
+// SEMUA BOX DISINI 
 var BOX_CFG = {
   nama: { input:'sp_nama', err:'errSpNama', key:'boxSp_', judul:'Nama Sparepart', ph:'Ketik nama sparepart' },
   merk: { input:'sp_merk', err:'errSpMerk', key:'boxMerk_', judul:'Merk Sparepart', ph:'Ketik merk sparepart' }
