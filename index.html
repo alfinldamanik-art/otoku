@@ -5318,8 +5318,13 @@ function mulaiMicBbmHargaLiter(){ micAngka('micBbmHargaLiterStatus','bbm_hargaLi
 function mulaiMicBbmLiter(){ micAngka('micBbmLiterStatus','bbm_liter','cekBbm','BbmLiter','Ucapkan angka dan komanya'); }
 </script>
 <style>
-/* BIKIN KATA GOOGLE NEMPEL KE ATAS */
-#micStatus, #transcript, #liveText, .mic-live {
+/* ===== PROVINSI MIC - KATA GOOGLE NEMPEL KE ATAS ===== */
+/* DIKUNCI: CUMA UNTUK FORM SPAREPART, GA BOLEH KELUAR */
+
+#formSparepart #micStatus,
+#formSparepart #transcript,
+#formSparepart #liveText,
+#formSparepart .mic-live {
   min-height: 18px !important;
   height: 18px !important;
   margin: 1px 0 3px 0 !important;
@@ -5330,17 +5335,19 @@ function mulaiMicBbmLiter(){ micAngka('micBbmLiterStatus','bbm_liter','cekBbm','
   white-space: nowrap !important;
 }
 
-/* RAPETIN ANTAR KOLOM BIAR GA RENGGANG PAS KOSONG */
-.field, .form-group, .input-box {
+/* RAPETIN CUMA DI FORM SPAREPART */
+#formSparepart .field,
+#formSparepart .form-group,
+#formSparepart .input-box {
   margin-bottom: 6px !important;
 }
-label {
+#formSparepart label {
   margin-bottom: 2px !important;
 }
-input {
+#formSparepart input {
   margin-bottom: 0 !important;
 }
-</style> 
+</style>
 <script>
 // SEMUA BOX DISINI 
 var BOX_CFG = {
