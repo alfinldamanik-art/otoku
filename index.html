@@ -910,6 +910,7 @@ document.addEventListener('change', function(e){
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyKm" x="9" y="2" width="6" height="12" rx="3" fill="#6f6f6f" fill-opacity="1"/><path id="micArcKm" d="M5 10a7 7 0 0 0 14 0" stroke="#6f6f6f" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineKm" x1="12" y1="19" x2="12" y2="22" stroke="#6f6f6f" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
   </button>
 </div>
+<div id="gKm" style="font-size:9px;color:rgba(0,0,0,.35);text-align:center;white-space:nowrap;overflow:hidden;min-height:10px;line-height:10px"></div>
 <div id="micKmStatus" style="font-size:12px;font-weight:normal;color:rgba(0,0,0,0.5);text-align:center;min-height:14px;margin-top:4px"></div>
   </div>
 </div>
@@ -5199,6 +5200,7 @@ let micKmRec=null,micKmJalan=false,micKmSelesai=false;
 function mulaiMicKm(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const s=document.getElementById('micKmStatus');
+  const g=document.getElementById('gKm');
   const inp=document.getElementById('km_baru');
   if(!SR){s.textContent='Mic gagal';return;}
   if(micKmJalan){try{micKmRec.stop()}catch(e){}return;}
@@ -5210,29 +5212,24 @@ function mulaiMicKm(){
   document.getElementById('micArcKm').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineKm').setAttribute('stroke','#e11d2e');
   s.textContent='Ucapkan angka per angkanya';
-  s.style.color='#e11d2e';s.style.fontWeight='bold';s.style.fontSize='12px';
+  s.style.color='#e11d2e';s.style.fontWeight='bold';s.style.fontSize='11px';
+  g.textContent='';
   micKmRec.onresult=function(e){
     let res=e.results[e.results.length-1];
     let txt=res[0].transcript.toLowerCase().trim();
-    let tampil=txt.replace(/^rp\s*/,'').replace(/\./g,'').trim();
-    s.textContent=tampil;
-    s.style.color='#e11d2e';s.style.fontWeight='bold';s.style.fontSize='14px';s.style.whiteSpace='nowrap';
-    if(res.isFinal && !micKmSelesai){
-      micKmSelesai=true;
-      let digit=tampil.replace(/\D/g,'');
-      let a=0;
-      if(digit.length>=3){ a=parseInt(digit,10); }
-      else { try{ a=parseAngkaKm(txt); }catch(err){ a=0; } }
-      if(a>0){
-        inp.value=a;
-        try{ cekKm(); }catch(err){}
-        s.textContent='-> '+a;
-        setTimeout(function(){ if(s.textContent.indexOf('->')===0) s.textContent=''; },3000);
-      } else {
-        s.textContent='Kurang jelas ucapkan kembali.';
-        s.style.fontSize='12px';
-      }
+    g.textContent=txt;
+    if(!res.isFinal || micKmSelesai) return;
+    micKmSelesai=true;
+    let out=copasGoogle(txt);
+    if(!out){
+      s.textContent='Kurang jelas ucapkan kembali.';
+      s.style.fontSize='11px';
+      return;
     }
+    inp.value=out;
+    try{cekKm()}catch(err){}
+    s.textContent='-> '+inp.value;
+    setTimeout(function(){ if(s.textContent.indexOf('->')===0) s.textContent=''; },3000);
   };
   micKmRec.onerror=function(){};
   micKmRec.onend=function(){
@@ -5240,615 +5237,92 @@ function mulaiMicKm(){
     document.getElementById('micBodyKm').setAttribute('fill','#6e6e6e');
     document.getElementById('micArcKm').setAttribute('stroke','#6e6e6e');
     document.getElementById('micLineKm').setAttribute('stroke','#6e6e6e');
-    if(!micKmSelesai){
-      if(!s.textContent || s.textContent==='Ucapkan angka per angkanya'){
-        s.textContent='Kurang jelas ucapkan kembali.';
-        s.style.color='#e11d2e';s.style.fontWeight='bold';s.style.fontSize='12px';
-      }
+    if(!micKmSelesai && (!s.textContent || s.textContent==='Ucapkan angka per angkanya')){
+      s.textContent='Kurang jelas ucapkan kembali.';
+      s.style.color='#e11d2e';s.style.fontWeight='bold';s.style.fontSize='11px';
     }
   };
   try{micKmRec.start()}catch(e){micKmJalan=false;}
 }
-
-function parseAngkaKm(txt){
-  if(!txt) return 0;
-  txt = txt.toLowerCase().trim().replace(/[.,]/g,' ');
-
-  if(txt==='nol' || txt==='kosong' || txt==='0') return 0;
-
-  txt = txt.replace(/\bseratus\b/g,'satu ratus')
-           .replace(/\bseribu\b/g,'satu ribu')
-           .replace(/\bsejuta\b/g,'satu juta');
-
-  let adaTitik = /titik|koma/.test(txt);
-  txt = txt.replace(/titik|koma/g,' titik ');
-
-  let setengah = /setengah/.test(txt);
-  txt = txt.replace(/setengah/g,'').replace(/\s+/g,' ').trim();
-  if(!txt) return setengah ? 0.5 : 0;
-
-  let total = 0;
-  let kata = txt.split(' ').filter(Boolean);
-
-  let semuaDigit = kata.every(w => ['nol','kosong','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan'].includes(w));
-  if((modeSuara==='digit' || (modeSuara==='auto' && semuaDigit)) && !adaTitik && !setengah){
-    let map={'nol':0,'kosong':0,'satu':1,'dua':2,'tiga':3,'empat':4,'lima':5,'enam':6,'tujuh':7,'delapan':8,'sembilan':9};
-    return parseInt(kata.map(w=>map[w]).join(''),10);
-  }
-
-  let jumlahRatus = kata.filter(w=>w==='ratus').length;
-  if(modeSuara==='33' || (modeSuara==='auto' && jumlahRatus>1)){
-    let chunks=[]; let i=0;
-    while(i<kata.length){
-      let j=kata.indexOf('ratus',i);
-      if(j===-1) break;
-      let nextJ=kata.indexOf('ratus',j+1);
-      let ambil=kata.slice(j+1, nextJ===-1 ? j+4 : nextJ);
-      let chunkKata=kata.slice(i,j+1).concat(ambil);
-      chunks.push(String(kataKeAngka(chunkKata.join(' '))).padStart(3,'0'));
-      i=j+1+ambil.length;
-    }
-    if(chunks.length>1) total=parseInt(chunks.join(''),10);
-  }
-
-  let jumlahPuluh = kata.filter(w=>w==='puluh').length;
-  if(total===0 && (modeSuara==='22' || (modeSuara==='auto' && jumlahPuluh>1 && !/ribu|juta/.test(txt)))){
-    let chunks=[]; let i=0;
-    while(i<kata.length){
-      if(kata[i+1]==='puluh'){
-        let len = (kata[i+2] && kata[i+3]!=='puluh' && !['ratus','ribu','juta'].includes(kata[i+2])) ? 3 : 2;
-        chunks.push(String(kataKeAngka(kata.slice(i,i+len).join(' '))).padStart(2,'0'));
-        i+=len;
-      } else if(kata[i+1] && !['puluh','ratus','ribu','juta','belas'].includes(kata[i+1])){
-        chunks.push(String(kataKeAngka(kata.slice(i,i+2).join(' '))).padStart(2,'0'));
-        i+=2;
-      } else { i++; }
-    }
-    if(chunks.length>1) total=parseInt(chunks.join(''),10);
-  }
-
-  if(total===0 && !adaTitik) total = kataKeAngka(txt);
-
-      if(adaTitik){
-    let [kiri,kanan] = txt.split(' titik ');
-    kanan = kanan || '';
-    let mapD={'nol':0,'kosong':0,'satu':1,'dua':2,'tiga':3,'empat':4,'lima':5,'enam':6,'tujuh':7,'delapan':8,'sembilan':9};
-    let kiriKata = (kiri||'').trim().split(' ').filter(Boolean);
-    let k = kiriKata.length===0 ? 0 : (kiriKata.every(w=>mapD[w]!==undefined) ? parseInt(kiriKata.map(w=>mapD[w]).join(''),10) : kataKeAngka(kiri.trim()));
-
-    if(setengah){
-      let kataAsli = kiri.trim().split(' ').filter(Boolean);
-      let terakhir = kataAsli[kataAsli.length-1];
-      if(mapD[terakhir]!==undefined && kataAsli.length>1){
-        let depanKata = kataAsli.slice(0,-1);
-        let depan = depanKata.every(w=>mapD[w]!==undefined) ? parseInt(depanKata.map(w=>mapD[w]).join(''),10) : kataKeAngka(depanKata.join(' '));
-        if(depan>=1000) k = depan + mapD[terakhir]*100 + 50;
-        else if(depan>0) k = depan*1000 + mapD[terakhir]*100 + 50;
-        else k = mapD[terakhir]*100 + 50;
-      }
-    }
-
-    let kananTxt = kanan.trim();
-    let des;
-    if(/puluh|ratus|ribu|belas/.test(kananTxt)){
-      des = String(kataKeAngka(kananTxt));
-    } else {
-      des = kananTxt.split(' ').filter(Boolean).map(w=>mapD[w]!==undefined?mapD[w]:'').join('');
-    }
-    total = des ? k + parseFloat('0.'+des) : k;
-  }
-
-    if(setengah && !adaTitik){
-    let kataAsli = txt.split(' ').filter(Boolean);
-    let terakhir = kataAsli[kataAsli.length-1];
-    let mapD={'nol':0,'kosong':0,'satu':1,'dua':2,'tiga':3,'empat':4,'lima':5,'enam':6,'tujuh':7,'delapan':8,'sembilan':9};
-    if(mapD[terakhir]!==undefined && kataAsli.length>1){
-      let depanKata = kataAsli.slice(0,-1);
-      let depan = depanKata.every(w=>mapD[w]!==undefined) ? parseInt(depanKata.map(w=>mapD[w]).join(''),10) : kataKeAngka(depanKata.join(' '));
-      if(depan>=1000){
-        total = depan + mapD[terakhir]*100 + 50;
-      } else if(depan>0){
-        total = depan*1000 + mapD[terakhir]*100 + 50;
-      } else {
-        total = mapD[terakhir]*100 + 50;
-      }
-    } else if(total>=1000){
-      let ribu=Math.floor(total/1000);
-      let sisa=total%1000;
-      total = ribu*1000 + (sisa===0?500:sisa+500);
-    } else if(total>0 && total<10){
-      total = total*100 + 50;
-    } else if(total>0){
-      total = total*1000+500;
-    }
-  }
-
-  return total;
+const GUDANG_KATA={nol:'0',kosong:'0',satu:'1',dua:'2',tiga:'3',empat:'4',lima:'5',enam:'6',tujuh:'7',delapan:'8',sembilan:'9',sepuluh:'10',seribu:'1000',sejuta:'1000000',setengah:'setengah',titik:'titik',koma:'koma'};
+function copasGoogle(txt){
+  if(!txt) return '';
+  txt=txt.toLowerCase().trim().replace(/^rp\s*/,'');
+  txt=txt.replace(/,/g,'.');
+let kata=txt.split(/\s+/).filter(Boolean);
+  let hasil='';
+  for(let k of kata){
+    if(/^\d+(\.\d+)?$/.test(k)){ hasil+=k; continue; }
+    if(GUDANG_KATA[k]===undefined) return '';
+    if(k==='setengah'){
+  if(hasil.endsWith('000000')){ hasil=hasil.slice(0,-6)+'500000'; }
+  else if(hasil.endsWith('000')){ hasil=hasil.slice(0,-3)+'500'; }
+  else{ hasil+='50'; }
+  continue;
 }
-function bw(n){
-    if(!n.length) return 0;
-    if(n.length===1 && /^\d[\d.]*$/.test(n[0])) return parseInt(n[0].replace(/\./g,''),10);
-    if(n.length>1 && n.every(function(w){return (w in u && u[w]<10);})) return parseInt(n.map(function(w){return u[w];}).join(''),10);
-    if(n[0]==='seribu') return 1000+bw(n.slice(1));
-    if(n[0]==='seratus') return 100+bw(n.slice(1));
-    if(n[0]==='sejuta') return 1000000+bw(n.slice(1));
-    let i=n.indexOf('juta'); if(i>-1) return (i===0?1000000:bw(n.slice(0,i))*1000000)+bw(n.slice(i+1));
-    i=n.indexOf('ribu'); if(i>-1) return (i===0?1000:bw(n.slice(0,i))*1000)+bw(n.slice(i+1));
-    i=n.indexOf('ratus'); if(i>-1) return (i===0?100:(u[n[i-1]]||1)*100)+bw(n.slice(i+1));
-    i=n.indexOf('puluh'); if(i>-1) return (u[n[i-1]]||1)*10+bw(n.slice(i+1));
-    i=n.indexOf('belas'); if(i>-1) return (u[n[i-1]]||1)+10+bw(n.slice(i+1));
-    if(n.length===1 && n[0] in u) return u[n[0]];
-    if(n[0]==='sepuluh') return 10+bw(n.slice(1));
-    if(n[0]==='sebelas') return 11+bw(n.slice(1));
-    let s=0, has=false;
-    n.forEach(function(w){
-      if(/^\d[\d.]*$/.test(w)){ s+=parseInt(w.replace(/\./g,''),10); has=true; }
-      else if(w in u){ s+=u[w]; has=true; }
-    });
-    if(has) return s;
-    return 0;
+    if(k==='titik'||k==='koma'){ hasil+='.'; continue; }
+    hasil+=GUDANG_KATA[k];
   }
+  return hasil;
+}
 
-  function kataKeAngka(str){
-    if(str.trim()==='nol' || str.trim()==='kosong') return 0;
-    str=str.replace(/se-juta/g,'sejuta').replace(/seratus/g,'seratus').replace(/seribu/g,'seribu');
-    let kata=str.split(' ').filter(function(x){return x;});
-    return bw(kata);
-  }
-</script>
-<script>
-let micSpKmRec=null,micSpKmJalan=false;
-function mulaiMicSpKm(){
+function micAngka(statusId,inputId,cekFn,prefix,arahan){
+  arahan = arahan || 'Ucapkan angka per angkanya';
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  const s=document.getElementById('micSpKmStatus');
+  const s=document.getElementById(statusId);
+  const inp=document.getElementById(inputId);
   if(!SR){s.textContent='Mic gagal';return;}
-  if(micSpKmJalan){try{micSpKmRec.stop()}catch(e){}return;}
-  micSpKmRec=new SR();micSpKmRec.lang='id-ID';micSpKmRec.interimResults=false;
-  micSpKmJalan=true;
-  document.getElementById('micBodySpKm').setAttribute('fill','#e11d2e');
-  document.getElementById('micArcSpKm').setAttribute('stroke','#e11d2e');
-  document.getElementById('micLineSpKm').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan angka per angkanya';
-  micSpKmRec.onresult=function(e){
-    let txt=e.results[0][0].transcript.toLowerCase().trim();
-    txt=txt.replace(/^rp\s*/,'').trim();
-    let a=parseAngkaKm(txt);
-    if(a>0){document.getElementById('sp_km').value=a;cekSp();s.textContent=txt+' -> '+a;s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.lineHeight='1.2';s.style.margin='2px 0';s.style.letterSpacing='-0.3px';}
-    else{s.textContent='Tidak terdengar';s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.color='rgba(0,0,0,0.5)';s.style.fontWeight='normal';}
+  const rec=new SR();rec.lang='id-ID';rec.interimResults=true;rec.continuous=true;
+  const B=document.getElementById('micBody'+prefix),A=document.getElementById('micArc'+prefix),L=document.getElementById('micLine'+prefix);
+  if(B)B.setAttribute('fill','#e11d2e'); if(A)A.setAttribute('stroke','#e11d2e'); if(L)L.setAttribute('stroke','#e11d2e');
+  s.textContent=arahan;s.style.color='#e11d2e';s.style.fontWeight='bold';s.style.fontSize='11px';
+  rec.onresult=function(e){
+    let res=e.results[e.results.length-1];
+    let txt=res[0].transcript.toLowerCase().trim();
+    s.textContent=txt;
+    if(!res.isFinal) return;
+    let out=copasGoogle(txt);
+    if(!out){s.textContent='Kurang jelas ucapkan kembali.';return;}
+    inp.value=out;
+    try{ if(cekFn) window[cekFn](); }catch(err){}
+    s.textContent='-> '+out;
+    setTimeout(function(){if(s.textContent.indexOf('->')===0)s.textContent='';},3000);
   };
-  micSpKmRec.onerror=function(){
-    s.textContent='Mic gagal';
-    document.getElementById('micBodySpKm').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcSpKm').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineSpKm').setAttribute('stroke','#6e6e6e');
+  rec.onerror=function(){};
+  rec.onend=function(){
+    if(B)B.setAttribute('fill','#6e6e6e'); if(A)A.setAttribute('stroke','#6e6e6e'); if(L)L.setAttribute('stroke','#6e6e6e');
+    if(s.textContent===arahan) s.textContent='Kurang jelas ucapkan kembali.';
   };
-  micSpKmRec.onend=function(){
-    micSpKmJalan=false;
-    document.getElementById('micBodySpKm').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcSpKm').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineSpKm').setAttribute('stroke','#6e6e6e');
-    if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
-  };
-  try{micSpKmRec.start()}catch(e){
-    micSpKmJalan=false;
-    document.getElementById('micBodySpKm').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcSpKm').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineSpKm').setAttribute('stroke','#6e6e6e');
-  }
+  try{rec.start()}catch(e){}
 }
 </script>
 <script>
-let micCostKmRec=null,micCostKmJalan=false;
-function mulaiMicCostKm(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  const s=document.getElementById('micCostKmStatus');
-  if(!SR){s.textContent='Mic gagal';return;}
-  if(micCostKmJalan){try{micCostKmRec.stop()}catch(e){}return;}
-  micCostKmRec=new SR();micCostKmRec.lang='id-ID';micCostKmRec.interimResults=false;
-  micCostKmJalan=true;
-  document.getElementById('micBodyCostKm').setAttribute('fill','#e11d2e');
-  document.getElementById('micArcCostKm').setAttribute('stroke','#e11d2e');
-  document.getElementById('micLineCostKm').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan angka per angkanya';
-  micCostKmRec.onresult=function(e){
-    let txt=e.results[0][0].transcript.toLowerCase().trim();
-    txt=txt.replace(/^rp\s*/,'').trim();
-    let a=parseAngkaKm(txt);
-    if(a>0){document.getElementById('cost_km').value=a;cekCost();s.textContent=txt+' -> '+a;s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.lineHeight='1.2';s.style.margin='2px 0';s.style.letterSpacing='-0.3px';}
-    else{s.textContent='Tidak terdengar';s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.color='rgba(0,0,0,0.5)';s.style.fontWeight='normal';}
-  };
-  micCostKmRec.onerror=function(){
-    s.textContent='Mic gagal';
-    document.getElementById('micBodyCostKm').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcCostKm').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineCostKm').setAttribute('stroke','#6e6e6e');
-  };
-  micCostKmRec.onend=function(){
-    micCostKmJalan=false;
-    document.getElementById('micBodyCostKm').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcCostKm').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineCostKm').setAttribute('stroke','#6e6e6e');
-    if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
-  };
-  try{micCostKmRec.start()}catch(e){
-    micCostKmJalan=false;
-    document.getElementById('micBodyCostKm').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcCostKm').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineCostKm').setAttribute('stroke','#6e6e6e');
-  }
-}
+function mulaiMicSpKm(){ micAngka('micSpKmStatus','sp_km','cekSp','SpKm','Ucapkan angka per angkanya'); }
 </script>
 <script>
-let micBbmAwalRec=null,micBbmAwalJalan=false;
-function mulaiMicBbmAwal(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  const s=document.getElementById('micBbmAwalStatus');
-  if(!SR){s.textContent='Mic gagal';return;}
-  if(micBbmAwalJalan){try{micBbmAwalRec.stop()}catch(e){}return;}
-  micBbmAwalRec=new SR();micBbmAwalRec.lang='id-ID';micBbmAwalRec.interimResults=false;
-  micBbmAwalJalan=true;
-  document.getElementById('micBodyBbmAwal').setAttribute('fill','#e11d2e');
-  document.getElementById('micArcBbmAwal').setAttribute('stroke','#e11d2e');
-  document.getElementById('micLineBbmAwal').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan angka per angkanya';
-  micBbmAwalRec.onresult=function(e){
-    let txt=e.results[0][0].transcript.toLowerCase().trim();
-    txt=txt.replace(/^rp\s*/,'').trim();
-    let a=parseAngkaKm(txt);
-    if(a>0){document.getElementById('bbm_kmAwal').value=a;cekBbm();s.textContent=txt+' -> '+a;s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.lineHeight='1.2';s.style.margin='2px 0';s.style.letterSpacing='-0.3px';}
-    else{s.textContent='Tidak terdengar';s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.color='rgba(0,0,0,0.5)';s.style.fontWeight='normal';}
-  };
-  micBbmAwalRec.onerror=function(){
-    s.textContent='Mic gagal';
-    document.getElementById('micBodyBbmAwal').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcBbmAwal').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineBbmAwal').setAttribute('stroke','#6e6e6e');
-  };
-  micBbmAwalRec.onend=function(){
-    micBbmAwalJalan=false;
-    document.getElementById('micBodyBbmAwal').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcBbmAwal').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineBbmAwal').setAttribute('stroke','#6e6e6e');
-    if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
-  };
-  try{micBbmAwalRec.start()}catch(e){
-    micBbmAwalJalan=false;
-    document.getElementById('micBodyBbmAwal').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcBbmAwal').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineBbmAwal').setAttribute('stroke','#6e6e6e');
-  }
-}
-let micBbmAkhirRec=null,micBbmAkhirJalan=false;
-function mulaiMicBbmAkhir(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  const s=document.getElementById('micBbmAkhirStatus');
-  if(!SR){s.textContent='Mic gagal';return;}
-  if(micBbmAkhirJalan){try{micBbmAkhirRec.stop()}catch(e){}return;}
-  micBbmAkhirRec=new SR();micBbmAkhirRec.lang='id-ID';micBbmAkhirRec.interimResults=false;
-  micBbmAkhirJalan=true;
-  document.getElementById('micBodyBbmAkhir').setAttribute('fill','#e11d2e');
-  document.getElementById('micArcBbmAkhir').setAttribute('stroke','#e11d2e');
-  document.getElementById('micLineBbmAkhir').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan angka per angkanya';
-  micBbmAkhirRec.onresult=function(e){
-    let txt=e.results[0][0].transcript.toLowerCase().trim();
-    txt=txt.replace(/^rp\s*/,'').trim();
-    let a=parseAngkaKm(txt);
-    if(a>0){document.getElementById('bbm_kmAkhir').value=a;cekBbm();s.textContent=txt+' -> '+a;s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.lineHeight='1.2';s.style.margin='2px 0';s.style.letterSpacing='-0.3px';}
-    else{s.textContent='Tidak terdengar';s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.color='rgba(0,0,0,0.5)';s.style.fontWeight='normal';}
-  };
-  micBbmAkhirRec.onerror=function(){
-    s.textContent='Mic gagal';
-    document.getElementById('micBodyBbmAkhir').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcBbmAkhir').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineBbmAkhir').setAttribute('stroke','#6e6e6e');
-  };
-  micBbmAkhirRec.onend=function(){
-    micBbmAkhirJalan=false;
-    document.getElementById('micBodyBbmAkhir').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcBbmAkhir').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineBbmAkhir').setAttribute('stroke','#6e6e6e');
-    if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
-  };
-  try{micBbmAkhirRec.start()}catch(e){
-    micBbmAkhirJalan=false;
-    document.getElementById('micBodyBbmAkhir').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcBbmAkhir').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineBbmAkhir').setAttribute('stroke','#6e6e6e');
-  }
-}
+function mulaiMicCostKm(){ micAngka('micCostKmStatus','cost_km','cekCost','CostKm','Ucapkan angka per angkanya'); }
 </script>
 <script>
-let micSpRataRec=null,micSpRataJalan=false;
-function mulaiMicSpRata(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  const s=document.getElementById('micSpRataStatus');
-  if(!SR){s.textContent='Mic gagal';return;}
-  if(micSpRataJalan){try{micSpRataRec.stop()}catch(e){}return;}
-  micSpRataRec=new SR();micSpRataRec.lang='id-ID';micSpRataRec.interimResults=false;
-  micSpRataJalan=true;
-  document.getElementById('micBodySpRata').setAttribute('fill','#e11d2e');
-  document.getElementById('micArcSpRata').setAttribute('stroke','#e11d2e');
-  document.getElementById('micLineSpRata').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan angka bulat estimasinya';
-  micSpRataRec.onresult=function(e){
-    let txt=e.results[0][0].transcript.toLowerCase().trim();
-    txt=txt.replace(/^rp\s*/,'').trim();
-    let a=parseAngkaKm(txt);
-    if(a>0){document.getElementById('sp_rata').value=a;cekSp();s.textContent=txt+' -> '+a;s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.lineHeight='1.2';s.style.margin='2px 0';s.style.letterSpacing='-0.3px';}
-    else{s.textContent='Tidak terdengar';s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.color='rgba(0,0,0,0.5)';s.style.fontWeight='normal';}
-  };
-  micSpRataRec.onerror=function(){
-    s.textContent='Mic gagal';
-    document.getElementById('micBodySpRata').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcSpRata').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineSpRata').setAttribute('stroke','#6e6e6e');
-  };
-  micSpRataRec.onend=function(){
-    micSpRataJalan=false;
-    document.getElementById('micBodySpRata').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcSpRata').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineSpRata').setAttribute('stroke','#6e6e6e');
-    if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
-  };
-  try{micSpRataRec.start()}catch(e){
-    micSpRataJalan=false;
-    document.getElementById('micBodySpRata').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcSpRata').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineSpRata').setAttribute('stroke','#6e6e6e');
-  }
-}
+function mulaiMicBbmAwal(){ micAngka('micBbmAwalStatus','bbm_kmAwal','cekBbm','BbmAwal','Ucapkan angka per angkanya'); }
+function mulaiMicBbmAkhir(){ micAngka('micBbmAkhirStatus','bbm_kmAkhir','cekBbm','BbmAkhir','Ucapkan angka per angkanya'); }
 </script>
 <script>
-let micSpHargaRec=null,micSpHargaJalan=false;
-function mulaiMicSpHarga(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  const s=document.getElementById('micSpHargaStatus');
-  if(!SR){s.textContent='Mic gagal';return;}
-  if(micSpHargaJalan){try{micSpHargaRec.stop()}catch(e){}return;}
-  micSpHargaRec=new SR();micSpHargaRec.lang='id-ID';micSpHargaRec.interimResults=false;
-  micSpHargaJalan=true;
-  document.getElementById('micBodySpHarga').setAttribute('fill','#e11d2e');
-  document.getElementById('micArcSpHarga').setAttribute('stroke','#e11d2e');
-  document.getElementById('micLineSpHarga').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan nilai uangnya';
-  micSpHargaRec.onresult=function(e){
-    let txt=e.results[0][0].transcript.toLowerCase().trim();
-    txt=txt.replace(/^rp\s*/,'').trim();
-    let a=parseAngkaKm(txt);
-    if(a>0){document.getElementById('sp_harga').value=a;cekSp();s.textContent=txt+' -> '+a;s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.lineHeight='1.2';s.style.margin='2px 0';s.style.letterSpacing='-0.3px';}
-    else{s.textContent='Tidak terdengar';s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.color='rgba(0,0,0,0.5)';s.style.fontWeight='normal';}
-  };
-  micSpHargaRec.onerror=function(){
-    s.textContent='Mic gagal';
-    document.getElementById('micBodySpHarga').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcSpHarga').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineSpHarga').setAttribute('stroke','#6e6e6e');
-  };
-  micSpHargaRec.onend=function(){
-    micSpHargaJalan=false;
-    document.getElementById('micBodySpHarga').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcSpHarga').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineSpHarga').setAttribute('stroke','#6e6e6e');
-    if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
-  };
-  try{micSpHargaRec.start()}catch(e){
-    micSpHargaJalan=false;
-    document.getElementById('micBodySpHarga').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcSpHarga').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineSpHarga').setAttribute('stroke','#6e6e6e');
-  }
-}
+function mulaiMicSpRata(){ micAngka('micSpRataStatus','sp_rata','cekSp','SpRata','Ucapkan angka estimasinya'); }
 </script>
 <script>
-let micSpIntervalRec=null,micSpIntervalJalan=false;
-function mulaiMicSpInterval(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  const s=document.getElementById('micSpIntervalStatus');
-  if(!SR){s.textContent='Mic gagal';return;}
-  if(micSpIntervalJalan){try{micSpIntervalRec.stop()}catch(e){}return;}
-  micSpIntervalRec=new SR();micSpIntervalRec.lang='id-ID';micSpIntervalRec.interimResults=false;
-  micSpIntervalJalan=true;
-  document.getElementById('micBodySpInterval').setAttribute('fill','#e11d2e');
-  document.getElementById('micArcSpInterval').setAttribute('stroke','#e11d2e');
-  document.getElementById('micLineSpInterval').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan angka per angkanya';
-  micSpIntervalRec.onresult=function(e){
-    let txt=e.results[0][0].transcript.toLowerCase().trim();
-    txt=txt.replace(/^rp\s*/,'').trim();
-    let a=parseAngkaKm(txt);
-    if(a>0){document.getElementById('sp_interval').value=a;cekSp();s.textContent=txt+' -> '+a;s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.lineHeight='1.2';s.style.margin='2px 0';s.style.letterSpacing='-0.3px';}
-    else{s.textContent='Tidak terdengar';s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.color='rgba(0,0,0,0.5)';s.style.fontWeight='normal';}
-  };
-  micSpIntervalRec.onerror=function(){
-    s.textContent='Mic gagal';
-    document.getElementById('micBodySpInterval').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcSpInterval').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineSpInterval').setAttribute('stroke','#6e6e6e');
-  };
-  micSpIntervalRec.onend=function(){
-    micSpIntervalJalan=false;
-    document.getElementById('micBodySpInterval').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcSpInterval').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineSpInterval').setAttribute('stroke','#6e6e6e');
-    if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
-  };
-  try{micSpIntervalRec.start()}catch(e){
-    micSpIntervalJalan=false;
-    document.getElementById('micBodySpInterval').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcSpInterval').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineSpInterval').setAttribute('stroke','#6e6e6e');
-  }
-}
+function mulaiMicSpHarga(){ micAngka('micSpHargaStatus','sp_harga','cekSp','SpHarga','Ucapkan nilai uangnya'); }
 </script>
 <script>
-let micCostHargaRec=null,micCostHargaJalan=false;
-function mulaiMicCostHarga(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  const s=document.getElementById('micCostHargaStatus');
-  if(!SR){s.textContent='Mic gagal';return;}
-  if(micCostHargaJalan){try{micCostHargaRec.stop()}catch(e){}return;}
-  micCostHargaRec=new SR();micCostHargaRec.lang='id-ID';micCostHargaRec.interimResults=false;
-  micCostHargaJalan=true;
-  document.getElementById('micBodyCostHarga').setAttribute('fill','#e11d2e');
-  document.getElementById('micArcCostHarga').setAttribute('stroke','#e11d2e');
-  document.getElementById('micLineCostHarga').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan nilai uangnya';
-  micCostHargaRec.onresult=function(e){
-    let txt=e.results[0][0].transcript.toLowerCase().trim();
-    txt=txt.replace(/^rp\s*/,'').trim();
-    let a=parseAngkaKm(txt);
-    if(a>0){document.getElementById('cost_harga').value=a;cekCost();s.textContent=txt+' -> '+a;s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.lineHeight='1.2';s.style.margin='2px 0';s.style.letterSpacing='-0.3px';}
-    else{s.textContent='Tidak terdengar';s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.color='rgba(0,0,0,0.5)';s.style.fontWeight='normal';}
-  };
-  micCostHargaRec.onerror=function(){
-    s.textContent='Mic gagal';
-    document.getElementById('micBodyCostHarga').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcCostHarga').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineCostHarga').setAttribute('stroke','#6e6e6e');
-  };
-  micCostHargaRec.onend=function(){
-    micCostHargaJalan=false;
-    document.getElementById('micBodyCostHarga').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcCostHarga').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineCostHarga').setAttribute('stroke','#6e6e6e');
-    if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
-  };
-  try{micCostHargaRec.start()}catch(e){
-    micCostHargaJalan=false;
-    document.getElementById('micBodyCostHarga').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcCostHarga').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineCostHarga').setAttribute('stroke','#6e6e6e');
-  }
-}
+function mulaiMicSpInterval(){ micAngka('micSpIntervalStatus','sp_interval','cekSp','SpInterval','Ucapkan angka klaimnya'); }
 </script>
 <script>
-let micBbmHargaLiterRec=null,micBbmHargaLiterJalan=false;
-function mulaiMicBbmHargaLiter(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  const s=document.getElementById('micBbmHargaLiterStatus');
-  if(!SR){s.textContent='Mic gagal';return;}
-  if(micBbmHargaLiterJalan){try{micBbmHargaLiterRec.stop()}catch(e){}return;}
-  micBbmHargaLiterRec=new SR();micBbmHargaLiterRec.lang='id-ID';micBbmHargaLiterRec.interimResults=false;
-  micBbmHargaLiterJalan=true;
-  document.getElementById('micBodyBbmHargaLiter').setAttribute('fill','#e11d2e');
-  document.getElementById('micArcBbmHargaLiter').setAttribute('stroke','#e11d2e');
-  document.getElementById('micLineBbmHargaLiter').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan harga per liternya';
-  micBbmHargaLiterRec.onresult=function(e){
-    let txt=e.results[0][0].transcript.toLowerCase().trim();
-    txt=txt.replace(/^rp\s*/,'').trim();
-    let a=parseAngkaKm(txt);
-    if(a>0){document.getElementById('bbm_hargaLiter').value=a;cekBbm();s.textContent=txt+' -> '+a;s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.lineHeight='1.2';s.style.margin='2px 0';s.style.letterSpacing='-0.3px';}
-    else{s.textContent='Tidak terdengar';s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.color='rgba(0,0,0,0.5)';s.style.fontWeight='normal';}
-  };
-  micBbmHargaLiterRec.onerror=function(){
-    s.textContent='Mic gagal';
-    document.getElementById('micBodyBbmHargaLiter').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcBbmHargaLiter').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineBbmHargaLiter').setAttribute('stroke','#6e6e6e');
-  };
-  micBbmHargaLiterRec.onend=function(){
-    micBbmHargaLiterJalan=false;
-    document.getElementById('micBodyBbmHargaLiter').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcBbmHargaLiter').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineBbmHargaLiter').setAttribute('stroke','#6e6e6e');
-    if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
-  };
-  try{micBbmHargaLiterRec.start()}catch(e){
-    micBbmHargaLiterJalan=false;
-    document.getElementById('micBodyBbmHargaLiter').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcBbmHargaLiter').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineBbmHargaLiter').setAttribute('stroke','#6e6e6e');
-  }
-}
+function mulaiMicCostHarga(){ micAngka('micCostHargaStatus','cost_harga','cekCost','CostHarga','Ucapkan nilai uangnya'); }
 </script>
 <script>
-function parseAngkaLiter(txt){
-  txt=(txt||'').toLowerCase().trim();
-  txt=txt.replace('liter','').replace('litre','').trim();
-  const digitMap={nol:'0',kosong:'0',satu:'1',dua:'2',tiga:'3',empat:'4',lima:'5',enam:'6',tujuh:'7',delapan:'8',sembilan:'9'};
-    if(/se-tengah|setengah/.test(txt)){
-    let sebelum=txt.replace(/se-tengah|setengah/g,'').trim();
-    let pisahTmp=null;
-    if(sebelum.indexOf('koma')>-1) pisahTmp='koma';
-    else if(sebelum.indexOf('titik')>-1) pisahTmp='titik';
-    if(pisahTmp){
-      let p=sebelum.split(pisahTmp);
-      let kiri=parseAngkaKm(p[0].trim());
-      let kananWords=p[1].trim().split(/\s+/);
-      let kananStr='';
-      kananWords.forEach(function(w){
-        if(digitMap[w]!==undefined) kananStr+=digitMap[w];
-      });
-      if(kananStr.length===1) return parseFloat(kiri+'.'+kananStr+'5');
-      return parseAngkaKm(sebelum);
-    }
-    let bulat=sebelum?parseAngkaKm(sebelum):0;
-    return bulat+0.5;
-  }
-  let pisah=null;
-  if(txt.indexOf('koma')>-1) pisah='koma';
-  else if(txt.indexOf('titik')>-1) pisah='titik';
-  if(pisah){
-    let parts=txt.split(pisah);
-    let kiri=parseAngkaKm(parts[0].trim());
-    let kananWords=parts[1].trim().split(/\s+/);
-    let kananStr='';
-    kananWords.forEach(function(w){
-      if(digitMap[w]!==undefined) kananStr+=digitMap[w];
-      else{
-        let n=parseAngkaKm(w);
-        if(n>0) kananStr+=n;
-      }
-    });
-    if(kananStr==='') return kiri;
-    return parseFloat(kiri+'.'+kananStr);
-  }
-  if(/^\d+[.,]\d+$/.test(txt)){
-  return parseFloat(txt.replace(',','.'));
-}
-return parseAngkaKm(txt);
-}
-let micBbmLiterRec=null,micBbmLiterJalan=false;
-function mulaiMicBbmLiter(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  const s=document.getElementById('micBbmLiterStatus');
-  if(!SR){s.textContent='Mic gagal';return;}
-  if(micBbmLiterJalan){try{micBbmLiterRec.stop()}catch(e){}return;}
-  micBbmLiterRec=new SR();micBbmLiterRec.lang='id-ID';micBbmLiterRec.interimResults=false;
-  micBbmLiterJalan=true;
-  document.getElementById('micBodyBbmLiter').setAttribute('fill','#e11d2e');
-  document.getElementById('micArcBbmLiter').setAttribute('stroke','#e11d2e');
-  document.getElementById('micLineBbmLiter').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan angka per karakternya';
-  micBbmLiterRec.onresult=function(e){
-    let txt=e.results[0][0].transcript.toLowerCase().trim();
-    txt=txt.replace(/^rp\s*/,'').trim();
-    let a=parseAngkaLiter(txt);
-    if(a>0){document.getElementById('bbm_liter').value=a;cekBbm();s.textContent=txt+' -> '+a;s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.lineHeight='1.2';s.style.margin='2px 0';s.style.letterSpacing='-0.3px';}
-    else{s.textContent='Tidak terdengar';s.style.fontSize='12px';s.style.whiteSpace='nowrap';s.style.color='rgba(0,0,0,0.5)';s.style.fontWeight='normal';}
-  };
-  micBbmLiterRec.onerror=function(){
-    s.textContent='Mic gagal';
-    document.getElementById('micBodyBbmLiter').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcBbmLiter').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineBbmLiter').setAttribute('stroke','#6e6e6e');
-  };
-  micBbmLiterRec.onend=function(){
-    micBbmLiterJalan=false;
-    document.getElementById('micBodyBbmLiter').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcBbmLiter').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineBbmLiter').setAttribute('stroke','#6e6e6e');
-    if(s.textContent.indexOf('Ucapkan')===0)s.textContent='';
-  };
-  try{micBbmLiterRec.start()}catch(e){
-    micBbmLiterJalan=false;
-    document.getElementById('micBodyBbmLiter').setAttribute('fill','#6e6e6e');
-    document.getElementById('micArcBbmLiter').setAttribute('stroke','#6e6e6e');
-    document.getElementById('micLineBbmLiter').setAttribute('stroke','#6e6e6e');
-  }
-}
+function mulaiMicBbmHargaLiter(){ micAngka('micBbmHargaLiterStatus','bbm_hargaLiter','cekBbm','BbmHargaLiter','Ucapkan nilai uangnya'); }
+</script>
+<script>
+function mulaiMicBbmLiter(){ micAngka('micBbmLiterStatus','bbm_liter','cekBbm','BbmLiter','Ucapkan angka dan komanya'); }
 </script>
 <script>
 var BOX_CFG = {
