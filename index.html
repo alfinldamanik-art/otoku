@@ -1014,7 +1014,14 @@ document.addEventListener('change', function(e){
 <div id="laciTgl" class="laci-melayang" style="display:none;position:absolute;bottom:calc(100% + -30px);top:auto;right:4px;left:auto;width:280px;max-width:86vw;z-index:9999;box-sizing:border-box;padding:12px;">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><button type="button" onclick="pindahBulan(-1)" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;width:32px;height:32px;border-radius:8px;font-size:16px;">&lt;</button><div id="laciTgl_judul" style="font-weight:700;font-size:14px;color:#fff;">November 2026</div><button type="button" onclick="pindahBulan(1)" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;width:32px;height:32px;border-radius:8px;font-size:16px;">&gt;</button></div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:11px;color:#fff;font-weight:600;margin-bottom:6px;"><span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span></div><div id="laciTgl_grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;"></div><div style="display:flex;gap:8px;margin-top:12px;"><button type="button" onclick="setHariIniTgl()" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-weight:700;font-size:12px;">HARI INI</button><button type="button" onclick="okTgl()" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-weight:700;font-size:12px;">OK</button></div></div></div>
 </div>
-<label>Penyebab Ganti Sparepart</label><textarea id="sp_keluhan" placeholder="Cth: Brebet, Mati, Boros" oninput="cekSp()" rows="1" style="height:48px;min-height:48px;max-height:48px;resize:none;overflow-y:auto;box-sizing:border-box;width:100%;padding:12px 14px;font-size:15px;line-height:1.2;"></textarea>
+<label>Penyebab Ganti Sparepart</label>
+<div style="position:relative">
+  <textarea id="sp_keluhan" placeholder="Cth: Brebet, Mati, Boros" oninput="cekSp()" rows="1" style="height:48px;min-height:48px;max-height:48px;resize:none;overflow-y:auto;box-sizing:border-box;width:100%;padding:12px 40px 12px 14px;font-size:15px;line-height:1.2;"></textarea>
+  <button type="button" id="btnMicSpKeluhan" onclick="mulaiMicSpKeluhan()" style="position:absolute;right:4px;top:45%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodySpKeluhan" x="9" y="2" width="6" height="12" rx="3" fill="#6e6e6e" fill-opacity="1"/><path id="micArcSpKeluhan" d="M5 10a7 7 0 0 0 14 0" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineSpKeluhan" x1="12" y1="19" x2="12" y2="22" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+</div>
+<div id="micSpKeluhanStatus" style="font-size:12px;font-weight:normal;color:rgba(0,0,0,0.5);text-align:center;min-height:14px;margin-top:4px"></div>
 <div id="hintSp" style="text-align:center;font-size:16px;font-weight:700;color:#111;letter-spacing:0.5px;margin:8px 0 8px">Semua Wajib Diisi</div>
 <button class="btn btn-kunci-chrome" id="btnSimpanSp" disabled onclick="simpanSp()"><span>SIMPAN SPAREPART</span></button>
 </div>
@@ -1042,7 +1049,16 @@ document.addEventListener('change', function(e){
 <button type="button" onclick="pilihCostJenis('Asuransi')">Asuransi</button>
 <button type="button" onclick="pilihCostJenis('Lainnya')">Lainnya</button>
 </div></div>
-<div><label>Keterangan</label><input id="cost_nama" placeholder="Oli / Pajak 2026 / Sewa Baterai" oninput="cekCost()"></div>
+<div>
+  <label>Keterangan</label>
+  <div style="position:relative">
+    <input id="cost_nama" placeholder="Oli / Pajak 2026 / Sewa Baterai" oninput="cekCost()" style="width:100%;box-sizing:border-box;padding-right:40px">
+    <button type="button" id="btnMicCostNama" onclick="mulaiMicCostNama()" style="position:absolute;right:4px;top:45%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyCostNama" x="9" y="2" width="6" height="12" rx="3" fill="#6e6e6e" fill-opacity="1"/><path id="micArcCostNama" d="M5 10a7 7 0 0 0 14 0" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineCostNama" x1="12" y1="19" x2="12" y2="22" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div id="micCostNamaStatus" style="font-size:12px;font-weight:normal;color:rgba(0,0,0,0.5);text-align:center;min-height:14px;margin-top:4px"></div>
+</div>
 </div>
 <div id="evBox" class="ev-box">
 <label style="color:#00d1a0;font-weight:800">EV Mode</label>
@@ -1102,8 +1118,16 @@ document.addEventListener('change', function(e){
 <button type="button" onclick="pilihJtJenis('SIM')" style="padding:12px;border:none;border-radius:0;background:transparent;color:#fff;font-weight:600;text-align:left;">Asuransi</button></div></div>
     </div>
     <div style="flex:1;">
-      <label>Keterangan</label>
-      <input id="jt_ket" oninput="cekJatuhTempo();cekCost()" placeholder="SIM A / B / C / B1">
+      <div>
+  <label>Keterangan</label>
+  <div style="position:relative">
+    <input id="jt_ket" placeholder="SIM A / B / C / B1" oninput="cekJatuhTempo()" style="width:100%;box-sizing:border-box;padding-right:40px">
+    <button type="button" id="btnMicJtKet" onclick="mulaiMicJtKet()" style="position:absolute;right:4px;top:45%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyJtKet" x="9" y="2" width="6" height="12" rx="3" fill="#6e6e6e" fill-opacity="1"/><path id="micArcJtKet" d="M5 10a7 7 0 0 0 14 0" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineJtKet" x1="12" y1="19" x2="12" y2="22" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div id="micJtKetStatus" style="font-size:12px;font-weight:normal;color:rgba(0,0,0,0.5);text-align:center;min-height:14px;margin-top:4px"></div>
+</div>
     </div>
   </div>
 
@@ -1235,7 +1259,13 @@ document.addEventListener('change', function(e){
 <div class="laci-melayang-item" onclick="pilihBbmJenis('Lainnya')">Lainnya</div></div></div>
 </div>
 <label>Catatan</label>
-<textarea id="bbm_catatan" placeholder="Isi penuh, jalan tol & dalam kota" oninput="cekBbm()" rows="1" style="height:48px;min-height:48px;max-height:48px;resize:none;overflow-y:auto;box-sizing:border-box;width:100%;padding:12px 14px;font-size:15px;line-height:1.2;"></textarea>
+<div style="position:relative">
+  <textarea id="bbm_catatan" placeholder="Isi penuh, jalan tol & dalam kota" oninput="cekBbm()" rows="2" style="height:52px;min-height:52px;max-height:52px;resize:none;overflow-y:auto;box-sizing:border-box;width:100%;padding:12px 40px 12px 14px;font-size:15px;line-height:1.2;"></textarea>
+  <button type="button" id="btnMicBbmCatatan" onclick="mulaiMicBbmCatatan()" style="position:absolute;right:4px;top:45%;transform:translateY(-50%);background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect id="micBodyBbmCatatan" x="9" y="2" width="6" height="12" rx="3" fill="#6e6e6e" fill-opacity="1"/><path id="micArcBbmCatatan" d="M5 10a7 7 0 0 0 14 0" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/><line id="micLineBbmCatatan" x1="12" y1="19" x2="12" y2="22" stroke="#6e6e6e" stroke-opacity="1" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+</div>
+<div id="micBbmCatatanStatus" style="font-size:12px;font-weight:normal;color:rgba(0,0,0,0.5);text-align:center;min-height:14px;margin-top:4px"></div>
 <div id="hintBbm" style="text-align:center;font-size:16px;font-weight:700;color:#111;letter-spacing:0.5px;margin:8px 0 8px">Semua Wajib Diisi</div>
 <button class="btn btn-kunci-chrome" id="btnSimpanBbm" disabled onclick="simpanBbm()"><span>SIMPAN TES</span></button>
 </div>
@@ -5365,6 +5395,64 @@ function mulaiMicSpInterval(){ micAngka('micSpIntervalStatus','sp_interval','cek
 function mulaiMicCostHarga(){ micAngka('micCostHargaStatus','cost_harga','cekCost','CostHarga','Ucapkan biayanya'); }
 function mulaiMicBbmHargaLiter(){ micAngka('micBbmHargaLiterStatus','bbm_hargaLiter','cekBbm','BbmHargaLiter','Ucapkan harganya'); }
 function mulaiMicBbmLiter(){ micAngka('micBbmLiterStatus','bbm_liter','cekBbm','BbmLiter','Ucapkan angka & koma'); }
+// 1 KODE BUAT SEMUA MIC KATA - GA PAKE GUDANG
+function micKata(statusId, inputId, cekFn, prefix, arahan){
+  arahan = arahan || 'Ucapkan';
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const s = document.getElementById(statusId);
+  const inp = document.getElementById(inputId);
+  if(!SR){ s.textContent='Mic gagal'; return; }
+
+  const rec = new SR();
+  rec.lang = 'id-ID';
+  rec.interimResults = true;
+  rec.continuous = false;
+
+  let sudahFinal = false, lastTxt = '';
+  const B = document.getElementById('micBody'+prefix),
+        A = document.getElementById('micArc'+prefix),
+        L = document.getElementById('micLine'+prefix);
+
+  if(B) B.setAttribute('fill','#e11d2e');
+  if(A) A.setAttribute('stroke','#e11d2e');
+  if(L) L.setAttribute('stroke','#e11d2e');
+
+  s.textContent = arahan;
+  s.style.color = '#e11d2e'; s.style.fontWeight = 'bold'; s.style.fontSize = '11px';
+
+  rec.onresult = function(e){
+    let txt = '';
+    for(let i=0;i<e.results.length;i++){ txt += e.results[i][0].transcript; }
+    lastTxt = txt.trim();
+    s.style.color = e.results[e.results.length-1].isFinal ? 'red' : 'orange';
+    s.style.fontWeight = 'bold';
+    if(e.results[e.results.length-1].isFinal) sudahFinal = true;
+  };
+
+  rec.onerror = function(){};
+
+  rec.onend = function(){
+    if(B) B.setAttribute('fill','#6e6e6e');
+    if(A) A.setAttribute('stroke','#6e6e6e');
+    if(L) L.setAttribute('stroke','#6e6e6e');
+    if(!sudahFinal || !lastTxt){ s.textContent=''; return; }
+
+    inp.value = lastTxt;
+    try{ if(cekFn) window[cekFn](); }catch(err){}
+
+    s.textContent = lastTxt;
+    s.style.fontSize = '8px';
+    setTimeout(function(){ s.textContent=''; }, 3000);
+  };
+
+  try{ rec.start(); }catch(e){}
+}
+
+// PEMANGGIL AJA - 1 BARIS DOANG
+function mulaiMicSpKeluhan(){ micKata('micSpKeluhanStatus','sp_keluhan','cekSp','SpKeluhan','Ucapkan penyebabnya'); }
+function mulaiMicCostNama(){ micKata('micCostNamaStatus','cost_nama','cekCost','CostNama','Ucapkan keterangannya'); }
+function mulaiMicJtKet(){ micKata('micJtKetStatus','jt_ket','cekJatuhTempo','JtKet','Ucapkan keterangannya'); }
+function mulaiMicBbmCatatan(){ micKata('micBbmCatatanStatus','bbm_catatan','cekBbm','BbmCatatan','Ucapkan catatannya'); }
 </script>
 <style>
 /* ===== MIC NGAMBANG - NAIK KE BIBIR BAWAH, GA MAKAN TEMPAT ===== */
