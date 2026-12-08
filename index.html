@@ -5270,6 +5270,7 @@ function mulaiMicKm(){
 const GUDANG_KATA={nol:'0',kosong:'0',satu:'1',dua:'2',tiga:'3',empat:'4',lima:'5',enam:'6',tujuh:'7',delapan:'8',sembilan:'9',sepuluh:'10',seribu:'1000',sejuta:'1000000',juta:'000000',setengah:'setengah',titik:'titik',koma:'koma'};
 
 function copasGoogle(txt, isLiter){
+txt=txt.replace(/(\d+)\s+dua\s+setengah/g,(m,p1)=>String(parseInt(p1)+250));
   if(!txt) return '';
   txt=txt.toLowerCase().trim().replace(/^rp\s*/,'');
   if(!txt) return '';
@@ -5302,7 +5303,7 @@ function copasGoogle(txt, isLiter){
       else if(hasil.length===2) hasil+='500'; // 22 -> 22500
       else if(hasil.length===3) hasil+='5000'; // 225 -> 225000
       else if(hasil.length===4) hasil+='50000';
-      else hasil=hasil.slice(0,-1)+'250';
+      else hasil+='50';
       continue;
     }
     if(k==='titik'||k==='koma'){
