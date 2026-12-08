@@ -31,7 +31,8 @@ input,select,textarea{width:100%;background:#111b29;border:1px solid #2a3a4f;col
 .cost-box{background:#111b29;border:1px solid #2a3a4f;border-radius:14px;padding:12px}
 .cost-total{background:#102a22;border:1px solid #00ff66;border-radius:14px;padding:14px}
 .ev-box{background:#102a22;border:1px dashed #00ff66;border-radius:12px;padding:10px;margin-bottom:12px;display:none}
-.chrome-silver{font-weight:900!important;display:inline-block!important;color:#111!important;-webkit-text-fill-color:#111!important;background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;text-shadow:1px 1px 0 #888,2px 2px 0 #E10600,0 2px 4px rgba(0,0,0,0.5)!important;filter:none!important;letter-spacing:0.4px!important;}
+.chrome-silver{font-weight:900!important;display:inline-block!important;color:#111!important;-webkit-text-fill-color:#111!important;background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;text-shadow:none!important;filter:none!important;letter-spacing:0.4px!important;text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:8px!important;text-decoration-color:rgba(0,0,0,0.18)!important;padding-bottom:2px!important;margin:0 auto 12px!important;}
+.chrome-silver.riwayat{text-decoration:none!important;display:table!important;border-bottom:2px solid rgba(0,0,0,0.18)!important;box-shadow:0 1px 0 rgba(255,255,255,0.9)!important;line-height:1.25!important;padding-bottom:6px!important;}
 body .card{background:linear-gradient(125deg,#8e8e8e 0%,#c4c4c4 18%,#ffffff 38%,#a8a8a8 52%,#e8e8e8 75%,#8a8a8a 100%)!important;border:8px solid!important;border-top-color:#e6e6e6!important;border-left-color:#e6e6e6!important;border-right-color:#a8a8a8!important;border-bottom-color:#a8a8a8!important;box-shadow:0 0 0 1px #8a8a8a,0 6px 14px rgba(0,0,0,0.6),inset 0 1px 0 #fff,inset 0 10px 20px rgba(0,0,0,0.4)!important;border-radius:24px!important;}
 #listHistory > *{ margin-bottom:8px !important; }
 #listHistory > *:last-child{ margin-bottom:0 !important; }
@@ -198,7 +199,7 @@ div[style*="flex-direction:column"][style*="gap:10px"]{
   display:flex!important; align-items:center!important; justify-content:center!important;
 }
 .btn-kunci-merah span{
-  font-weight:900!important; font-size:17px!important; line-height:1.1!important;
+  font-weight:900!important; font-size:18px!important; line-height:1.1!important;
   text-align:center!important; letter-spacing:1px!important; white-space:nowrap!important;
   background:linear-gradient(180deg,#ffffff 0%,#e8e8e8 15%,#b0b0b0 30%,#ffffff 48%,#8a8a8a 52%,#d0d0d0 75%,#ffffff 100%)!important;
   -webkit-background-clip:text!important; background-clip:text!important;
@@ -219,6 +220,7 @@ div[style*="flex-direction:column"][style*="gap:10px"]{
   background:none!important; -webkit-background-clip:initial!important; background-clip:initial!important;
   text-shadow:1px 1px 0 #000, 2px 2px 0 #000!important;
   filter:drop-shadow(0 1px 0 #fff)!important;
+  font-size:16px!important; line-height:1.15!important;
 }
 .filter .fbtn.btn-kunci-filter.active{
   opacity:1!important; filter:none!important; transform:scale(0.95)!important;
@@ -880,7 +882,7 @@ document.addEventListener('change', function(e){
 </div> 
 <input type="file" id="importFile" hidden accept=".json" onchange="importData(event)">
 <div class="card">
-<h3 class="chrome-silver" style="font-size:19px">PERBARUI KM</h3>
+<h3 class="chrome-silver" style="font-size:21px">PerbaruiKu</h3>
 <div class="row2">
 <div style="position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;">
   <label>Nama Kendaraan</label>
@@ -919,14 +921,16 @@ document.addEventListener('change', function(e){
 </div>
 <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:12px;">
 <div class="card" style="display:flex;flex-direction:column;gap:10px">
-<h3 class="chrome-silver" style="font-size:19px">PILIH FUNGSI</h3>
-  <button id="btnSp" class="fbtn btn-kunci-merah" onclick="toggleCard('sp')" style="flex:none; width:100%;"><span>CATAT GANTI SPAREPART</span></button>
-  <button id="btnCost" class="fbtn btn-kunci-merah" onclick="toggleCard('cost')" style="flex:none; width:100%;"><span>CATAT BIAYA & TEMPO</span></button>
-  <button id="btnTes" class="fbtn btn-kunci-merah" onclick="toggleCard('tes')" style="flex:none; width:100%;"><span>TES KEASLIAN SPAREPART</span></button>
-  <button id="btnBbm" class="fbtn btn-kunci-merah" onclick="bukaPopupBbm()" style="flex:none; width:100%;"><span>TES KONSUMSI BBM</span></button>
+<h3 class="chrome-silver" style="font-size:21px">FungsiKu</h3>
+  <button id="btnSp" class="fbtn btn-kunci-merah" onclick="toggleCard('sp')" style="flex:none; width:100%;"><span>GantiKu</span></button>  
+  <button id="btnTes" class="fbtn btn-kunci-merah" onclick="toggleCard('tes')" style="flex:none; width:100%;"><span>Tes AsliKu</span></button>
+  <button id="btnCost" class="fbtn btn-kunci-merah" onclick="toggleCard('cost')" style="flex:none; width:100%;"><span>JadwalKu</span></button>
+  <button id="btnCost" class="fbtn btn-kunci-merah" onclick="toggleCard('cost')" style="flex:none; width:100%;"><span>Biaya & TempoKu</span></button>
+  <button id="btnBbm" class="fbtn btn-kunci-merah" onclick="bukaPopupBbm()" style="flex:none; width:100%;"><span>Tes KonsumsiKu</span></button>
+  <button id="btnCost" class="fbtn btn-kunci-merah" onclick="toggleCard('cost')" style="flex:none; width:100%;"><span>DompetKu</span></button>
 </div>
 <div class="card" id="cardSp" style="display:none;">
-<h3 class="chrome-silver" style="font-size:19px">CATAT GANTI SPAREPART</h3>
+<h3 class="chrome-silver" style="font-size:21px">GantiKu</h3>
 <div class="row2">
 <div style="position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;"><label>Nama Kendaraan</label><button class="btn-laci" id="sp_kendaraan_btn" onclick="toggleLaciSp(event)"><span id="sp_kendaraan_txt">Pilih</span><span>&#9662;</span></button><input type="hidden" id="sp_kendaraan" value=""><div id="laciSp" class="laci-melayang" style="display:none;position:absolute;top:calc(100% + 4px);left:0;width:100%;z-index:9999;box-sizing:border-box;"><div class="laci-melayang-item" onclick="pilihSp('MOBIL',this)">MOBIL</div><div class="laci-melayang-item" onclick="pilihSp('MOTOR',this)">MOTOR</div><div class="laci-melayang-item" onclick="pilihSp('TERDAFTAR',this)">TERDAFTAR</div></div></div>
 <div><label>Type Kendaraan</label><input id="sp_type" placeholder="Avanza G" oninput="cekSp()"></div>
@@ -1015,7 +1019,7 @@ document.addEventListener('change', function(e){
 <button class="btn btn-kunci-chrome" id="btnSimpanSp" disabled onclick="simpanSp()"><span>SIMPAN SPAREPART</span></button>
 </div>
 <div class="card" id="cardCost" style="display:none;">
-<h3 class="chrome-silver" style="font-size:19px">CATAT BIAYA & TEMPO</h3>
+<h3 class="chrome-silver" style="font-size:21px">Biaya & TempoKu</h3>
 <div class="row2">
 <div style="position:relative;margin-top:5px;"><label style="position:relative;top:-5px;display:block;">Nama Kendaraan</label>
 <button type="button" id="btnCostKendaraan" onclick="toggleLaciCost(event)" style="width:100%;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:#101f33;color:#fff;font-size:15px;box-sizing:border-box;height:52px;min-height:52px;max-height:52px;display:flex;justify-content:space-between;align-items:center;"><span id="txtCostKendaraan">Pilih</span><span style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #fff;flex-shrink:0;"></span></button><select id="cost_kendaraan" onchange="cekCost()" style="display:none;"><option value="">Pilih</option><option value="MOBIL">MOBIL</option><option value="MOTOR">MOTOR</option></select>
@@ -1125,7 +1129,7 @@ document.addEventListener('change', function(e){
 <button class="btn btn-kunci-chrome" id="btnSimpanCost" disabled onclick="simpanCost()"><span>SIMPAN</span></button>
 </div>
 <div class="card" id="cardTes" style="display:none;">
-<h3 class="chrome-silver" style="font-size:19px">TES KEASLIAN SPAREPART</h3>
+<h3 class="chrome-silver" style="font-size:21px">Tes AsliKu</h3>
 <div style="text-align:center;font-size:12px;font-weight:550;color:#333;margin-top:-6px;margin-bottom:6px;">Pada Barcode Kemasan</div>
 <div style="display:flex;justify-content:space-between;align-items:center;">
   <div style="font-size:17px;font-weight:800;color:#000;">Hasil Scan:</div>
@@ -1144,7 +1148,7 @@ document.addEventListener('change', function(e){
 <div id="statusTes" style="font-size:12px;text-align:center;margin-top:6px;color:#333"></div>
 </div>
 <div class="card" id="cardBbm" style="display:none;">
-<h3 class="chrome-silver" style="font-size:19px">TES KONSUMSI BBM</h3>
+<h3 class="chrome-silver" style="font-size:21px">Tes KonsumsiKu</h3>
 <div class="row2">
 <div style="position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;"><label>Nama Kendaraan</label>
 <button type="button" class="btn-laci" id="bbm_kendaraan_btn" onclick="toggleLaciBbm(event)"><span id="bbm_kendaraan_txt">Pilih</span><span>&#9662;</span>
@@ -1263,7 +1267,7 @@ document.addEventListener('change', function(e){
 </div>
 </div>
 <div class="card">
-<h3 class="chrome-silver" style="font-size:19px">RIWAYAT SERVIS<br>Mobil & Motor</h3>
+<h3 class="chrome-silver riwayat" style="font-size:21px">RiwayatKu<br>Mobil & Motor</h3>
 <div class="filter">
 <button class="fbtn btn-kunci-filter active" id="fSEMUA" onclick="setFilter('SEMUA')"><span>Semua<br>(7)</span></button>
 <button class="fbtn btn-kunci-filter" id="fMOBIL" onclick="setFilter('MOBIL')"><span>Mobil<br>(0)</span></button>
@@ -2150,23 +2154,23 @@ filter:drop-shadow(0 1px 0 #000) drop-shadow(0 2px 2px rgba(0,0,0,0.8))!importan
 <div id="aboutModalPro" class="about-overlay" onclick="if(event.target===this)closeAboutModal()"><div class="about-box"><div class="about-header"><div class="about-header-title">TENTANG APLIKASI</div></div><div class="about-content"><div class="about-section-title">FUNGSI & MANFAAT</div>
 <div class="about-card"><div class="about-card-title"><span class="about-check">✓</span> MULTI KENDARAAN</div>
 <div class="about-card-desc"><ul><li>Kelola banyak kendaraan dalam 1 aplikasi.</li></ul></div></div>
-<div class="about-card"><div class="about-card-title"><span class="about-check">✓</span> PERBARUI KM</div>
+<div class="about-card"><div class="about-card-title"><span class="about-check">✓</span> PerbaruiKu</div>
 <div class="about-card-desc"><ul><li>Acuan akurat sisa umur pakai sparepart.</li></ul></div></div>
-<div class="about-card"><div class="about-card-title"><span class="about-check">✓</span> CATAT GANTI SPAREPART</div>
+<div class="about-card"><div class="about-card-title"><span class="about-check">✓</span>GantiKu</div>
 <div class="about-card-desc"><ul><li>Otomatis hitung jadwal ganti berikutnya (KM & Waktu).</li></ul></div></div>
-<div class="about-card"><div class="about-card-title"><span class="about-check">✓</span> CATAT BIAYA</div>
+<div class="about-card"><div class="about-card-title"><span class="about-check">✓</span>Biaya & TempoKu</div>
 <div class="about-card-desc"><ul><li>Rekap total biaya per kendaraan, per tahun & per KM.</li></ul></div></div>
-<div class="about-card"><div class="about-card-title"><span class="about-check">✓</span> RIWAYAT SERVIS</div>
+<div class="about-card"><div class="about-card-title"><span class="about-check">✓</span>RiwayatKu</div>
 <div class="about-card-desc"><ul><li>Riwayat lengkap multi kendaraan.</li><li>Indikator warna: Hijau (Aman), Kuning (Waspada), Merah (Bahaya).</li><li>Rekomendasi sparepart terbaik untuk daya tahan & efisiensi setelah ada data pembanding.</li></ul></div></div>
-<div class="about-card"><div class="about-card-title"><span class="about-check">✓</span> NOTIFIKASI CERDAS</div>
+<div class="about-card"><div class="about-card-title"><span class="about-check">✓</span>Notifikasi Cerdas</div>
 <div class="about-card-desc"><ul><li>Pengingat otomatis masa pakai sparepart & pajak kendaraan.</li></ul></div></div>
-<div class="about-card"><div class="about-card-title"><span class="about-check">✓</span> AKURASI TINGGI</div>
+<div class="about-card"><div class="about-card-title"><span class="about-check">✓</span> Akurasi Tinggi</div>
 <div class="about-card-desc"><ul><li>Hasil akurat berdasarkan data yang diisi.</li></ul></div></div>
-<div class="about-card"><div class="about-card-title"><span class="about-check">✓</span> OFFLINE & ONLINE</div>
+<div class="about-card"><div class="about-card-title"><span class="about-check">✓</span>Offline & Online</div>
 <div class="about-card-desc"><ul><li>Tetap bisa catat saat offline, auto sinkron saat online.</li></ul></div></div>
-<div class="about-card"><div class="about-card-title"><span class="about-check">✓</span> KEAMANAN DATA</div>
+<div class="about-card"><div class="about-card-title"><span class="about-check">✓</span>Keamanan Data</div>
 <div class="about-card-desc"><ul><li>Data aman, hanya bisa diakses setelah login.</li></ul></div></div>
-<div class="about-card"><div class="about-card-title"><span class="about-check">✓</span> KIRIM DATA</div>
+<div class="about-card"><div class="about-card-title"><span class="about-check">✓</span>Kirim Data</div>
 <div class="about-card-desc"><ul><li>Kirim riwayat servis ke PDF / Excel.</li></ul></div></div></div>
 <div class="about-footer"><button class="about-btn-tutup" onclick="closeAboutModal()"><span>TUTUP</span></button></div></div></div>
 <div id="rekomendasiModalPro" style="display:none;position:fixed;inset:0;z-index:99999;background:#0f1824;overflow-y:auto;padding:12px;">
@@ -5196,13 +5200,13 @@ document.addEventListener('click',function(e){
 })();
 </script>
 <script>
-// GANTI FUNGSI mulaiMicKm LAMA PAKE INI
-let micKmRec=null, micKmJalan=false, micKmSelesai=false, micKmLastTxt='';
+let micKmRec=null, micKmJalan=false, micKmSelesai=false, micKmLastTxt='', micKmSudahFinal=false;
 
 function mulaiMicKm(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const s=document.getElementById('micKmStatus');
   const g=document.getElementById('gKm');
+  g.style.display='none';
   const inp=document.getElementById('km_baru');
   if(!SR){s.textContent='Mic gagal';return;}
   if(micKmJalan){try{micKmRec.stop()}catch(e){}return;}
@@ -5211,18 +5215,17 @@ function mulaiMicKm(){
   micKmRec.lang='id-ID';
   micKmRec.interimResults=true;
   micKmRec.continuous=false;
-  micKmJalan=true; micKmSelesai=false; micKmLastTxt='';
+  micKmJalan=true; micKmSelesai=false; micKmLastTxt=''; micKmSudahFinal=false;
 
   document.getElementById('micBodyKm').setAttribute('fill','#e11d2e');
   document.getElementById('micArcKm').setAttribute('stroke','#e11d2e');
   document.getElementById('micLineKm').setAttribute('stroke','#e11d2e');
-  s.textContent='Ucapkan angka per angkanya';
+  s.textContent='Ucapkan angkanya';
   s.style.color='#e11d2e'; s.style.fontWeight='bold'; s.style.fontSize='11px';
-  g.textContent='';
+  g.textContent=''; g.style.fontSize='11px';
 
   micKmRec.onresult=function(e){
-    let txt='';
-    let isFinal=false;
+    let txt=''; let isFinal=false;
     for(let i=0;i<e.results.length;i++){ 
       txt+=e.results[i][0].transcript; 
       if(e.results[i].isFinal) isFinal=true;
@@ -5230,15 +5233,13 @@ function mulaiMicKm(){
     txt=txt.toLowerCase().trim();
     micKmLastTxt=txt;
     g.textContent=txt;
-    // INI TAMBALANNYA BOS
+    g.style.fontSize='11px';
     if(isFinal){
-      g.style.color='red';
-      g.style.fontWeight='900';
-      g.style.fontSize='16px';
+      micKmSudahFinal=true;
+      g.style.color='red'; g.style.fontWeight='bold';
     }else{
-      g.style.color='orange';
-      g.style.fontWeight='bold';
-      g.style.fontSize='13px';
+      g.style.color='orange'; g.style.fontWeight='bold';
+      return; // BELUM FINAL, STOP. JANGAN VONIS.
     }
   };
   micKmRec.onerror=function(){};
@@ -5248,19 +5249,25 @@ function mulaiMicKm(){
     document.getElementById('micArcKm').setAttribute('stroke','#6e6e6e');
     document.getElementById('micLineKm').setAttribute('stroke','#6e6e6e');
     if(micKmSelesai) return;
-    if(!micKmLastTxt){ s.textContent='Kurang jelas ucapkan kembali.'; return; }
+       if(!micKmSudahFinal){
+      // User diem, mic mati = hilang, balik ke awal
+      s.textContent='';
+      g.textContent='';
+      return;
+    }
     let out=copasGoogle(micKmLastTxt,false);
-    if(!out){ s.textContent='Kurang jelas ucapkan kembali.'; return; }
+    if(!out){ s.textContent='Kurang jelas'; s.style.fontSize='11px'; return; }
     micKmSelesai=true;
     inp.value=out;
     try{cekKm()}catch(err){}
     s.textContent='-> '+inp.value;
+    s.style.fontSize='8px';
     setTimeout(function(){ if(s.textContent.indexOf('->')===0) s.textContent=''; },3000);
   };
   try{micKmRec.start()}catch(e){micKmJalan=false;}
 }
 
-const GUDANG_KATA={nol:'0',kosong:'0',satu:'1',dua:'2',tiga:'3',empat:'4',lima:'5',enam:'6',tujuh:'7',delapan:'8',sembilan:'9',sepuluh:'10',seribu:'1000',sejuta:'1000000',setengah:'setengah',titik:'titik',koma:'koma'};
+const GUDANG_KATA={nol:'0',kosong:'0',satu:'1',dua:'2',tiga:'3',empat:'4',lima:'5',enam:'6',tujuh:'7',delapan:'8',sembilan:'9',sepuluh:'10',seribu:'1000',sejuta:'1000000',juta:'000000',setengah:'setengah',titik:'titik',koma:'koma'};
 
 function copasGoogle(txt, isLiter){
   if(!txt) return '';
@@ -5290,6 +5297,10 @@ function copasGoogle(txt, isLiter){
     if(k==='setengah'){
       if(hasil.endsWith('000000')) hasil=hasil.slice(0,-6)+'500000';
       else if(hasil.endsWith('000')) hasil=hasil.slice(0,-3)+'500';
+      else if(hasil.length===1) hasil+='50'; // 7 -> 750
+      else if(hasil.length===2) hasil+='500'; // 22 -> 22500
+      else if(hasil.length===3) hasil+='5000'; // 225 -> 225000
+      else if(hasil.length===4) hasil+='50000';
       else hasil+='50';
       continue;
     }
@@ -5304,85 +5315,101 @@ function copasGoogle(txt, isLiter){
 }
 
 function micAngka(statusId,inputId,cekFn,prefix,arahan){
-  arahan = arahan || 'Ucapkan angka per angkanya';
+  arahan = arahan || 'Ucapkan angkanya';
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const s=document.getElementById(statusId);
   const inp=document.getElementById(inputId);
   if(!SR){s.textContent='Mic gagal';return;}
   const rec=new SR();rec.lang='id-ID';rec.interimResults=true;rec.continuous=true;
+  let sudahFinal=false;
   const B=document.getElementById('micBody'+prefix),A=document.getElementById('micArc'+prefix),L=document.getElementById('micLine'+prefix);
   if(B)B.setAttribute('fill','#e11d2e'); if(A)A.setAttribute('stroke','#e11d2e'); if(L)L.setAttribute('stroke','#e11d2e');
   s.textContent=arahan;s.style.color='#e11d2e';s.style.fontWeight='bold';s.style.fontSize='11px';
   rec.onresult=function(e){
     let res=e.results[e.results.length-1];
     let txt=res[0].transcript.toLowerCase().trim();
-    s.textContent=txt;
-    // INI TAMBALANNYA BOS
+    s.style.fontSize='11px';
     if(!res.isFinal){
-      s.style.color='orange';
-      s.style.fontWeight='bold';
-      s.style.fontSize='13px';
-      return;
-    }else{
-      s.style.color='red';
-      s.style.fontWeight='900';
-      s.style.fontSize='16px';
+      s.textContent=txt;
+      s.style.color='orange'; s.style.fontWeight='bold';
+      return; // BELUM FINAL, STOP.
     }
+    sudahFinal=true;
+    s.style.color='red'; s.style.fontWeight='bold';
     let out=copasGoogle(txt, arahan.includes('komanya'));
-    if(!out){s.textContent='Kurang jelas ucapkan kembali.';return;}
+    if(!out){s.textContent='Kurang jelas'; s.style.fontSize='11px'; return;}
     inp.value=out;
     try{ if(cekFn) window[cekFn](); }catch(err){}
     s.textContent='-> '+out;
+    s.style.fontSize='8px';
     setTimeout(function(){if(s.textContent.indexOf('->')===0)s.textContent='';},3000);
   };
   rec.onerror=function(){};
   rec.onend=function(){
     if(B)B.setAttribute('fill','#6e6e6e'); if(A)A.setAttribute('stroke','#6e6e6e'); if(L)L.setAttribute('stroke','#6e6e6e');
-    if(s.textContent===arahan) s.textContent='Kurang jelas ucapkan kembali.';
+    s.style.fontSize='11px';
+        if(!sudahFinal){
+      // User diem, mic mati = hilang, balik ke awal
+      s.textContent='';
+      return;
+    }
   };
   try{rec.start()}catch(e){}
 }
 
-function mulaiMicSpKm(){ micAngka('micSpKmStatus','sp_km','cekSp','SpKm','Ucapkan angka per angkanya'); }
-function mulaiMicCostKm(){ micAngka('micCostKmStatus','cost_km','cekCost','CostKm','Ucapkan angka per angkanya'); }
-function mulaiMicBbmAwal(){ micAngka('micBbmAwalStatus','bbm_kmAwal','cekBbm','BbmAwal','Ucapkan angka per angkanya'); }
-function mulaiMicBbmAkhir(){ micAngka('micBbmAkhirStatus','bbm_kmAkhir','cekBbm','BbmAkhir','Ucapkan angka per angkanya'); }
-function mulaiMicSpRata(){ micAngka('micSpRataStatus','sp_rata','cekSp','SpRata','Ucapkan angka estimasinya'); }
-function mulaiMicSpHarga(){ micAngka('micSpHargaStatus','sp_harga','cekSp','SpHarga','Ucapkan nilai uangnya'); }
-function mulaiMicSpInterval(){ micAngka('micSpIntervalStatus','sp_interval','cekSp','SpInterval','Ucapkan angka klaimnya'); }
-function mulaiMicCostHarga(){ micAngka('micCostHargaStatus','cost_harga','cekCost','CostHarga','Ucapkan nilai uangnya'); }
-function mulaiMicBbmHargaLiter(){ micAngka('micBbmHargaLiterStatus','bbm_hargaLiter','cekBbm','BbmHargaLiter','Ucapkan nilai uangnya'); }
-function mulaiMicBbmLiter(){ micAngka('micBbmLiterStatus','bbm_liter','cekBbm','BbmLiter','Ucapkan angka dan komanya'); }
+function mulaiMicSpKm(){ micAngka('micSpKmStatus','sp_km','cekSp','SpKm','Ucapkan angkanya'); }
+function mulaiMicCostKm(){ micAngka('micCostKmStatus','cost_km','cekCost','CostKm','Ucapkan angkanya'); }
+function mulaiMicBbmAwal(){ micAngka('micBbmAwalStatus','bbm_kmAwal','cekBbm','BbmAwal','Ucapkan angkanya'); }
+function mulaiMicBbmAkhir(){ micAngka('micBbmAkhirStatus','bbm_kmAkhir','cekBbm','BbmAkhir','Ucapkan angkanya'); }
+function mulaiMicSpRata(){ micAngka('micSpRataStatus','sp_rata','cekSp','SpRata','Ucapkan estimasinya'); }
+function mulaiMicSpHarga(){ micAngka('micSpHargaStatus','sp_harga','cekSp','SpHarga','Ucapkan harganya'); }
+function mulaiMicSpInterval(){ micAngka('micSpIntervalStatus','sp_interval','cekSp','SpInterval','Ucapkan klaimnya'); }
+function mulaiMicCostHarga(){ micAngka('micCostHargaStatus','cost_harga','cekCost','CostHarga','Ucapkan biayanya'); }
+function mulaiMicBbmHargaLiter(){ micAngka('micBbmHargaLiterStatus','bbm_hargaLiter','cekBbm','BbmHargaLiter','Ucapkan harganya'); }
+function mulaiMicBbmLiter(){ micAngka('micBbmLiterStatus','bbm_liter','cekBbm','BbmLiter','Ucapkan angka & koma'); }
 </script>
 <style>
-/* ===== PROVINSI MIC - KATA GOOGLE NEMPEL KE ATAS ===== */
-/* DIKUNCI: CUMA UNTUK FORM SPAREPART, GA BOLEH KELUAR */
+/* ===== MIC NGAMBANG - JARAK SELALU SAMA KAYAK NON-MIC ===== */
+#formSparepart .field,
+#formSparepart .form-group,
+#formSparepart .input-box {
+  position: relative !important;
+  margin-bottom: 20px !important;
+}
 
 #formSparepart #micStatus,
 #formSparepart #transcript,
 #formSparepart #liveText,
-#formSparepart .mic-live {
-  min-height: 18px !important;
-  height: 18px !important;
-  margin: 1px 0 3px 0 !important;
+#formSparepart .mic-live,
+#micKmStatus,
+[id^="mic"][id$="Status"] {
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+  min-height: 14px !important;
+  height: 14px !important;
+  margin: 1px 0 0 0 !important;
   padding: 0 !important;
-  line-height: 18px !important;
-  font-size: 13px !important;
+  line-height: 14px !important;
+  font-size: 11px !important;
   overflow: hidden !important;
+  text-align: center !important;
   white-space: nowrap !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  pointer-events: none !important;
+  z-index: 5 !important;
 }
 
-/* RAPETIN CUMA DI FORM SPAREPART */
-#formSparepart .field,
-#formSparepart .form-group,
-#formSparepart .input-box {
-  margin-bottom: 6px !important;
-}
 #formSparepart label {
   margin-bottom: 2px !important;
 }
-#formSparepart input {
+#formSparepart input,
+#formSparepart select {
   margin-bottom: 0 !important;
+  margin-top: 0 !important;
 }
 </style>
 <script>
@@ -5530,5 +5557,72 @@ function sembunyikanMasukan(){
     <button onclick="tutupPop()" style="width:100%;background:transparent;color:#888;border:none;padding:8px;cursor:pointer;">Nanti aja</button>
   </div>
 </div>
+<!-- ===== GREETING OTOKU V19 - STEMPEL ABSOLUTE DI ATAS ===== -->
+<style>
+#aldGreet{position:fixed;inset:0;z-index:999999999;background:transparent;display:none;align-items:center;justify-content:center;overflow:hidden;pointer-events:none}
+#aldGreet.show{display:flex}
+#aldGreet .box{text-align:center;position:relative}
+#aldGreet .baris{display:block;font-family:'Arial Black',sans-serif;font-weight:900;font-size:24px;color:#00e676;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,0 0 8px rgba(0,0,0,.9);margin:6px 0;opacity:0;transform:translateY(15px)}
+#aldGreet .baris b{color:#ff0000;margin-right:8px}
+#aldGreet .judul{color:#ff0000;text-shadow:2px 2px 0 #000,-1px -1px 0 #fff,0 0 8px rgba(0,0,0,.9);font-size:28px;text-align:center}
+#aldGreet.show .baris{animation:aldItem .7s ease forwards;animation-delay:var(--d)}
+#aldGreet .cap{position:absolute;top:125px;left:50%;z-index:5;border:4px solid #ff0000;border-radius:12px;padding:10px 28px;font-family:'Arial Black',sans-serif;font-weight:900;font-size:35px;color:#ff0000;text-shadow:1px 1px 0 #000;background:rgba(0,0,0,.35);opacity:0;transform:translateX(-50%) rotate(-6deg) scale(2.5)}
+#aldGreet.show .cap{animation:aldCap .4s cubic-bezier(.2,1.6,.4,1) forwards;animation-delay:var(--d)}
+#aldGreet.hilang{transition:opacity 1s ease;opacity:0 !important}
+@keyframes aldItem{to{opacity:1;transform:translateY(0)}}
+@keyframes aldCap{0%{opacity:0;transform:translateX(-50%) rotate(-6deg) scale(2.5)}60%{opacity:1;transform:translateX(-50%) rotate(-6deg) scale(.92)}100%{opacity:1;transform:translateX(-50%) rotate(-6deg) scale(1)}}
+</style>
+<div id="aldGreet"><div class="box" id="aldGreetTeks"></div></div>
+<script>
+(function(){
+  var tentangPernahKebuka = false;
+  var udahGreeting = false;
+  function mainGreeting(){
+    if(udahGreeting) return;
+    udahGreeting = true;
+    var nama = (localStorage.getItem('namaPengguna')||'ALD').trim();
+    var urutan = [
+      {t:'Jadikan OtoKu', j:1},
+      {t:'PerbaruiKu', c:1},
+      {t:'Tes AsliKu', c:1},
+      {t:'JadwalKu', c:1},
+      {t:'Biaya & TempoKu', c:1},
+      {t:'Tes KonsumsiKu', c:1},
+      {t:'DompetKu', c:1},
+      {t:'Kebiasaan', j:1}
+    ];
+    var ov = document.getElementById('aldGreet');
+    var box = document.getElementById('aldGreetTeks');
+    box.innerHTML='';
+    urutan.forEach(function(k,i){
+      var s=document.createElement('span');
+      s.className='baris' + (k.j ? ' judul' : '');
+      s.innerHTML = k.c ? '<b>✓</b>'+k.t : k.t;
+      s.style.setProperty('--d', (i*0.8)+'s');
+      box.appendChild(s);
+    });
+    var c=document.createElement('span');
+    c.className='cap';
+    c.textContent=nama;
+    c.style.setProperty('--d', (urutan.length*0.8+0.4)+'s');
+    box.appendChild(c);
+    ov.classList.remove('hilang');
+    ov.classList.add('show');
+    var total = (urutan.length*0.8+0.4)*1000 + 5000;
+    setTimeout(function(){ ov.classList.add('hilang'); }, total);
+    setTimeout(function(){ ov.classList.remove('show','hilang'); }, total + 1100);
+  }
+  setInterval(function(){
+    var about = document.getElementById('aboutModalPro');
+    if(!about) return;
+    var kebuka = about.style.display === 'flex';
+    if(kebuka) tentangPernahKebuka = true;
+    if(tentangPernahKebuka && !kebuka && localStorage.getItem('isLogin')==='true'){
+      tentangPernahKebuka = false;
+      setTimeout(mainGreeting, 700);
+    }
+  }, 400);
+})();
+</script>
 </body>
 </html>
