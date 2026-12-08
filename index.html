@@ -5295,7 +5295,8 @@ function copasGoogle(txt, isLiter){
     if(GUDANG_KATA[k]===undefined) return '';
 
     if(k==='setengah'){
-      if(hasil.endsWith('000000')) hasil=hasil.slice(0,-6)+'500000';
+  if(/000.$/.test(hasil)){ hasil=hasil.slice(0,-1)+'250'; } // 150002 -> 15250
+  else if(hasil.endsWith('000000')) hasil=hasil.slice(0,-6)+'500000';
       else if(hasil.endsWith('000')) hasil=hasil.slice(0,-3)+'500';
       else if(hasil.length===1) hasil+='50'; // 7 -> 750
       else if(hasil.length===2) hasil+='500'; // 22 -> 22500
@@ -5344,7 +5345,7 @@ function micAngka(statusId,inputId,cekFn,prefix,arahan){
     if(B)B.setAttribute('fill','#6e6e6e'); if(A)A.setAttribute('stroke','#6e6e6e'); if(L)L.setAttribute('stroke','#6e6e6e');
     s.style.fontSize='11px';
     if(!sudahFinal || !lastTxt){ s.textContent=''; return; } // diem = hilang, ga ada Kurang jelas
-    let out=copasGoogle(lastTxt, arahan.includes('komanya')); // MUTUSIN DI SINI, PAS UDA MATI
+    let out=copasGoogle(lastTxt, inputId.includes('liter')); // MUTUSIN DI SINI, PAS UDA MATI
     if(!out){
       s.textContent='Kurang jelas';
       setTimeout(function(){s.textContent='';},3000);
