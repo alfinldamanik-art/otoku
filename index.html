@@ -5326,8 +5326,7 @@ function micAngka(statusId,inputId,cekFn,prefix,arahan){
     let txt='';
     for(let i=0;i<e.results.length;i++){ txt+=e.results[i][0].transcript; }
     txt=txt.toLowerCase().trim();
-    lastTxt=txt;
-    s.textContent=txt; 
+    lastTxt=txt;    
     s.style.fontSize='11px';
     if(e.results[e.results.length-1].isFinal){
       sudahFinal=true;
