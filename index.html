@@ -5231,13 +5231,11 @@ function mulaiMicKm(){
       if(e.results[i].isFinal) isFinal=true;
     }
     txt=txt.toLowerCase().trim();
-    micKmLastTxt=txt;        
+    micKmLastTxt=txt;
     if(isFinal){
       micKmSudahFinal=true;
-      g.style.color='red'; g.style.fontWeight='bold';
     }else{
-      g.style.color='orange'; g.style.fontWeight='bold';
-      return; // BELUM FINAL, STOP. JANGAN VONIS.
+      return;
     }
   };
   micKmRec.onerror=function(){};
@@ -5247,8 +5245,7 @@ function mulaiMicKm(){
     document.getElementById('micArcKm').setAttribute('stroke','#6e6e6e');
     document.getElementById('micLineKm').setAttribute('stroke','#6e6e6e');
     if(micKmSelesai) return;
-       if(!micKmSudahFinal){
-      // User diem, mic mati = hilang, balik ke awal
+    if(!micKmSudahFinal){
       s.textContent='';
       g.textContent='';
       return;
@@ -5258,9 +5255,9 @@ function mulaiMicKm(){
     micKmSelesai=true;
     inp.value=out;
     try{cekKm()}catch(err){}
-    s.textContent=' '+inp.value;
+    s.textContent=inp.value;
     s.style.fontSize='8px';
-setTimeout(function(){ s.textContent=''; },3000);
+    setTimeout(function(){ s.textContent=''; },3000);
   };
   try{micKmRec.start()}catch(e){micKmJalan=false;}
 }
