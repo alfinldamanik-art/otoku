@@ -913,18 +913,7 @@ document.addEventListener('change', function(e){
   </button>
 </div>
 <div id="gKm" style="font-size:9px;color:rgba(0,0,0,.35);text-align:center;white-space:nowrap;overflow:hidden;min-height:10px;line-height:10px"></div>
-<div style="display:flex;align-items:center;justify-content:center;gap:6px;min-height:18px;margin-top:4px">
-  <svg width="16" height="16" viewBox="0 0 100 100" fill="none" style="flex-shrink:0">
-    <path d="M50 18 C66 18 78 30 78 46 C78 58 72 66 64 71 C58 75 52 76 50 82 C48 76 42 75 36 71 C28 66 22 58 22 46 C22 30 34 18 50 18 Z" fill="#e11d2e" stroke="#111" stroke-width="4"/>
-    <path d="M20 44 C20 24 34 12 50 12 C66 12 80 24 80 44" stroke="#111" stroke-width="7" stroke-linecap="round"/>
-    <rect x="14" y="40" width="12" height="20" rx="5" fill="#111"/>
-    <rect x="74" y="40" width="12" height="20" rx="5" fill="#111"/>
-    <line x1="38" y1="48" x2="46" y2="48" stroke="#111" stroke-width="4" stroke-linecap="round"/>
-    <line x1="54" y1="48" x2="62" y2="48" stroke="#111" stroke-width="4" stroke-linecap="round"/>
-    <path d="M42 64 Q50 70 58 64" stroke="#111" stroke-width="4" stroke-linecap="round"/>
-  </svg>
-  <div id="micKmStatus" style="font-size:12px;font-weight:normal;color:rgba(0,0,0,0.5);text-align:left;min-height:14px"></div>
-</div>
+<div id="micKmStatus" style="font-size:12px;font-weight:normal;color:rgba(0,0,0,0.5);text-align:center;min-height:14px;margin-top:4px"></div>
   </div>
 </div>
 <div id="hintKm" style="text-align:center;font-size:16px;font-weight:900;color:#111;letter-spacing:0.5px;margin:8px 0 8px">Semua Wajib Diisi</div>
@@ -969,7 +958,7 @@ document.addEventListener('change', function(e){
       </svg>
     </span>
   </div>
-  <div id="errSpNama" style="display:none;color:#E10600;font-weight:800;font-size:13px;text-align:center;margin-top:-6px;line-height:1">Pilih Kendaraan Dahulu</div>
+  <div id="errSpNama" style="display:none;color:#e11d2e;font-weight:900;font-size:13px;text-align:center;margin-top:-12px;line-height:1;position:relative;z-index:10">Pilih kendaraan dahulu</div>
 </div>
 </div>
 <div class="row2">
@@ -984,7 +973,7 @@ document.addEventListener('change', function(e){
       </svg>
     </span>
   </div>
-  <div id="errSpMerk" style="display:none;color:#E10600;font-weight:800;font-size:13px;text-align:center;margin-top:-6px;line-height:1">Pilih Kendaraan Dahulu</div>
+  <div id="errSpNama" style="display:none;color:#e11d2e;font-weight:900;font-size:13px;text-align:center;margin-top:-12px;line-height:1;position:relative;z-index:10">Pilih kendaraan dahulu</div>
 </div>
 <div style="position:relative;"><label>Kualitas Sparepart</label><button class="btn-laci" id="sp_kualitas_btn" onclick="toggleLaciKualitas(event)"><span id="sp_kualitas_txt">Pilih</span><span>&#9662;</span></button><input type="hidden" id="sp_kualitas" value=""><div id="laciKualitas" class="laci-melayang" style="display:none;position:absolute;top:calc(100% + 4px);left:0;width:100%;z-index:9999;box-sizing:border-box;"><div class="laci-melayang-item" onclick="pilihKualitas('ORI',this)">ORI</div><div class="laci-melayang-item" onclick="pilihKualitas('KW',this)">KW</div><div class="laci-melayang-item" onclick="pilihKualitas('RACING',this)">RACING</div><div class="laci-melayang-item" onclick="pilihKualitas('OEM',this)">OEM</div></div></div>
 </div>
@@ -4032,7 +4021,7 @@ function updateTes(){
   var st = document.getElementById('statusTes');
   if(tesHasil){
     hasilEl.innerHTML = '<b>Kode:</b> ' + tesHasil;
-    if(jamEl) jamEl.textContent = 'Terakhir dipindai: ' + jamTes;
+    if(jamEl) jamEl.textContent = 'Terakhir dipind ' + jamTes;
     teksBtn.textContent = 'PENCARIAN';
     if(st) st.textContent = 'Hapus untuk memulai kembali';
   } else {
@@ -5271,7 +5260,7 @@ function mulaiMicKm(){
     micKmSelesai=true;
     inp.value=out;
     try{cekKm()}catch(err){}
-    s.textContent='AI : '+inp.value;
+    s.textContent=' '+inp.value;
     s.style.fontSize='8px';
     setTimeout(function(){ if(s.textContent.indexOf('->')===0) s.textContent=''; },3000);
   };
@@ -5349,7 +5338,7 @@ function micAngka(statusId,inputId,cekFn,prefix,arahan){
     if(!out){s.textContent='Kurang jelas'; s.style.fontSize='11px'; return;}
     inp.value=out;
     try{ if(cekFn) window[cekFn](); }catch(err){}
-    s.textContent='AI : '+out;
+    s.textContent=' '+out;
     s.style.fontSize='8px';
     setTimeout(function(){if(s.textContent.indexOf('->')===0)s.textContent='';},3000);
   };
@@ -5378,36 +5367,39 @@ function mulaiMicBbmHargaLiter(){ micAngka('micBbmHargaLiterStatus','bbm_hargaLi
 function mulaiMicBbmLiter(){ micAngka('micBbmLiterStatus','bbm_liter','cekBbm','BbmLiter','Ucapkan angka & koma'); }
 </script>
 <style>
-/* ===== MIC NGAMBANG - JARAK SELALU SAMA KAYAK NON-MIC ===== */
-#formSparepart .field,
-#formSparepart .form-group,
-#formSparepart .input-box {
+/* ===== MIC NGAMBANG - NAIK KE BIBIR BAWAH, GA MAKAN TEMPAT ===== */
+[id^="mic"][id$="Status"]{
   position: relative !important;
-  margin-bottom: 20px !important;
-}
-
-#formSparepart #micStatus,
-#formSparepart #transcript,
-#formSparepart #liveText,
-#formSparepart .mic-live,
-#micKmStatus,
-[id^="mic"][id$="Status"] {
-  position: static !important;
-  display: block !important;
-  width: 100% !important;
-  min-height: 18px !important;
-  height: auto !important;
-  margin: 6px 0 0 0 !important;
-  padding: 0 2px !important;
-  line-height: 18px !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: -6px 0 0 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
   font-size: 13px !important;
-  font-weight: 800 !important;
+  font-weight: 900 !important;
   color: #e11d2e !important;
   overflow: visible !important;
   text-align: center !important;
-  white-space: normal !important;
+  white-space: nowrap !important;
+  display: block !important;
   pointer-events: none !important;
-  z-index: 5 !important;
+  z-index: 10 !important;
+}
+[id^="mic"][id$="Status"]::before{
+  content: " ";
+  color: #e11d2e;
+  font-weight: 900;
+}
+[id^="mic"][id$="Status"]:empty::before{
+  content: "" !important;
+}
+#formSparepart label{
+  margin-bottom: 2px !important;
+}
+#formSparepart input,
+#formSparepart select{
+  margin-bottom: 0 !important;
+  margin-top: 0 !important;
 }
 
 #formSparepart label {
@@ -5418,6 +5410,23 @@ function mulaiMicBbmLiter(){ micAngka('micBbmLiterStatus','bbm_liter','cekBbm','
   margin-bottom: 0 !important;
   margin-top: 0 !important;
 }
+.row2 > div{
+  position: relative !important;
+}
+[id^="mic"][id$="Status"]{
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 18px !important;
+  min-height: 18px !important;
+  margin: -10px 0 0 0 !important;
+  line-height: 18px !important;
+  overflow: visible !important;
+}
+.row2 > div{position:relative !important}
+[id^="mic"][id$="Status"]{position:absolute !important;top:100% !important;left:0 !important;right:0 !important;height:18px !important;min-height:18px !important;margin:-10px 0 0 0 !important;line-height:18px !important;overflow:visible !important}
+[id^="mic"][id$="Status"], #errSpNama, #errSpMerk{font-size:13px !important;font-weight:900 !important;color:#e11d2e !important;line-height:1 !important;margin-top:-10px !important;position:relative !important;z-index:10 !important;text-align:center !important}
 </style>
 <script>
 // SEMUA BOX DISINI 
