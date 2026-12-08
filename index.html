@@ -5302,7 +5302,7 @@ function copasGoogle(txt, isLiter){
       else if(hasil.length===2) hasil+='500'; // 22 -> 22500
       else if(hasil.length===3) hasil+='5000'; // 225 -> 225000
       else if(hasil.length===4) hasil+='50000';
-      else hasil+='50';
+      else hasil=hasil.slice(0,-1)+'250';
       continue;
     }
     if(k==='titik'||k==='koma'){
