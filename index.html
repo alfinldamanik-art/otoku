@@ -5231,9 +5231,7 @@ function mulaiMicKm(){
       if(e.results[i].isFinal) isFinal=true;
     }
     txt=txt.toLowerCase().trim();
-    micKmLastTxt=txt;
-    g.textContent=txt;
-    g.style.fontSize='11px';
+    micKmLastTxt=txt;        
     if(isFinal){
       micKmSudahFinal=true;
       g.style.color='red'; g.style.fontWeight='bold';
@@ -5262,7 +5260,7 @@ function mulaiMicKm(){
     try{cekKm()}catch(err){}
     s.textContent=' '+inp.value;
     s.style.fontSize='8px';
-    setTimeout(function(){ if(s.textContent.indexOf('->')===0) s.textContent=''; },3000);
+setTimeout(function(){ s.textContent=''; },3000);
   };
   try{micKmRec.start()}catch(e){micKmJalan=false;}
 }
@@ -5354,9 +5352,9 @@ function micAngka(statusId,inputId,cekFn,prefix,arahan){
     }
     inp.value=out;
     try{ if(cekFn) window[cekFn](); }catch(err){}
-    s.textContent='-> '+out;
+    s.textContent=out;
     s.style.fontSize='8px';
-    setTimeout(function(){if(s.textContent.indexOf('->')===0)s.textContent='';},3000);
+    setTimeout(function(){s.textContent='';},3000);
   };
   try{rec.start()}catch(e){}
 }
